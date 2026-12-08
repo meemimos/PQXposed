@@ -1,10 +1,20 @@
 # PQXposed logo concepts
 
-Status: **pick pending.** Concepts are below and the full brief follows. Favicons go in once a concept is chosen.
+Status: **final logo chosen.** It's the magnifier-Q wordmark below. The earlier concepts and the original brief are kept for reference.
+
+## Final logo
+
+![Final logo preview](logo/preview.png)
+
+- **Wordmark:** Inter Bold converted to outlines. The **Q is a magnifying glass** ("we look up your key") and it sits over a pink **X** (exposed). This is a cleaned-up redraw of the Codex sketch: the arc over the Q is gone and the X sits further right, so the middle isn't busy. Files: [`logo/wordmark.svg`](logo/wordmark.svg) for light backgrounds and [`logo/wordmark-light.svg`](logo/wordmark-light.svg) for dark ones. The site header uses an inline copy that follows the light/dark theme.
+- **App icon (48 px and up):** the Q-magnifier and X mark on cream. File: [`logo/icon.svg`](logo/icon.svg).
+- **Browser tab (16 and 32 px):** the magnifier and X turn into a blob at 16 px, so tab sizes use the flat **Cut X** (concept E) in the same colours. File: [`logo/favicon-small.svg`](logo/favicon-small.svg).
+- **Colours:** navy `#1b2466` (`#e6efe9` on dark), pink `#e5097f` (`#ff4fa8` on dark), cream `#fbfbf2`.
+- **Social card:** [`logo/og-image.png`](logo/og-image.png) at 1200×630.
 
 ![Concept preview sheet](concepts/preview-sheet.png)
 
-## Concepts
+## Earlier concepts
 
 | | Concept | Idea | Small-size notes |
 |---|---|---|---|

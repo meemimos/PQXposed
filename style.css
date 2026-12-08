@@ -3,7 +3,7 @@
    PICTURE: the checker with a large verdict and a key-chain diagram; a hero ticker of exposed value.
    COLOUR and TYPE: land ground, sea bands, contour brown, magenta for exposed; Overpass.
    LAYOUT: sticky nav, ticker, checker with tool panels, portfolio, leaderboard, playbook, how it works. */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6efe9);--sea:light-dark(#bfe3ee,#123341);--con:light-dark(#a8551b,#d68a4f);--hot:light-dark(#d6127e,#ff4fa8);--ok:light-dark(#1f6f4a,#5fd39a);--mid:light-dark(#a06c00,#f0b93a);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9d6c4,#24414e);--mute:light-dark(#51636b,#9fb3ba)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6efe9);--sea:light-dark(#bfe3ee,#123341);--con:light-dark(#a8551b,#d68a4f);--hot:light-dark(#d6127e,#ff4fa8);--ok:light-dark(#1f6f4a,#5fd39a);--mid:light-dark(#a06c00,#f0b93a);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9d6c4,#24414e);--mute:light-dark(#51636b,#9fb3ba);--brand:light-dark(#1b2466,#e6efe9)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -12,7 +12,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto}
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .nrow{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;min-height:56px}
-.logo{font-weight:800;color:var(--ink);text-decoration:none}
+.logo{font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center}.logo-svg{height:30px;width:auto;display:block}
 .links{display:flex;flex-wrap:wrap;gap:2px 14px}.links a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}.links a:hover{color:var(--hot)}
 .hero{background:var(--ink);color:var(--bg);background-image:repeating-radial-gradient(circle at 92% 20%,transparent 0 38px,color-mix(in srgb,var(--con) 40%,transparent) 38px 39px)}
 .hero .hint{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
