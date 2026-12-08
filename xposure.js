@@ -42,20 +42,24 @@ const series = unit => {
     ['sol', 'SOL', hist.filter(h => h.sol && !h.sol.stale).map(h => ({ d: h.d, pct: h.sol.pct, usd: h.sol.exp * h.px.SOL }))],
   ].map(([k, n, pts]) => [k, n, pts.filter(p => p[unit] != null)]);
 };
+let unitNow = 'pct', rw = 0;
 function draw(unit) {
-  const W = 1180, H = 320, P = 48, S = series(unit), all = S.flatMap(s => s[2]);
+  unitNow = unit;
+  const el = $('chart'), W = Math.round(Math.max(300, Math.min(1180, el.clientWidth || 1180))), H = W < 600 ? 220 : 320, P = 48;
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const S = series(unit), all = S.flatMap(s => s[2]);
   const t = all.map(p => Date.parse(p.d)), t0 = Math.min(...t), t1 = Math.max(...t, t0 + 864e5);
   const ymax = unit === 'pct' ? 100 : Math.max(...all.map(p => p.usd)) * 1.15;
   const X = d => P + (Date.parse(d) - t0) / (t1 - t0) * (W - P - 20), Y = v => H - 30 - v / ymax * (H - 60);
   let s = '';
   for (let i = 0; i <= 4; i++) { const v = ymax * i / 4, y = Y(v); s += `<line x1="${P}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y + 4}" fill="var(--mute)" font-size="12">${unit === 'pct' ? v + '%' : money(v)}</text>`; }
-  [t0, (t0 + t1) / 2, t1].forEach(v => { const d = new Date(v).toISOString().slice(0, 10); s += `<text x="${X(d)}" y="${H - 8}" fill="var(--mute)" font-size="12" text-anchor="${v === t0 ? 'start' : v === t1 ? 'end' : 'middle'}">${fmtD(d)}</text>`; });
+  (W < 600 ? [t0, t1] : [t0, (t0 + t1) / 2, t1]).forEach(v => { const d = new Date(v).toISOString().slice(0, 10); s += `<text x="${X(d)}" y="${H - 8}" fill="var(--mute)" font-size="12" text-anchor="${v === t0 ? 'start' : v === t1 ? 'end' : 'middle'}">${fmtD(d)}</text>`; });
   for (const [k, , pts] of S) {
     if (!pts.length) continue;
     s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p.d) + ' ' + Y(p[unit])).join('')}" fill="none" stroke="${C[k]}" stroke-width="3"/>`;
     s += pts.map(p => `<circle cx="${X(p.d)}" cy="${Y(p[unit])}" r="${pts.length < 40 ? 4 : 0}" fill="${C[k]}"/>`).join('');
   }
-  const svg = $('chart'); svg.innerHTML = s;
+  const svg = el; svg.innerHTML = s;
   svg.onmousemove = e => {
     const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
     const lines = S.map(([k, n, pts]) => { const p = pts.reduce((a, b) => Math.abs(X(b.d) - x) < Math.abs(X(a.d) - x) ? b : a, pts[0]); return p && `<span style="color:${C[k]}">${n} ${unit === 'pct' ? p.pct + '%' : money(p.usd)}</span> <span class="sm">${fmtD(p.d)}</span>`; }).filter(Boolean);
@@ -69,3 +73,4 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
   draw(b.dataset.u);
 });
 draw('pct');
+addEventListener('resize', () => { const w = $('chart').clientWidth; if (Math.abs(w - rw) > 40) { rw = w; draw(unitNow); } });
