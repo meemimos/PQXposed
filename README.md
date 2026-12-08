@@ -23,6 +23,7 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 - **Address check** for BTC, ETH and SOL, live from public chain APIs
 - **Key scanner** that detects the chain and address type as you type
 - **Portfolio scan**: up to 20 addresses, one exposure score, CSV export
+- **Blockchain Xposure** (`/xposure`): daily index of BTC, ETH and SOL value behind exposed keys, with open data in `data/xposure/`
 - **Live leaderboard** of the biggest exposed exchange and whale wallets, with filters
 - **Q-day clock**, **BIP-361 freeze simulator** and **share badges**
 - **Get-safe playbook** per chain
