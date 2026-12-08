@@ -1,0 +1,24 @@
+name: Blockchain Xposure daily
+on:
+  schedule: [{ cron: '30 0 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: xposure
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/xposure.mjs
+        env:
+          ETH_RPC_URL: ${{ secrets.ETH_RPC_URL }}
+          SOL_RPC_URL: ${{ secrets.SOL_RPC_URL }}
+      - name: Commit data
+        run: |
+          git config user.name "xposure-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/xposure
+          git diff --cached --quiet || (git commit -m "Xposure data $(date -u +%F)" && git push)
