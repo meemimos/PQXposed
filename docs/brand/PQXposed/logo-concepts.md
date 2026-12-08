@@ -1,20 +1,22 @@
 # PQXposed logo concepts
 
-Status: **final logo chosen.** It's the magnifier-Q wordmark below. The earlier concepts and the original brief are kept for reference.
+Status: **official logo chosen** (shown below). The earlier concepts and the original brief are kept for reference.
 
 ## Final logo
 
-![Final logo preview](logo/preview.png)
+![Fin## Official logo
 
-- **Wordmark:** Inter Bold converted to outlines. The **Q is a magnifying glass** ("we look up your key") and it sits over a pink **X** (exposed). This is a cleaned-up redraw of the Codex sketch: the arc over the Q is gone and the X sits further right, so the middle isn't busy. Files: [`logo/wordmark.svg`](logo/wordmark.svg) for light backgrounds and [`logo/wordmark-light.svg`](logo/wordmark-light.svg) for dark ones. The site header uses an inline copy that follows the light/dark theme.
-- **App icon (48 px and up):** the Q-magnifier and X mark on cream. File: [`logo/icon.svg`](logo/icon.svg).
-- **Browser tab (16 and 32 px):** the magnifier and X turn into a blob at 16 px, so tab sizes use the flat **Cut X** (concept E) in the same colours. File: [`logo/favicon-small.svg`](logo/favicon-small.svg).
-- **Colours:** navy `#1b2466` (`#e6efe9` on dark), pink `#e5097f` (`#ff4fa8` on dark), cream `#fbfbf2`.
-- **Social card:** [`logo/og-image.png`](logo/og-image.png) at 1200×630.
+![PQXposed official logo](logo/pqxposed-logo.png)
 
-![Concept preview sheet](concepts/preview-sheet.png)
+This is the official PQXposed logo. Use the image files as they are: don't redraw, recolour or rework them.
 
-## Earlier concepts
+- [`logo/pqxposed-logo-original.png`](logo/pqxposed-logo-original.png): the original file.
+- [`logo/pqxposed-logo.png`](logo/pqxposed-logo.png): the same image with the extra white space trimmed.
+- [`logo/pqxposed-logo-transparent.png`](logo/pqxposed-logo-transparent.png): trimmed, with the white background made transparent. The site header uses this one. In dark mode it sits on a white chip.
+- **App icons** (`apple-touch-icon.png`, `icon-192/512.png`): the Q and X cropped straight from the official logo.
+- **Browser tab (16 and 32 px):** the logo is unreadable at that size, so the tab uses the flat Cut X ([`logo/favicon-small.svg`](logo/favicon-small.svg)).
+- **Social card:** [`logo/og-image.png`](logo/og-image.png), 1200×630, built around the official logo.
+
 
 | | Concept | Idea | Small-size notes |
 |---|---|---|---|
