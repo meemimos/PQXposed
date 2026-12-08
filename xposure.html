@@ -106,7 +106,7 @@
   <h2>Methodology</h2>
   <ul>
     <li><b>Bitcoin:</b> Glassnode's published count of BTC whose public key is visible on chain (P2PK and Taproot outputs, plus addresses that have spent). Their data API is paid, so we add each new figure they publish. <span id="mBtc"></span></li>
-    <li><b>Ethereum:</b> the <span id="mEthN">250</span> largest accounts by balance (Blockscout). An account counts as exposed if it is a regular wallet that has sent at least one transaction. Contracts have no private key and are not counted.</li>
+    <li><b>Ethereum:</b> the <span id="mEthN">250</span> largest accounts by balance (Blockscout). An account counts as exposed if it is a regular wallet that has sent at least one transaction. Contracts (staking deposit, bridges, WETH) have no private key, so the % is taken over wallet-held ETH only.</li>
     <li><b>Solana:</b> the largest circulating accounts (Solana RPC <code>getLargestAccounts</code>). An account counts as exposed if its address is on the Ed25519 curve, because then the address is the public key.</li>
     <li><b>USD</b> uses CoinGecko prices at snapshot time. The headline is a floor: ETH and SOL only cover the largest holders.</li>
     <li>Computed once a day by a <a href="https://github.com/meemimos/pqxposed/blob/main/scripts/xposure.mjs">public script</a> in GitHub Actions. Only public rich-list addresses are used. No visitor data is involved.</li>

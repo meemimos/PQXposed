@@ -50,7 +50,8 @@ async function eth() {
     next = j.next_page_params;
     await sleep(300);
   }
-  const top = items.slice(0, ETH_TOP);
+  const seen = new Set();
+  const top = items.filter(a => !seen.has(a.hash) && seen.add(a.hash)).slice(0, ETH_TOP);
   let exp = 0, tot = 0, contracts = 0, ok = 0;
   for (const a of top) {
     const bal = Number(BigInt(a.coin_balance || '0')) / 1e18;
@@ -64,7 +65,8 @@ async function eth() {
     await sleep(100);
   }
   if (ok < top.length * 0.9) throw new Error(`ETH: only ${ok}/${top.length} lookups succeeded`);
-  return { n: top.length, tot: r0(tot), exp: r0(exp), contracts: r0(contracts), pct: r1(100 * exp / tot) };
+  // pct = share of wallet-held (non-contract) ETH among the top holders that is exposed.
+  return { n: top.length, tot: r0(tot), exp: r0(exp), contracts: r0(contracts), pct: r1(100 * exp / (tot - contracts)) };
 }
 
 async function sol() {

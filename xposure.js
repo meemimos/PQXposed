@@ -15,15 +15,14 @@ $('usd').textContent = money(L.usd);
 const prev = hist.find(h => h.d >= new Date(Date.parse(L.d) - 30 * 864e5).toISOString().slice(0, 10));
 if (prev && prev !== L) { const d = (L.usd - prev.usd) / prev.usd * 100; $('chg').innerHTML = `<b class="hotc">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}% in 30 days</b>`; }
 $('kBtc').textContent = `${amt(L.btc.exp)} BTC`; $('kBtcS').textContent = `${L.btc.pct}% of supply · Glassnode`;
-$('kEth').textContent = `${amt(L.eth.exp)} ETH`; $('kEthS').textContent = `${L.eth.pct}% of top ${L.eth.n}`;
+$('kEth').textContent = `${amt(L.eth.exp)} ETH`; $('kEthS').textContent = `${L.eth.pct}% of wallet ETH, top ${L.eth.n}`;
 if (L.sol) { $('kSol').textContent = `${amt(L.sol.exp)} SOL`; $('kSolS').textContent = `${L.sol.pct}% of top ${L.sol.n}${L.sol.stale ? ' · not refreshed today' : ''}`; } else { $('kSol').textContent = '~100%'; $('kSolS').textContent = 'by design · measurement coming soon'; }
 
 const g = gn.points.filter(p => p.d <= L.d).at(-1);
 if (g.structural) { const s = g.structural / g.btc * g.pct; bar($('bBtc'), [[s, C.btc], [g.pct - s, C.btc, .5]]); $('dBtc').innerHTML = `<b style="color:${C.btc}">${amt(g.structural)} by design</b> (P2PK, Taproot) · ${amt(g.reuse)} from reuse. As of ${fmtD(g.d)}.`; }
 else { bar($('bBtc'), [[L.btc.pct, C.btc]]); $('dBtc').innerHTML = `<b style="color:${C.btc}">${amt(L.btc.exp)} BTC</b>, ${L.btc.pct}% of supply. Glassnode, ${fmtD(L.btc.asOf)}.`; }
-const ec = L.eth.contracts / L.eth.tot * 100;
-bar($('bEth'), [[L.eth.pct, C.eth], [ec, C.eth, .3]]);
-$('dEth').innerHTML = `<b style="color:${C.eth}">${amt(L.eth.exp)} ETH exposed</b> · ${amt(L.eth.contracts)} in contracts (no key) · of ${amt(L.eth.tot)} in the top ${L.eth.n}.`;
+bar($('bEth'), [[L.eth.pct, C.eth]]);
+$('dEth').innerHTML = `<b style="color:${C.eth}">${amt(L.eth.exp)} ETH exposed</b> of ${amt(L.eth.tot - L.eth.contracts)} held by wallets in the top ${L.eth.n} accounts. ${amt(L.eth.contracts)} more sits in contracts, which have no key.`;
 if (L.sol) { bar($('bSol'), [[L.sol.pct, C.sol]]); $('dSol').innerHTML = `<b style="color:${C.sol}">${amt(L.sol.exp)} SOL on-curve</b> of ${amt(L.sol.tot)} in the ${L.sol.n} largest accounts.`; }
 else $('dSol').textContent = 'Every Solana wallet address is its public key. Daily measurement coming soon.';
 $('mBtc').innerHTML = `Latest: <a href="${g.src}" target="_blank" rel="noopener">${fmtD(g.d)}</a>.`;
