@@ -1,0 +1,72 @@
+// Blockchain Xposure page. Reads same-origin static JSON only.
+const $ = id => document.getElementById(id);
+const C = { btc: '#FF2D8A', eth: '#8B7CFF', sol: '#22D3A6' };
+const money = v => v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.round(v / 1e6)}M`;
+const amt = v => v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : `${Math.round(v)}`;
+const fmtD = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const bar = (el, parts) => { el.innerHTML = parts.map(([w, c, o]) => `<div style="width:${w}%;background:${c};opacity:${o || 1}"></div>`).join(''); };
+
+const [hist, gn] = await Promise.all(['history', 'btc-glassnode'].map(f => fetch(`/data/xposure/${f}.json`).then(r => r.json())));
+const L = hist.at(-1);
+if (!L) { $('usd').textContent = 'Soon'; throw new Error('no data yet'); }
+
+$('upd').textContent = fmtD(L.d);
+$('usd').textContent = money(L.usd);
+const prev = hist.find(h => h.d >= new Date(Date.parse(L.d) - 30 * 864e5).toISOString().slice(0, 10));
+if (prev && prev !== L) { const d = (L.usd - prev.usd) / prev.usd * 100; $('chg').innerHTML = `<b class="hotc">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}% in 30 days</b>`; }
+$('kBtc').textContent = `${amt(L.btc.exp)} BTC`; $('kBtcS').textContent = `${L.btc.pct}% of supply · Glassnode`;
+$('kEth').textContent = `${amt(L.eth.exp)} ETH`; $('kEthS').textContent = `${L.eth.pct}% of top ${L.eth.n}`;
+$('kSol').textContent = `${amt(L.sol.exp)} SOL`; $('kSolS').textContent = `${L.sol.pct}% of top ${L.sol.n}`;
+
+const g = gn.points.filter(p => p.d <= L.d).at(-1);
+if (g.structural) { const s = g.structural / g.btc * g.pct; bar($('bBtc'), [[s, C.btc], [g.pct - s, C.btc, .5]]); $('dBtc').innerHTML = `<b style="color:${C.btc}">${amt(g.structural)} by design</b> (P2PK, Taproot) · ${amt(g.reuse)} from reuse. As of ${fmtD(g.d)}.`; }
+else { bar($('bBtc'), [[L.btc.pct, C.btc]]); $('dBtc').innerHTML = `<b style="color:${C.btc}">${amt(L.btc.exp)} BTC</b>, ${L.btc.pct}% of supply. Glassnode, ${fmtD(L.btc.asOf)}.`; }
+const ec = L.eth.contracts / L.eth.tot * 100;
+bar($('bEth'), [[L.eth.pct, C.eth], [ec, C.eth, .3]]);
+$('dEth').innerHTML = `<b style="color:${C.eth}">${amt(L.eth.exp)} ETH exposed</b> · ${amt(L.eth.contracts)} in contracts (no key) · of ${amt(L.eth.tot)} in the top ${L.eth.n}.`;
+bar($('bSol'), [[L.sol.pct, C.sol]]);
+$('dSol').innerHTML = `<b style="color:${C.sol}">${amt(L.sol.exp)} SOL on-curve</b> of ${amt(L.sol.tot)} in the ${L.sol.n} largest accounts.`;
+$('mBtc').innerHTML = `Latest: <a href="${g.src}" target="_blank" rel="noopener">${fmtD(g.d)}</a>.`;
+$('mEthN').textContent = L.eth.n;
+
+const share = `${money(L.usd)} in BTC, ETH and SOL sits behind public keys already on chain. Is yours part of it?`;
+$('ogN').textContent = money(L.usd); $('ogD').textContent = fmtD(L.d);
+$('shareX').href = `https://x.com/intent/post?text=${encodeURIComponent(share)}&url=${encodeURIComponent('https://pqxposed.vercel.app/xposure')}`;
+$('copy').onclick = async () => { await navigator.clipboard.writeText('https://pqxposed.vercel.app/xposure'); $('copy').textContent = 'Copied'; };
+
+// Chart
+const series = unit => {
+  const btcPts = [...gn.points.filter(p => p.d < hist[0].d).map(p => ({ d: p.d, pct: p.pct, usd: null })), ...hist.map(h => ({ d: h.d, pct: h.btc.pct, usd: h.btc.exp * h.px.BTC }))];
+  return [
+    ['btc', 'BTC', btcPts],
+    ['eth', 'ETH', hist.map(h => ({ d: h.d, pct: h.eth.pct, usd: h.eth.exp * h.px.ETH }))],
+    ['sol', 'SOL', hist.map(h => ({ d: h.d, pct: h.sol.pct, usd: h.sol.exp * h.px.SOL }))],
+  ].map(([k, n, pts]) => [k, n, pts.filter(p => p[unit] != null)]);
+};
+function draw(unit) {
+  const W = 1180, H = 320, P = 48, S = series(unit), all = S.flatMap(s => s[2]);
+  const t = all.map(p => Date.parse(p.d)), t0 = Math.min(...t), t1 = Math.max(...t, t0 + 864e5);
+  const ymax = unit === 'pct' ? 100 : Math.max(...all.map(p => p.usd)) * 1.15;
+  const X = d => P + (Date.parse(d) - t0) / (t1 - t0) * (W - P - 20), Y = v => H - 30 - v / ymax * (H - 60);
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const v = ymax * i / 4, y = Y(v); s += `<line x1="${P}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y + 4}" fill="var(--mute)" font-size="12">${unit === 'pct' ? v + '%' : money(v)}</text>`; }
+  [t0, (t0 + t1) / 2, t1].forEach(v => { const d = new Date(v).toISOString().slice(0, 10); s += `<text x="${X(d)}" y="${H - 8}" fill="var(--mute)" font-size="12" text-anchor="${v === t0 ? 'start' : v === t1 ? 'end' : 'middle'}">${fmtD(d)}</text>`; });
+  for (const [k, , pts] of S) {
+    if (!pts.length) continue;
+    s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p.d) + ' ' + Y(p[unit])).join('')}" fill="none" stroke="${C[k]}" stroke-width="3"/>`;
+    s += pts.map(p => `<circle cx="${X(p.d)}" cy="${Y(p[unit])}" r="${pts.length < 40 ? 4 : 0}" fill="${C[k]}"/>`).join('');
+  }
+  const svg = $('chart'); svg.innerHTML = s;
+  svg.onmousemove = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+    const lines = S.map(([k, n, pts]) => { const p = pts.reduce((a, b) => Math.abs(X(b.d) - x) < Math.abs(X(a.d) - x) ? b : a, pts[0]); return p && `<span style="color:${C[k]}">${n} ${unit === 'pct' ? p.pct + '%' : money(p.usd)}</span> <span class="sm">${fmtD(p.d)}</span>`; }).filter(Boolean);
+    const tip = $('tip'); tip.innerHTML = lines.join('<br>'); tip.style.display = 'block';
+    tip.style.left = Math.min(e.clientX - r.left + 30, r.width - 180) + 'px'; tip.style.top = (e.clientY - r.top + 40) + 'px';
+  };
+  svg.onmouseleave = () => { $('tip').style.display = 'none'; };
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw(b.dataset.u);
+});
+draw('pct');

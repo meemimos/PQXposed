@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blockchain Xposure: how much crypto sits behind exposed keys | PQXposed</title>
+<meta name="description" content="Daily tracker of how much BTC, ETH and SOL sits in addresses whose public key is already on chain. Open data, open method.">
+<link rel="canonical" href="https://pqxposed.vercel.app/xposure">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PQXposed">
+<meta property="og:url" content="https://pqxposed.vercel.app/xposure">
+<meta property="og:title" content="Blockchain Xposure: crypto behind exposed keys, updated daily">
+<meta property="og:description" content="How much BTC, ETH and SOL a quantum computer could target today. Open data, open method.">
+<meta property="og:image" content="https://pqxposed.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Vercel Web Analytics: cookieless, anonymous page views. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.xh{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end;margin-top:18px}
+.big{font:800 clamp(56px,9vw,112px)/1 Overpass,sans-serif;color:var(--hot);letter-spacing:-2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.kpi b{display:block;font-size:26px}.kpi span{font-size:13px;color:var(--mute)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:34px;border:0;border-radius:0;background:transparent;color:var(--mute);font-size:14px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lg{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ch img{width:28px;height:28px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 6px;background:var(--line)}
+.sm{font-size:13px;color:var(--mute)}
+.xshare{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.xog{aspect-ratio:1200/630;border-radius:14px;background:radial-gradient(circle at 85% 20%,#3a0f2a,#0A0B10 60%);color:#F5F6FA;border:1px solid var(--line);padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between}
+.xog .n{font:800 clamp(36px,6vw,64px)/1 Overpass,sans-serif;color:#FF2D8A}
+#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:none;white-space:nowrap}
+@media(max-width:860px){.xh,.xshare{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nrow">
+  <a class="logo" href="/"><img class="logo-img" src="logo-white.png" alt="PQXposed" width="720" height="203"></a>
+  <div class="links"><a href="/#check">Check</a><a href="/#portfolio">Portfolio</a><a href="/#whales">Leaderboard</a><a href="/xposure" aria-current="page" style="color:#FF6FB5;font-weight:700">Xposure</a><a href="/#safe">Get safe</a></div>
+</div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+  <span class="tag hotc">Blockchain Xposure · updated daily · <span id="upd">–</span></span>
+  <div class="xh">
+    <div>
+      <div class="big" id="usd">–</div>
+      <h1 style="font-size:clamp(24px,3.4vw,32px);margin-top:10px">in BTC, ETH and SOL sits behind a public key that is already on chain.</h1>
+      <p class="lead">At least. A large enough quantum computer could target it. <span id="chg"></span></p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Bitcoin</span><b id="kBtc">–</b><span id="kBtcS">–</span></div>
+      <div class="kpi"><span>Ethereum</span><b id="kEth">–</b><span id="kEthS">–</span></div>
+      <div class="kpi"><span>Solana</span><b id="kSol">–</b><span id="kSolS">–</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap panel" style="position:relative">
+  <div class="tb"><h3 style="margin:0">Exposed share over time</h3>
+    <div class="seg" role="group" aria-label="Unit"><button type="button" data-u="pct" aria-pressed="true">% exposed</button><button type="button" data-u="usd" aria-pressed="false">USD</button></div></div>
+  <div class="lg"><span><i style="background:#FF2D8A"></i>BTC (all supply)</span><span><i style="background:#8B7CFF"></i>ETH (top holders)</span><span><i style="background:#22D3A6"></i>SOL (largest accounts)</span></div>
+  <svg id="chart" viewBox="0 0 1180 320" style="width:100%;margin-top:10px" role="img" aria-label="Exposed share per chain over time"></svg>
+  <div id="tip"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>By chain</h2>
+  <div class="cards">
+    <div class="panel"><div class="ch"><img src="chains/btc.svg" alt=""><h3 style="margin:0">Bitcoin</h3></div>
+      <div class="bar" id="bBtc"></div><div class="sm" id="dBtc"></div>
+      <p class="sm" style="margin-top:10px">Fix: move to a fresh address that has never spent.</p></div>
+    <div class="panel"><div class="ch"><img src="chains/eth.svg" alt=""><h3 style="margin:0">Ethereum</h3></div>
+      <div class="bar" id="bEth"></div><div class="sm" id="dEth"></div>
+      <p class="sm" style="margin-top:10px">Any account that has sent a transaction has shown its key.</p></div>
+    <div class="panel"><div class="ch"><img src="chains/sol.svg" alt=""><h3 style="margin:0">Solana</h3></div>
+      <div class="bar" id="bSol"></div><div class="sm" id="dSol"></div>
+      <p class="sm" style="margin-top:10px">A Solana wallet address is the public key. Fix: Winternitz vault.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap xshare">
+  <div class="xog" aria-hidden="true"><img src="logo-white.png" alt="" style="height:30px;width:auto;align-self:flex-start">
+    <div><div class="n" id="ogN">–</div><div style="font:800 clamp(16px,2.4vw,24px) Overpass,sans-serif">of crypto sits behind exposed keys</div></div>
+    <div class="sm">pqxposed.vercel.app/xposure · <span id="ogD"></span></div></div>
+  <div><h2>Share the number</h2>
+    <div class="row"><a class="btn" id="shareX" target="_blank" rel="noopener">Share on X</a><button type="button" class="ghost" id="copy">Copy link</button></div>
+    <div class="row"><a class="btn ghost" href="#method">Methodology</a><a class="btn ghost" href="/data/xposure/history.json">Raw JSON</a></div>
+    <p class="hint">Is your wallet part of it? <a href="/#check" class="hotc"><b>Check an address →</b></a></p></div>
+</div></section>
+
+<section class="band" id="method" style="padding-top:0"><div class="wrap panel">
+  <h2>Methodology</h2>
+  <ul>
+    <li><b>Bitcoin:</b> Glassnode's published count of BTC whose public key is visible on chain (P2PK and Taproot outputs, plus addresses that have spent). Their data API is paid, so we add each new figure they publish. <span id="mBtc"></span></li>
+    <li><b>Ethereum:</b> the <span id="mEthN">250</span> largest accounts by balance (Blockscout). An account counts as exposed if it is a regular wallet that has sent at least one transaction. Contracts have no private key and are not counted.</li>
+    <li><b>Solana:</b> the largest circulating accounts (Solana RPC <code>getLargestAccounts</code>). An account counts as exposed if its address is on the Ed25519 curve, because then the address is the public key.</li>
+    <li><b>USD</b> uses CoinGecko prices at snapshot time. The headline is a floor: ETH and SOL only cover the largest holders.</li>
+    <li>Computed once a day by a <a href="https://github.com/meemimos/pqxposed/blob/main/scripts/xposure.mjs">public script</a> in GitHub Actions. Only public rich-list addresses are used. No visitor data is involved.</li>
+  </ul>
+</div></section>
+</main>
+<script type="module" src="xposure.js"></script>
+</body>
+</html>
