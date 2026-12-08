@@ -9,7 +9,8 @@ import { b58, onCurve } from '../core.js';
 const DIR = new URL('../data/xposure/', import.meta.url);
 const ETH_TOP = Number(process.env.ETH_TOP || 250);
 const ETH_RPC = [process.env.ETH_RPC_URL, 'https://ethereum-rpc.publicnode.com', 'https://eth.llamarpc.com'].filter(Boolean);
-const SOL_RPC = [process.env.SOL_RPC_URL, 'https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'].filter(Boolean);
+// getLargestAccounts is disabled on most free public RPCs. Set SOL_RPC_URL (e.g. a free Helius key) as a repo secret.
+const SOL_RPC = [process.env.SOL_RPC_URL, 'https://api.mainnet-beta.solana.com', 'https://solana.drpc.org', 'https://solana-rpc.publicnode.com'].filter(Boolean);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(url, opts = {}, tries = 4) {
@@ -28,7 +29,7 @@ async function rpc(urls, method, params) {
       const j = await get(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }, 2);
       if (j.error) throw new Error(j.error.message);
       return j.result;
-    } catch (e) { last = e; }
+    } catch (e) { last = e; console.warn(`${method} via ${new URL(u).host}: ${e.message}`); }
   }
   throw last;
 }
@@ -84,15 +85,18 @@ const r0 = x => Math.round(x), r1 = x => Math.round(x * 10) / 10;
 const today = new Date().toISOString().slice(0, 10);
 const gn = JSON.parse(await readFile(new URL('btc-glassnode.json', DIR), 'utf8')).points.filter(p => p.d <= today).at(-1);
 
-const [px, e, s] = await Promise.all([prices(), eth(), sol()]);
+// SOL is optional: if no RPC answers getLargestAccounts, keep the last good SOL figures (marked stale).
+const prevRows = JSON.parse(await readFile(new URL('history.json', DIR), 'utf8'));
+const lastSol = prevRows.map(h => h.sol).filter(x => x && !x.stale).at(-1) || null;
+const [px, e, s] = await Promise.all([prices(), eth(), sol().catch(err => { console.warn('SOL skipped:', err.message); return lastSol && { ...lastSol, stale: true }; })]);
 const row = {
   d: today, m: 1, px,
   btc: { exp: gn.btc, pct: gn.pct, asOf: gn.d, src: gn.src },
   eth: e, sol: s,
 };
-row.usd = r0(gn.btc * px.BTC + e.exp * px.ETH + s.exp * px.SOL);
+row.usd = r0(gn.btc * px.BTC + e.exp * px.ETH + (s ? s.exp * px.SOL : 0));
 
-const hist = JSON.parse(await readFile(new URL('history.json', DIR), 'utf8')).filter(h => h.d !== today);
+const hist = prevRows.filter(h => h.d !== today);
 hist.push(row);
 await writeFile(new URL('history.json', DIR), JSON.stringify(hist) + '\n');
 await writeFile(new URL('latest.json', DIR), JSON.stringify({ updated: new Date().toISOString(), ...row }, null, 2) + '\n');
