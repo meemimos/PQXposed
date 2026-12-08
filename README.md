@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" alt="PQXposed" width="420"></p>
+
 # PQXposed
 
 **Is your crypto already exposed to quantum computers?** Paste a Solana, Bitcoin or Ethereum address and PQXposed tells you whether its public key is already on chain, how long it has been exposed, and how much would be at risk on Q-day.
@@ -12,7 +14,7 @@ A large enough quantum computer running Shor's algorithm can turn a public key i
 - **BIP-361 freeze simulator**: when legacy BTC would be frozen under the draft proposal
 - **You vs. Satoshi** and a **live leaderboard** of the biggest exposed exchange and whale wallets
 - **Portfolio scan**: up to 20 addresses, one combined number
-- **Share badges**: Quantum Ready, Exposed, Sitting Duck or Satoshi-tier, with your address hidden by default
+- **Share badges**: Quantum Ready, Xposed (shown as a stamp), Sitting Duck or Satoshi-tier, with your address hidden by default
 - **Get-safe playbook** for each chain
 
 ## How exposure is decided

@@ -48,7 +48,7 @@ function tier(res) {
   if (res.exposed === false) return ['Quantum Ready', 'okc'];
   if (res.exposed == null) return ['Unknown', 'midc'];
   const u = usdOf(res);
-  return u >= 1e7 ? ['Satoshi-tier', 'hotc'] : u >= 1e5 ? ['Sitting Duck', 'hotc'] : ['Exposed', 'hotc'];
+  return u >= 1e7 ? ['Satoshi-tier', 'hotc'] : u >= 1e5 ? ['Sitting Duck', 'hotc'] : ['Xposed', 'hotc'];
 }
 async function exposedSince(res) {
   if (!res.exposed || !res.live) return null;
@@ -74,8 +74,12 @@ async function check(a) {
   try { res.since = await exposedSince(res); } catch { res.since = 'fail'; }
   if (current === res) { renderTimer(); renderBadge(); }
 }
+const STAMP = new Image(); STAMP.src = 'xposed-stamp.png';
+const LOGO = new Image(); LOGO.src = 'logo.png';
+// "Xposed" is always shown as the stamp, built from the official logo.
+const lbl = (v, size = 'm') => v === 'Xposed' ? `<img class="stamp stamp-${size}" src="xposed-stamp.png" alt="Xposed">` : esc(v);
 function verdictOf(res) {
-  if (res.exposed === true) return ['Exposed', 'hotc', 'Your public key is on chain.'];
+  if (res.exposed === true) return ['Xposed', 'hotc', 'Your public key is on chain.'];
   if (res.exposed === false) return res.r.st === 'safe' || res.contract ? ['No private key', 'okc', 'Nothing here for a quantum computer to crack.'] : ['Hidden for now', 'okc', 'Your key is still behind a hash.'];
   return ['Couldn\'t confirm', 'midc', 'We couldn\'t reach the chain, so we can\'t tell whether this address has spent.'];
 }
@@ -87,7 +91,7 @@ function renderResult() {
   const vs = hot && u > 0 ? `Satoshi's ~1.1M BTC (${money(sat)}) is ${num(sat / u)}× your exposure.${whaleRows.length ? ` You'd sit at #${rank} on our exposed-whale leaderboard.` : ''}`
     : hot ? `You share the risk with Satoshi's ~1.1M BTC (${money(sat)}), just with an empty wallet.` : `Unlike Satoshi's ~1.1M BTC (${money(sat)}), your key isn't on display.`;
   $('out').innerHTML = `<span class="tag ${cls}">${esc(r.chain)} · ${esc(r.type)}</span>
-  <div class="verdict ${cls}">${v}</div><p>${line} ${esc(r.why)}</p>
+  <div class="verdict ${cls}">${lbl(v, 'l')}</div><p>${line} ${esc(r.why)}</p>
   ${res.note ? `<p><b>${esc(res.note)}</b></p>` : ''}
   ${res.fail ? `<p class="err">Live lookup failed (${esc(res.fail)}). Showing what the address format alone tells us.</p>` : ''}
   <div class="chain"><div><b>Private key</b>secret</div><div class="${hot ? 'brk' : 'safe'}"><b>${hot ? 'Breakable' : 'Out of reach'}</b>${hot ? "Shor's algorithm" : 'nothing to attack'}</div><div class="${hot ? 'brk' : ''}"><b>Public key</b>${hot ? 'visible on chain' : 'not visible'}</div></div>
@@ -145,12 +149,14 @@ function drawBadge(cv) {
   x.fillStyle = ink; x.fillRect(0, 0, W, H);
   x.strokeStyle = 'rgba(214,138,79,.35)'; x.lineWidth = 2;
   for (let i = 1; i < 16; i++) { x.beginPath(); x.arc(1080, 120, i * 46, 0, Math.PI * 2); x.stroke(); }
-  x.fillStyle = '#e6efe9'; x.font = '800 40px Overpass, sans-serif'; x.fillText('PQ', 70, 100);
-  const w = x.measureText('PQ').width; x.fillStyle = pink; x.fillText('X', 70 + w, 100);
-  x.fillStyle = '#e6efe9'; x.fillText('posed', 70 + w + x.measureText('X').width, 100);
+  // official logo, as-is, on a white chip
+  const lh = 64, lw = lh * LOGO.naturalWidth / (LOGO.naturalHeight || 1);
+  x.fillStyle = '#fff'; x.beginPath(); x.roundRect(56, 44, lw + 28, lh + 20, 14); x.fill();
+  if (LOGO.complete && LOGO.naturalWidth) x.drawImage(LOGO, 70, 54, lw, lh);
   x.font = '600 30px Overpass, sans-serif'; x.fillStyle = '#9fb3ba';
   x.fillText(`My ${res.chain} wallet${showAddr ? ' ' + short(res.a) : ''} is`, 70, 230);
-  x.fillStyle = hot ? '#ff4fa8' : '#5fd39a'; x.font = '800 120px Overpass, sans-serif'; x.fillText(t, 66, 360);
+  if (t === 'Xposed' && STAMP.complete && STAMP.naturalWidth) x.drawImage(STAMP, 58, 248, 150 * STAMP.naturalWidth / STAMP.naturalHeight, 150);
+  else { x.fillStyle = hot ? '#ff4fa8' : '#5fd39a'; x.font = '800 120px Overpass, sans-serif'; x.fillText(t, 66, 360); }
   x.fillStyle = '#e6efe9'; x.font = '600 38px Overpass, sans-serif';
   const s = current.since, d = s && s.t ? `${s.atLeast ? '' : ''}key public for ${num(days(s.t))} days` : hot ? 'public key on chain' : 'public key still hidden';
   x.fillText(hot ? `${money(usdOf(res))} at risk on Q-day · ${d}` : d, 70, 450);
@@ -159,12 +165,12 @@ function drawBadge(cv) {
 function renderBadge() {
   const res = current, [t, cls] = tier(res);
   const text = res.exposed ? `My ${res.chain} wallet is "${t}" on PQXposed: ${money(usdOf(res))} with its public key already on chain, waiting for Q-day. Check yours:` : `My ${res.chain} wallet is "${t}" on PQXposed. Is yours exposed to quantum computers?`;
-  $('badge').innerHTML = `<h3>Share your tier: <span class="${cls}">${esc(t)}</span></h3><canvas id="cv" width="1200" height="630" aria-label="Share badge"></canvas>
+  $('badge').innerHTML = `<h3>Share your tier: <span class="${cls}">${lbl(t)}</span></h3><canvas id="cv" width="1200" height="630" aria-label="Share badge"></canvas>
   <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sa" ${showAddr ? 'checked' : ''} style="width:20px;height:20px"> Show a shortened address on the badge</label>
   <div class="row"><button id="dl">Download PNG</button><a class="btn ghost" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(location.origin + location.pathname)}">Post on X</a></div>
   <p class="src">Attach the PNG to your post. Your address is hidden unless you tick the box.</p>`;
   const cv = $('cv');
-  document.fonts.ready.then(() => drawBadge(cv));
+  Promise.all([document.fonts.ready, LOGO.decode().catch(() => {}), STAMP.decode().catch(() => {})]).then(() => drawBadge(cv));
   $('sa').onchange = e => { showAddr = e.target.checked; drawBadge(cv); };
   $('dl').onclick = () => { const l = document.createElement('a'); l.download = `pqxposed-${t.toLowerCase().replace(/\W+/g, '-')}.png`; l.href = cv.toDataURL('image/png'); l.click(); };
 }
@@ -192,7 +198,7 @@ function drawScan(rows) {
   $('scanOut').innerHTML = `<div class="figs"><div class="hot"><b>${money(exp)}</b>exposed</div><div><b>${money(safe)}</b>hidden or keyless</div><div><b>${total ? num(exp / total * 100) : 0}%</b>of scanned value exposed</div></div>
   <div class="scroll"><table><thead><tr><th>Address</th><th>Type</th><th>Status</th><th class="r">Balance</th><th class="r">At risk</th></tr></thead><tbody>${rows.map(r => r.err
     ? `<tr><td class="mono">${esc(short(r.a))}</td><td colspan="4" class="err">${esc(r.err)}</td></tr>`
-    : `<tr><td class="mono">${esc(short(r.a))}</td><td>${esc(r.chain)} ${esc(r.r.type)}</td><td class="${verdictOf(r)[1]}">${verdictOf(r)[0]}</td><td class="r">${r.bal == null ? '–' : num(r.bal, 4)}</td><td class="r">${r.exposed ? money(usdOf(r)) : '$0'}</td></tr>`).join('')}</tbody></table></div>`;
+    : `<tr><td class="mono">${esc(short(r.a))}</td><td>${esc(r.chain)} ${esc(r.r.type)}</td><td class="${verdictOf(r)[1]}">${lbl(verdictOf(r)[0], 's')}</td><td class="r">${r.bal == null ? '–' : num(r.bal, 4)}</td><td class="r">${r.exposed ? money(usdOf(r)) : '$0'}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- live whale leaderboard ---------- */
@@ -202,7 +208,7 @@ async function loadWhales() {
   const draw = () => {
     const rows = [sat, ...whaleRows].sort((p, q) => (q.exposed ? usdOf(q) : -1) - (p.exposed ? usdOf(p) : -1));
     $('wb').innerHTML = rows.map((w, i) => `<tr><td>${i + 1}</td><td><b>${esc(w.name)}</b>${w.a ? `<br><a class="mono" href="${esc(EXPLORER[w.chain](w.a))}" target="_blank" rel="noopener">${esc(short(w.a))}</a>` : ''}</td><td>${esc(w.chain)}</td>
-      <td class="${w.err ? 'midc' : verdictOf(w)[1]}">${w.err ? 'Lookup failed' : w.exposed ? 'Exposed' : verdictOf(w)[0]}</td><td class="r">${w.bal == null ? '–' : num(w.bal, 0) + ' ' + w.chain}</td><td class="r ${w.exposed ? 'hotc' : ''}">${w.exposed ? money(usdOf(w)) : '$0'}</td></tr>`).join('')
+      <td class="${w.err ? 'midc' : verdictOf(w)[1]}">${w.err ? 'Lookup failed' : lbl(verdictOf(w)[0], 's')}</td><td class="r">${w.bal == null ? '–' : num(w.bal, 0) + ' ' + w.chain}</td><td class="r ${w.exposed ? 'hotc' : ''}">${w.exposed ? money(usdOf(w)) : '$0'}</td></tr>`).join('')
       + (whaleRows.length < WHALES.length ? `<tr><td colspan="6" class="src">Loading ${WHALES.length - whaleRows.length} more from the chain…</td></tr>` : '');
   };
   draw();
