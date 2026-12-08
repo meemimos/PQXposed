@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-08T08:22:45.662Z",
+  "d": "2026-12-08",
+  "m": 1,
+  "px": {
+    "BTC": 47559,
+    "ETH": 1441.89,
+    "SOL": 59.45
+  },
+  "btc": {
+    "exp": 6260000,
+    "pct": 31.2,
+    "asOf": "2026-10-08",
+    "src": "https://forklog.com/en/news/glassnode-assesses-bitcoin-with-exposed-public-keys"
+  },
+  "eth": {
+    "n": 250,
+    "tot": 123237125,
+    "exp": 15959501,
+    "contracts": 101265906,
+    "pct": 13
+  },
+  "sol": null,
+  "usd": 320731184897
+}
