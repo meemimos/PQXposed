@@ -8,58 +8,72 @@ const VECTORS = [
     input: '03678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb6',
     chain: 'BTC',
     type: 'Raw public key (P2PK)',
+    st: 'hot',
   },
   {
     name: 'BTC P2PKH (genesis block address)',
     input: '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa',
     chain: 'BTC',
     type: 'Legacy (P2PKH)',
+    st: 'cond',
   },
   {
     name: 'BTC P2SH (Binance cold wallet)',
     input: '34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo',
     chain: 'BTC',
     type: 'Script hash (P2SH)',
+    st: 'cond',
   },
   {
     name: 'BTC P2WPKH (Robinhood cold wallet)',
     input: 'bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v2',
     chain: 'BTC',
     type: 'Native SegWit (P2WPKH)',
+    st: 'cond',
   },
   {
     name: 'BTC P2WSH (Bitfinex cold wallet)',
     input: 'bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97',
     chain: 'BTC',
     type: 'SegWit script (P2WSH)',
+    st: 'cond',
   },
   {
     name: 'BTC Taproot P2TR (BIP-86 test vector)',
     input: 'bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr',
     chain: 'BTC',
     type: 'Taproot (P2TR)',
+    st: 'hot',
   },
   {
     name: 'ETH EOA (vitalik.eth)',
     input: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
     chain: 'ETH',
     type: 'Externally owned account or contract',
+    st: 'cond',
   },
   {
     name: 'SOL wallet on curve (Binance hot wallet)',
     input: '5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9',
     chain: 'SOL',
     type: 'Ed25519 wallet (on curve)',
+    st: 'hot',
   },
   {
     name: 'SOL PDA off curve',
     input: '6Xichf7e3g1Qe7DUh5bV6SNgnz3GHj4vqqrVBSq2phoy',
     chain: 'SOL',
     type: 'Program-derived address (off curve)',
+    st: 'safe',
   },
   {
     name: 'Invalid bech32 checksum',
     input: 'bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v3',
+    expectErr: true,
+  },
+  {
+    name: 'Invalid bech32m checksum',
+    input: 'bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3298',
     expectErr: true,
   },
   {
@@ -83,10 +97,10 @@ for (const v of VECTORS) {
       ? `err="${res.err}"`
       : `expected err, got ${JSON.stringify(res)}`;
   } else {
-    ok = Boolean(res && !res.err && res.chain === v.chain && res.type === v.type);
+    ok = Boolean(res && !res.err && res.chain === v.chain && res.type === v.type && res.st === v.st);
     detail = ok
-      ? `${res.chain} — ${res.type}`
-      : `expected { chain: ${JSON.stringify(v.chain)}, type: ${JSON.stringify(v.type)} }, got ${JSON.stringify(res)}`;
+      ? `${res.chain} — ${res.type} (${res.st})`
+      : `expected { chain: ${JSON.stringify(v.chain)}, type: ${JSON.stringify(v.type)}, st: ${JSON.stringify(v.st)} }, got ${JSON.stringify(res)}`;
   }
 
   if (ok) {
