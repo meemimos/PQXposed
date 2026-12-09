@@ -9,6 +9,7 @@
 //   BITCOIN_RPC_URL=http://user:pass@127.0.0.1:8332 node scripts/p2pk-dataset.mjs --to 875000
 //   (or --cookie ~/.bitcoin/.cookie with --rpc http://127.0.0.1:8332)
 // Options: --out data/p2pk  --concurrency 8  --full (ignore the existing manifest and rebuild)
+//          --max-seconds N (stop cleanly after N seconds and record the last complete height; rerun to continue)
 //
 // Output: 256 shards <first byte of hash160>.json, each { "<hash160>": [[keys as on chain], height, blockTime] },
 // plus manifest.json with the build height, counts and the sha256 of every shard.
@@ -23,6 +24,7 @@ const OUT = opt('out', 'data/p2pk');
 const TO = Number(opt('to'));
 const CONC = Number(opt('concurrency', 8));
 const FULL = args.includes('--full');
+const MAX_MS = Number(opt('max-seconds', 0)) * 1000;
 let RPC = opt('rpc', process.env.BITCOIN_RPC_URL || 'http://127.0.0.1:8332');
 const cookie = opt('cookie');
 if (!Number.isInteger(TO) || TO < 0) { console.error('Pass a pinned block height: --to <height>'); process.exit(2); }
@@ -74,12 +76,17 @@ function addBlock(b) {
   }
 }
 const t0 = Date.now();
+let done = from - 1; // last height fully processed
 for (let h = from; h <= TO; h += CONC) {
+  if (MAX_MS && Date.now() - t0 > MAX_MS) break;
   const hs = Array.from({ length: Math.min(CONC, TO - h + 1) }, (_, i) => h + i);
   const blocks = await Promise.all(hs.map(async n => rpc('getblock', [await rpc('getblockhash', [n]), 2])));
   blocks.forEach(addBlock);
+  done = hs.at(-1);
   if (hs.at(-1) % 10000 < CONC) console.error(`height ${hs.at(-1)} · ${keys.size} keys · ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
+
+if (done < from) { console.error('No new blocks processed.'); process.exit(0); }
 
 // Write shards deterministically (sorted keys) so a rebuild at the same height is byte-identical.
 const shards = Array.from({ length: 256 }, () => ({}));
@@ -98,6 +105,6 @@ shards.forEach((s, i) => {
   digests[name] = sha256(Buffer.from(body)).toString('hex');
   maxBytes = Math.max(maxBytes, body.length);
 });
-const man = { version: 1, source: 'Bitcoin Core getblock verbosity 2, scriptPubKey.type == "pubkey"', height: TO, blockHash: await rpc('getblockhash', [TO]), outputs, keys: keys.size, entries, skipped, maxShardBytes: maxBytes, shards: digests };
+const man = { version: 1, source: 'Bitcoin Core getblock verbosity 2, scriptPubKey.type == "pubkey"', height: done, blockHash: await rpc('getblockhash', [done]), outputs, keys: keys.size, entries, skipped, maxShardBytes: maxBytes, shards: digests };
 writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
-console.error(`Done: height ${TO}, ${outputs} P2PK outputs, ${keys.size} keys, ${entries} entries, largest shard ${maxBytes} bytes.`);
+console.error(`${done < TO ? `Partial (rerun to continue to ${TO})` : 'Done'}: height ${done}, ${outputs} P2PK outputs, ${keys.size} keys, ${entries} entries, largest shard ${maxBytes} bytes.`);

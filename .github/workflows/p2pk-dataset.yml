@@ -1,0 +1,38 @@
+name: P2PK known-keys dataset
+# Builds data/p2pk/ from a Bitcoin Core RPC endpoint (your own node, or a hosted full node such as
+# Chainstack's free plan) and commits it to a branch for review. Long builds run in chunks: each job
+# stops before the 6 h limit, commits progress, and dispatches the next chunk until it reaches `to`.
+# Needs repo secret BITCOIN_RPC_URL (full, unpruned mainnet node; the URL may include the API key).
+on:
+  workflow_dispatch:
+    inputs:
+      to: { description: 'Pinned block height to build up to', required: true }
+      branch: { description: 'Branch to commit the dataset to', required: true, default: 'claude/project-thread-elw0kp-p2pk' }
+permissions: { contents: write, actions: write }
+concurrency: p2pk-dataset
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.branch }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build (up to 5.5 h of work)
+        run: node scripts/p2pk-dataset.mjs --to "${{ inputs.to }}" --max-seconds 19800 --concurrency 4
+        env:
+          BITCOIN_RPC_URL: ${{ secrets.BITCOIN_RPC_URL }}
+      - name: Commit progress
+        run: |
+          git config user.name "p2pk-dataset-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/p2pk
+          h=$(node -p "require('./data/p2pk/manifest.json').height")
+          git diff --cached --quiet || (git commit -m "P2PK dataset to height $h" && git push)
+          echo "HEIGHT=$h" >> "$GITHUB_ENV"
+      - name: Continue if not done
+        if: fromJSON(env.HEIGHT) < fromJSON(inputs.to)
+        run: gh workflow run p2pk-dataset.yml --ref "${{ github.ref_name }}" -f to="${{ inputs.to }}" -f branch="${{ inputs.branch }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
