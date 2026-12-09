@@ -42,12 +42,16 @@ jobs:
           2. Push. This workflow regenerates the `/intel` pages, `feed.xml` and `latest.json` on this branch.
           3. Merge once the check passes. It fails while any take or TL;DR bullet is still TODO.
 
+          Note: PRs and commits made by this bot don't start other workflow runs, so the check only runs after a human pushes a commit here (step 2).
+
           After merge, the PQIntel workflow run on `main` lists ready-to-post X drafts in its summary. Nothing is posted automatically.
           MD
-          )"
+          )" || { echo "::error::Branch $branch was pushed but the PR could not be opened. Enable Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests', then open a PR from $branch."; exit 1; }
 
-  check:
-    if: github.event_name == 'pull_request'
+  # On the bot's own pqintel/ branches, regenerate the pages after a maintainer edits takes in the GitHub UI.
+  # Kept apart from the tests so only this small job holds a write token.
+  regenerate:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'pqintel/') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: { contents: write }
@@ -56,9 +60,7 @@ jobs:
         with: { ref: '${{ github.event.pull_request.head.sha }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # On the bot's own branches, regenerate the pages after a maintainer edits takes in the GitHub UI.
-      - name: Regenerate pages on pqintel/ branches
-        if: startsWith(github.head_ref, 'pqintel/') && github.event.pull_request.head.repo.full_name == github.repository
+      - name: Regenerate and push
         env: { HEAD_REF: '${{ github.head_ref }}' }
         run: |
           node scripts/pqintel.mjs build
@@ -68,6 +70,21 @@ jobs:
           git add data/intel intel
           git commit -m "Regenerate PQIntel pages"
           git push origin "HEAD:$HEAD_REF"
+
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.pull_request.head.sha }}', persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # The regenerate job's push doesn't start a new run, so check the regenerated output here.
+      - name: Regenerate locally on pqintel/ branches
+        if: startsWith(github.head_ref, 'pqintel/')
+        run: node scripts/pqintel.mjs build
       - run: node tests/intel.test.mjs
       - run: node tests/core.test.mjs
 

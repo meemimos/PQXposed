@@ -37,7 +37,12 @@ export function validate(items, { allowTodo = false } = {}) {
     if (typeof it.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(it.id) || it.id.length > 90) errs.push(`${at}: id must be lowercase-kebab, at most 90 chars`);
     if (ids.has(it.id)) errs.push(`${at}: duplicate id`); ids.add(it.id);
     for (const k of ['title', 'source']) if (typeof it[k] !== 'string' || !it[k].trim()) errs.push(`${at}: "${k}" must be a non-empty string`);
-    try { const u = new URL(it.url); if (u.protocol !== 'https:') errs.push(`${at}: url must be https`); } catch { errs.push(`${at}: bad url`); }
+    try {
+      const u = new URL(it.url);
+      if (u.protocol !== 'https:') errs.push(`${at}: url must be https`);
+      if (u.username || u.password) errs.push(`${at}: url must not contain credentials`);
+      if (!u.hostname.includes('.')) errs.push(`${at}: url needs a real host`);
+    } catch { errs.push(`${at}: bad url`); }
     const nu = normUrl(it.url); if (urls.has(nu)) errs.push(`${at}: duplicate url`); urls.add(nu);
     for (const k of ['date', 'added']) if (!validDay(it[k])) errs.push(`${at}: "${k}" must be YYYY-MM-DD`);
     if (!Array.isArray(it.chains) || !it.chains.length || it.chains.some(c => !CHAINS.includes(c))) errs.push(`${at}: chains must be a non-empty subset of ${CHAINS.join(', ')}`);
@@ -361,8 +366,11 @@ export const FEEDS = [
 export const KEYWORDS = /\b(quantum|post-quantum|pqc|ml-dsa|slh-dsa|ml-kem|fips[- ]20[345]|bip[- ]?360|bip[- ]?361|p2qrh|p2mr|sphincs|winternitz|cnsa 2\.0|shor'?s)\b/i;
 const MAX_NEW = 15, MAX_AGE_DAYS = 14;
 
+const cp = n => (n >= 0x20 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff)) || n === 9 || n === 10 || n === 13 ? String.fromCodePoint(n) : ' ';
+// Decodes entities and strips control characters, which are invalid in feed.xml.
 const decode = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&#(\d+);/g, (_, n) => cp(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => cp(parseInt(n, 16)))
+  .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
   .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }[e])).replace(/\s+/g, ' ').trim();
 const tagText = (b, t) => { const m = b.match(new RegExp(`<${t}\\b[^>]*>([\\s\\S]*?)</${t}>`, 'i')); return m ? decode(m[1]) : ''; };
 
@@ -378,13 +386,14 @@ export function parseFeed(text) {
   return out;
 }
 
-const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 8).join('-') || 'item';
+// At most 8 words and 70 chars, so date + slug + suffix stays under the 90-char id limit.
+const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 8).join('-').slice(0, 70).replace(/-+$/, '') || 'item';
 const guessChains = (text, dflt) => {
   const c = [/\bbitcoin|\bbtc\b|\bbip[- ]?\d/i.test(text) && 'BTC', /\bethereum|\beth\b|\beip[- ]?\d/i.test(text) && 'ETH', /\bsolana|\bsol\b/i.test(text) && 'SOL'].filter(Boolean);
   return c.length ? c : dflt;
 };
 
-export async function collect({ today = new Date().toISOString().slice(0, 10), fetcher = fetch } = {}) {
+export async function collect({ today = new Date().toISOString().slice(0, 10), fetcher = fetch, log = console } = {}) {
   const items = load(), seen = new Set(items.map(i => normUrl(i.url))), ids = new Set(items.map(i => i.id));
   const cutoff = Date.parse(today) - MAX_AGE_DAYS * 864e5, found = [];
   for (const f of FEEDS) {
@@ -393,7 +402,7 @@ export async function collect({ today = new Date().toISOString().slice(0, 10), f
       const r = await fetcher(f.url, { headers: { 'user-agent': 'pqintel-collector (+https://github.com/meemimos/pqxposed)', accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml' }, signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       entries = parseFeed(await r.text());
-    } catch (e) { console.warn(`skip ${f.name}: ${e.message}`); continue; }
+    } catch (e) { log.warn(`skip ${f.name}: ${e.message}`); continue; }
     let n = 0;
     for (const e of entries) {
       if (/^Merge (pull request|branch)\b/i.test(e.title)) continue;
@@ -402,10 +411,14 @@ export async function collect({ today = new Date().toISOString().slice(0, 10), f
       const nu = normUrl(e.link); if (seen.has(nu)) continue; seen.add(nu);
       const date = e.date && !isNaN(e.date) ? e.date.toISOString().slice(0, 10) : today;
       let id = `${date}-${slug(e.title)}`; for (let k = 2; ids.has(id); k++) id = `${date}-${slug(e.title)}-${k}`; ids.add(id);
-      found.push({ id, title: e.title.slice(0, 160), url: e.link, source: f.name, date, added: today, chains: guessChains(`${e.title} ${e.summary}`, f.chains), tags: f.tags, take: 'TODO', tldr: ['TODO', 'TODO', 'TODO'], pinned: false });
+      const cand = { id, title: e.title.slice(0, 160), url: e.link, source: f.name, date, added: today, chains: guessChains(`${e.title} ${e.summary}`, f.chains), tags: f.tags, take: 'TODO', tldr: ['TODO', 'TODO', 'TODO'], pinned: false };
+      // One bad candidate must not fail the whole weekly run: skip it with a warning.
+      const bad = validate([cand], { allowTodo: true });
+      if (bad.length) { log.warn(`skip candidate from ${f.name}: ${bad.join('; ')}`); continue; }
+      found.push(cand);
       n++;
     }
-    console.log(`${f.name}: ${entries.length} entries, ${n} candidates`);
+    log.log(`${f.name}: ${entries.length} entries, ${n} candidates`);
   }
   const add = sorted(found).slice(0, MAX_NEW);
   if (add.length) writeFileSync(JSON_PATH, JSON.stringify([...items, ...add], null, 2) + '\n');
@@ -443,7 +456,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const d = drafts(oldItems, load());
     if (!d.length) { console.log('No new items to post.'); process.exit(0); }
     console.log(`## X drafts for ${d.length} new PQIntel item(s)\n\nPost these by hand. Each link unfurls with the item's title, take and the PQXposed card.\n`);
-    for (const x of d) console.log(`### ${x.id} (${x.chars}/280)\n\n\`\`\`text\n${x.text}\n\`\`\`\n`);
+    for (const x of d) {
+      const fence = '`'.repeat(Math.max(3, ...(x.text.match(/`+/g) || []).map(r => r.length + 1)));
+      console.log(`### ${x.id} (${x.chars}/280)\n\n${fence}text\n${x.text}\n${fence}\n`);
+    }
   } else {
     console.error('usage: node scripts/pqintel.mjs build [--check] | collect | drafts OLD.json');
     process.exit(2);

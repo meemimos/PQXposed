@@ -23,6 +23,8 @@ ok(validate([{ ...base, take: 'Time to buy.' }]).length === 1, 'schema rejects b
 ok(validate([{ ...base, chains: ['DOGE'] }]).length === 1, 'schema rejects unknown chains');
 ok(validate([{ ...base, tags: ['memes'] }]).length === 1, 'schema rejects unknown tags');
 ok(validate([{ ...base, url: 'http://example.com' }]).length === 1, 'schema rejects non-https urls');
+ok(validate([{ ...base, url: 'https://user:pass@example.com/a' }]).length === 1, 'schema rejects urls with credentials');
+ok(validate([{ ...base, url: 'https://' }]).length >= 1, 'schema rejects a bare https://');
 ok(validate([{ ...base, date: '2026-02-30' }]).length === 1, 'schema rejects impossible dates');
 ok(validate([base, { ...base, id: 'x-2', url: 'https://www.example.com/a/' }]).length === 1, 'schema rejects duplicate urls');
 ok(validate([{ ...base, tldr: ['One.', 'Two.'] }]).length === 1, 'schema requires exactly 3 TL;DR bullets');
@@ -63,6 +65,18 @@ ok(d.length === 1 && d[0].text.includes(`/intel/${items[0].id}`) && d[0].chars <
 ok(drafts([], [{ ...base, take: 'TODO' }]).length === 0, 'no X drafts for TODO items');
 ok(drafts([], [{ ...base, pinned: true }]).length === 0, 'no X drafts for pinned items');
 ok(xLength('hi https://example.com/very/long/path') === 26, 'counts links as 23 chars');
+
+// The collector skips bad candidates instead of failing the weekly run, and caps ids.
+{
+  const fs = await import('node:fs'), { collect } = await import('../scripts/pqintel.mjs');
+  const orig = fs.readFileSync(new URL('../data/intel/intel.json', import.meta.url), 'utf8');
+  const feed = '<rss><item><title>Cryptographically relevant quantum computers threaten implementation vulnerabilities everywhere</title><link>https://ex.com/long</link></item><item><title>quantum bare</title><link>https://</link></item><item><title>quantum &#1;ctl</title><link>https://ex.com/ctl</link></item></rss>';
+  let add = [];
+  try { add = await collect({ today: '2026-12-09', fetcher: async () => ({ ok: true, text: async () => feed }), log: { log() {}, warn() {} } }); }
+  finally { fs.writeFileSync(new URL('../data/intel/intel.json', import.meta.url), orig); }
+  ok(add.length === 2 && validate(add, { allowTodo: true }).length === 0, 'collector skips invalid candidates and caps long ids');
+  ok(add.every(a => !/[\u0000-\u001f]/.test(a.title)), 'collector strips control characters');
+}
 
 if (fail) { console.error(`\n${fail} failed`); process.exit(1); }
 console.log('\nall PQIntel tests passed');
