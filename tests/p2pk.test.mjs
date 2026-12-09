@@ -105,6 +105,12 @@ await t('failed shard fetch: unknown (never Hidden), says what failed, and is no
   assert.equal(r.exposed, false);
   assert.ok(calls.some(u => u.endsWith('/data/p2pk/00.json')), 'shard is fetched again after a failure');
 });
+await t('spent address with a failed shard fetch is still Xposed', async () => {
+  world = { '/address/1QLbz7JHiBTspS962RLKV8GndWFwi5j6Qr': stats(100, 50, 1, 1) }; shardFail = 503; // hash160 ff…ff: shard ff, not loaded yet
+  const r = await assess('1QLbz7JHiBTspS962RLKV8GndWFwi5j6Qr');
+  assert.equal(r.exposed, true); assert.equal(r.live, true); assert.match(r.note, /P2PK balance couldn't be checked/);
+  shardFail = null;
+});
 await t('failed Esplora fetch: unknown, never Hidden', async () => {
   world = { [`/address/${ADDR.b2}`]: 503 };
   const r = await assess(ADDR.b2);

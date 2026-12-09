@@ -46,9 +46,9 @@ try {
   });
 } finally { core.close(); }
 
-if (existsSync('data/p2pk/manifest.json')) {
-  await t('committed data/p2pk dataset passes integrity checks', () => { checkDataset('data/p2pk'); });
-} else {
-  console.log('SKIP  data/p2pk not built yet (run scripts/p2pk-dataset.mjs against a full node)');
-}
+// The site needs the dataset, so a missing one is a failure, not a skip.
+await t('committed data/p2pk dataset exists and passes integrity checks', () => {
+  assert.ok(existsSync('data/p2pk/manifest.json'), 'data/p2pk is not built yet: run scripts/p2pk-dataset.mjs against a full node');
+  checkDataset('data/p2pk');
+});
 console.log(`\nSummary: ${n} passed.`);

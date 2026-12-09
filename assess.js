@@ -23,8 +23,16 @@ export async function assess(a, opts = {}) {
       if (KNOWN_KEYS[a]) { res.keyIn = true; res.note = KNOWN_KEYS[a].note; }
       // Legacy addresses: also check the known-keys dataset for the same key in a P2PK output.
       // Both lookups must succeed, or the result is unknown.
-      const [d, kk] = await Promise.all([api.btc(a), r.type === 'Legacy (P2PKH)' && opts.knownKeys !== false ? knownKey(a) : null]);
+      const kkP = r.type === 'Legacy (P2PKH)' && opts.knownKeys !== false ? knownKey(a) : null;
+      kkP?.catch(() => {}); // handled below
+      const d = await api.btc(a);
       res.bal = d.bal; res.txs = d.txs; res.spent = d.spent;
+      let kk = null;
+      try { kk = await kkP; } catch (e) {
+        // A spent address is exposed whatever the dataset says; only its P2PK balance is unknown.
+        if (!d.spent && !res.keyIn) throw e;
+        res.note = 'P2PK balance couldn\'t be checked right now; the balance shown may be incomplete.';
+      }
       if (kk) {
         const ps = await Promise.all(kk.keys.map(async k => api.btcScripthash(await scripthash(p2pkScript(k)))));
         const p2pkSats = ps.reduce((s, p) => s + p.sats, 0);
