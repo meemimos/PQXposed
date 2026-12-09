@@ -1,42 +1,70 @@
 name: P2PK known-keys dataset
 # Builds data/p2pk/ from a Bitcoin Core RPC endpoint (your own node, or a hosted full node such as
-# Chainstack's free plan) and commits it to a branch for review. Long builds run in chunks: each job
-# stops before the 6 h limit, commits progress, and dispatches the next chunk until it reaches `to`.
+# Chainstack's free plan). Long builds run in chunks: each job works for up to 5.5 h, keeps its progress
+# in the Actions cache, and dispatches the next chunk. Only the finished dataset is committed, to
+# TARGET_BRANCH below, for review.
+#
+# Safety: the generator always runs from this workflow's own ref (the default branch). The target
+# branch is only read as data (its data/p2pk/*.json), so no branch code runs with the RPC secret.
 # Needs repo secret BITCOIN_RPC_URL (full, unpruned mainnet node; the URL may include the API key).
 on:
   workflow_dispatch:
     inputs:
       to: { description: 'Pinned block height to build up to', required: true, type: number }
-      branch: { description: 'Branch to commit the dataset to', required: true, default: 'claude/project-thread-elw0kp-p2pk' }
 permissions: { contents: write, actions: write }
 concurrency: p2pk-dataset
+env:
+  TARGET_BRANCH: claude/project-thread-elw0kp-p2pk # change for each refresh
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Check input
+        env: { TO: '${{ inputs.to }}' }
+        run: '[[ "$TO" =~ ^[0-9]+$ ]] || { echo "to must be a block height"; exit 1; }'
       - uses: actions/checkout@v4
-        with: { ref: '${{ inputs.branch }}' }
+        with: { path: code, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ env.TARGET_BRANCH }}', path: target }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Restore progress
+        uses: actions/cache/restore@v4
+        with: { path: work, key: 'p2pk-${{ inputs.to }}-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'p2pk-${{ inputs.to }}-' }
+      - name: Start from the committed dataset (incremental refresh)
+        run: |
+          mkdir -p work
+          if [ ! -f work/manifest.json ] && [ -f target/data/p2pk/manifest.json ]; then cp target/data/p2pk/*.json work/; fi
       - name: Build (up to 5.5 h of work)
-        run: node scripts/p2pk-dataset.mjs --to "$TO" --max-seconds 19800 --concurrency 4
+        id: build
+        continue-on-error: true
+        run: node code/scripts/p2pk-dataset.mjs --out work --to "$TO" --max-seconds 19800 --concurrency 4
         env:
           BITCOIN_RPC_URL: ${{ secrets.BITCOIN_RPC_URL }}
           TO: ${{ inputs.to }}
-      - name: Commit progress
+      - name: Save progress
+        uses: actions/cache/save@v4
+        with: { path: work, key: 'p2pk-${{ inputs.to }}-${{ github.run_id }}-${{ github.run_attempt }}' }
+      - name: Check height
+        run: echo "HEIGHT=$(node -p "require('./work/manifest.json').height" 2>/dev/null || echo -1)" >> "$GITHUB_ENV"
+      - name: Commit the finished dataset
+        if: fromJSON(env.HEIGHT) == inputs.to
+        working-directory: target
         run: |
+          mkdir -p data/p2pk && cp ../work/*.json data/p2pk/
           git config user.name "p2pk-dataset-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/p2pk
-          h=$(node -p "require('./data/p2pk/manifest.json').height")
-          git diff --cached --quiet || (git commit -m "P2PK dataset to height $h" && git push)
-          echo "HEIGHT=$h" >> "$GITHUB_ENV"
-      - name: Continue if not done
-        if: fromJSON(env.HEIGHT) < inputs.to
-        run: gh workflow run p2pk-dataset.yml --ref "$REF" -f to="$TO" -f branch="$BRANCH"
+          git diff --cached --quiet || (git commit -m "P2PK dataset to height $HEIGHT" && git push)
+      - name: Continue with the next chunk
+        if: steps.build.outcome == 'success' && fromJSON(env.HEIGHT) < inputs.to
+        run: gh workflow run p2pk-dataset.yml --repo "$REPO" --ref "$REF" -f to="$TO"
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
           TO: ${{ inputs.to }}
-          BRANCH: ${{ inputs.branch }}
+      - name: Fail if the node errored (rerun to resume from the saved progress)
+        if: steps.build.outcome != 'success'
+        run: exit 1

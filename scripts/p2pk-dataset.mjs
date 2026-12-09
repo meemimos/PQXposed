@@ -77,16 +77,21 @@ function addBlock(b) {
 }
 const t0 = Date.now();
 let done = from - 1; // last height fully processed
+let failed = null;
+const blockHashAt = new Map(); // so the manifest can be written even if the node is unreachable
 for (let h = from; h <= TO; h += CONC) {
   if (MAX_MS && Date.now() - t0 > MAX_MS) break;
   const hs = Array.from({ length: Math.min(CONC, TO - h + 1) }, (_, i) => h + i);
-  const blocks = await Promise.all(hs.map(async n => rpc('getblock', [await rpc('getblockhash', [n]), 2])));
-  blocks.forEach(addBlock);
+  let blocks;
+  // On an RPC failure (after retries), keep everything up to the last complete height and exit non-zero.
+  try { blocks = await Promise.all(hs.map(async n => rpc('getblock', [await rpc('getblockhash', [n]), 2]))); }
+  catch (e) { failed = e; console.error(`RPC failed at height ${h}: ${e.message}. Saving progress to ${done}.`); break; }
+  blocks.forEach(b => { addBlock(b); if (b.hash) blockHashAt.set(b.height, b.hash); });
   done = hs.at(-1);
   if (hs.at(-1) % 10000 < CONC) console.error(`height ${hs.at(-1)} · ${keys.size} keys · ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
 
-if (done < from) { console.error('No new blocks processed.'); process.exit(0); }
+if (done < from) { console.error('No new blocks processed.'); process.exit(failed ? 1 : 0); }
 
 // Write shards deterministically (sorted keys) so a rebuild at the same height is byte-identical.
 const shards = Array.from({ length: 256 }, () => ({}));
@@ -105,6 +110,7 @@ shards.forEach((s, i) => {
   digests[name] = sha256(Buffer.from(body)).toString('hex');
   maxBytes = Math.max(maxBytes, body.length);
 });
-const man = { version: 1, source: 'Bitcoin Core getblock verbosity 2, scriptPubKey.type == "pubkey"', target: TO, height: done, blockHash: await rpc('getblockhash', [done]), outputs, keys: keys.size, entries, skipped, maxShardBytes: maxBytes, shards: digests };
+const man = { version: 1, source: 'Bitcoin Core getblock verbosity 2, scriptPubKey.type == "pubkey"', target: TO, height: done, blockHash: blockHashAt.get(done) ?? await rpc('getblockhash', [done]), outputs, keys: keys.size, entries, skipped, maxShardBytes: maxBytes, shards: digests };
 writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
 console.error(`${done < TO ? `Partial (rerun to continue to ${TO})` : 'Done'}: height ${done}, ${outputs} P2PK outputs, ${keys.size} keys, ${entries} entries, largest shard ${maxBytes} bytes.`);
+if (failed) process.exit(1);
