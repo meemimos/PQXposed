@@ -117,10 +117,11 @@ await t('failed Esplora fetch: unknown, never Hidden', async () => {
   assert.equal(r.exposed, null); assert.equal(r.bal, null);
   assert.match(r.what, /Blockchain API/);
 });
-await t('failed P2PK scripthash fetch: unknown', async () => {
+await t('failed P2PK scripthash fetch after a dataset hit: still Xposed, balance flagged incomplete', async () => {
   world = { [`/scripthash/${await sh(KEYS.b2)}`]: 503 }; clearBtcCache();
   const r = await assess(ADDR.b2);
-  assert.equal(r.exposed, null);
+  assert.equal(r.exposed, true); assert.equal(r.p2pk.bal, null); assert.equal(r.p2pk.h, 2);
+  assert.match(r.note, /balance couldn't be checked/);
 });
 await t('non-legacy addresses never fetch the known-keys dataset', async () => {
   world = {}; calls = [];

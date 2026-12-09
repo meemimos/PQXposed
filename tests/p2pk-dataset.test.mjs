@@ -34,6 +34,19 @@ try {
     await gen(core.url, part, '--to', '100');
     assert.throws(() => checkDataset(part, TIP), /pinned height/);
   });
+  await t('an RPC failure mid-run keeps progress up to the last complete height and exits non-zero', async () => {
+    const part = mkdtempSync(join(tmpdir(), 'p2pk-fail-'));
+    // Port 9 (discard) refuses connections, so every call fails: nothing processed, exit 1, no manifest.
+    await assert.rejects(gen('http://127.0.0.1:9', part, '--to', '5'), e => e.code === 1);
+    await gen(core.url, part, '--to', '50');
+    const flaky = await startFakeCore({ failFrom: 120 });
+    await assert.rejects(gen(flaky.url, part, '--to', String(TIP)), e => e.code === 1);
+    flaky.close();
+    const man = JSON.parse(readFileSync(join(part, 'manifest.json')));
+    assert.ok(man.height >= 50 && man.height < 120, `kept progress (${man.height})`);
+    await gen(core.url, part, '--to', String(TIP));
+    assert.deepEqual(JSON.parse(readFileSync(join(part, 'manifest.json'))), JSON.parse(readFileSync(join(dir, 'manifest.json'))));
+  });
   await t('incremental rebuild is byte-identical to a full build', async () => {
     const inc = mkdtempSync(join(tmpdir(), 'p2pk-inc-'));
     await gen(core.url, inc, '--to', '100');

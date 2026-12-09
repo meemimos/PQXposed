@@ -89,7 +89,7 @@ function renderResult() {
     ? `<div class="busy"><b>Block explorers are busy right now.</b> We're showing what the address format tells us. <button type="button" class="ghost" id="retry">Retry</button></div>`
     : `<p class="err">Live lookup failed (${esc(res.fail)}). Showing what the address format alone tells us.</p>`) : ''}
   <div class="chain"><div><b>Private key</b>secret</div><div class="${hot ? 'brk' : 'safe'}"><b>${hot ? 'Breakable' : 'Out of reach'}</b>${hot ? "Shor's algorithm" : 'nothing to attack'}</div><div class="${hot ? 'brk' : ''}"><b>Public key</b>${hot ? 'visible on chain' : 'not visible'}</div></div>
-  ${res.p2pk ? `<p class="split">P2PK outputs <b>${num(res.p2pk.bal, 8)} BTC</b> · Address (P2PKH) <b>${num(res.p2pk.addrBal, 8)} BTC</b> · Total <b>${num(res.bal, 8)} BTC</b></p>` : ''}
+  ${res.p2pk ? `<p class="split">P2PK outputs <b>${res.p2pk.bal == null ? 'unknown' : num(res.p2pk.bal, 8) + ' BTC'}</b> · Address (P2PKH) <b>${num(res.p2pk.addrBal, 8)} BTC</b> · Total <b>${num(res.bal, 8)} BTC</b></p>` : ''}
   <div class="figs"><div><b>${res.bal == null ? '–' : num(res.bal, 4) + ' ' + r.chain}</b>balance now</div><div class="${hot ? 'hot' : ''}"><b>${hot ? money(u) : '$0'}</b>at risk on Q-day</div><div class="${hot ? 'hot' : ''}" id="timer"><b>–</b>key exposed for</div></div>
   <p>${esc(vs)}</p>
   <details class="more"><summary>Why</summary><p>${esc(r.why)}</p></details>

@@ -34,11 +34,18 @@ export async function assess(a, opts = {}) {
         res.note = 'P2PK balance couldn\'t be checked right now; the balance shown may be incomplete.';
       }
       if (kk) {
-        const ps = await Promise.all(kk.keys.map(async k => api.btcScripthash(await scripthash(p2pkScript(k)))));
-        const p2pkSats = ps.reduce((s, p) => s + p.sats, 0);
-        res.p2pk = { bal: p2pkSats / 1e8, addrBal: d.bal, h: kk.h, t: kk.t };
-        res.bal = (d.sats + p2pkSats) / 1e8;
-        if (!res.keyIn) res.note = p2pkSats > 0 ? P2PK_NOTE : P2PK_SPENT_NOTE;
+        let ps = null;
+        try { ps = await Promise.all(kk.keys.map(async k => api.btcScripthash(await scripthash(p2pkScript(k))))); } catch {}
+        if (ps) {
+          const p2pkSats = ps.reduce((s, p) => s + p.sats, 0);
+          res.p2pk = { bal: p2pkSats / 1e8, addrBal: d.bal, h: kk.h, t: kk.t };
+          res.bal = (d.sats + p2pkSats) / 1e8;
+          if (!res.keyIn) res.note = p2pkSats > 0 ? P2PK_NOTE : P2PK_SPENT_NOTE;
+        } else {
+          // The dataset proves the key is public, so it's Xposed; only the P2PK balance is missing.
+          res.p2pk = { bal: null, addrBal: d.bal, h: kk.h, t: kk.t };
+          res.note = `${P2PK_SPENT_NOTE} Its P2PK balance couldn't be checked right now; the balance shown may be incomplete.`;
+        }
       }
       res.exposed = res.keyIn || d.spent || !!kk;
       if (!res.exposed && r.type === 'Legacy (P2PKH)' && opts.knownKeys === false) { res.exposed = null; res.what = 'Known-keys lookup skipped'; }

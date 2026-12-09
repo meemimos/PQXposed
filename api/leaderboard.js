@@ -17,7 +17,7 @@ export default async function handler(req) {
   }
   const ok = rows.filter(r => !r.err).length;
   if (ok < rows.length / 2) return json({ error: 'busy' }, 503);
-  // Don't cache a board with unknown rows, so a passing outage isn't served for 15 minutes.
-  const cache = rows.some(r => !r.err && r.exposed == null) ? 'no-store' : 'public, s-maxage=900, stale-while-revalidate=3600';
+  // Don't cache a board with failed or unknown rows, so a passing outage isn't served for 15 minutes.
+  const cache = rows.some(r => r.err || r.exposed == null) ? 'no-store' : 'public, s-maxage=900, stale-while-revalidate=3600';
   return json({ updated: new Date().toISOString(), rows }, 200, cache);
 }
