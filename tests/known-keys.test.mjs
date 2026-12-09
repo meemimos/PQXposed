@@ -29,6 +29,9 @@ await t('fallback BTC figure matches the newest Glassnode row', () => {
   assert.equal(STATS.btcExposed.v, last.btc);
   assert.equal(STATS.btcExposed.asOf, last.d);
   assert.equal(STATS.btcExposed.src, 'Glassnode');
+  const s = gn.points.filter(p => p.structural).at(-1);
+  assert.equal(STATS.btcStructural.v, s.structural);
+  assert.equal(STATS.btcStructural.asOf, s.d);
 });
 await t('no stale 6.04M or unlabelled 6.9M figure on the site', () => {
   for (const f of ['index.html', 'app.js', 'data.js', 'xposure.html']) {
