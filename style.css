@@ -355,3 +355,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .intel-card h3{font-size:18px}.intel-card h3 a{color:var(--ink);text-decoration:none}.intel-card h3 a:hover{color:var(--hot);text-decoration:underline}
 .intel-card p{color:var(--mute);margin:0 0 8px}.intel-meta{font-size:13px}.intel-meta b{color:var(--ink)}.intel-more{font-size:13px;color:var(--mute)}
 @media(max-width:860px){.intel-list{grid-template-columns:1fr}}
+/* Inline SVG icons (Lucide, ISC license), replacing text arrows */
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}

@@ -78,7 +78,7 @@ function card(it, { link = true, compact = false } = {}) {
   <div class="imeta"><b>${esc(it.source)}</b><time datetime="${esc(it.date)}">${fmtD(it.date)}</time>${compact ? '' : it.chains.map(chainChip).join('') + it.tags.map(t => `<span class="itag">${esc(t)}</span>`).join('')}</div>
   <h3>${link ? `<a href="/intel/${esc(it.id)}">${esc(it.title)}</a>` : `<a href="${esc(it.url)}" ${OUT}>${esc(it.title)}<span class="sr"> (opens ${esc(new URL(it.url).host)} in a new tab)</span></a>`}</h3>
   ${compact ? '' : `<p>${esc(it.take)}</p>`}
-  ${link ? `<div class="iacts"><a class="iread" href="/intel/${esc(it.id)}">Read more <span aria-hidden="true">→</span></a><a class="iout" href="${esc(it.url)}" ${OUT}>${esc(it.source)} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div>` : ''}
+  ${link ? `<div class="iacts"><a class="iread" href="/intel/${esc(it.id)}">Read more <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="iout" href="${esc(it.url)}" ${OUT}>${esc(it.source)} <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> (opens in a new tab)</span></a></div>` : ''}
 </article>`;
 }
 
@@ -227,19 +227,19 @@ function renderItem(it, items) {
 
 <main>
 <section class="band"><div class="wrap iitem">
-  <p><a href="/intel">← All PQIntel</a></p>
+  <p><a href="/intel"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All PQIntel</a></p>
 ${card(it, { link: false })}
   <section class="panel itldr" aria-labelledby="tldrH">
     <h2 id="tldrH">TL;DR</h2>
     <ul>${it.tldr.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
   </section>
   <div class="row">
-    <a class="btn cta" href="${esc(it.url)}" ${OUT}>Read at ${esc(it.source)} <span aria-hidden="true">↗</span></a>
+    <a class="btn cta" href="${esc(it.url)}" ${OUT}>Read at ${esc(it.source)} <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
     <a class="btn ghost" href="https://x.com/intent/post?text=${encodeURIComponent(`${it.title}\n\n${SITE}/intel/${it.id}`)}" ${OUT}>Share on X</a>
   </div>
 
   <section class="panel ixp" id="xp" data-chains="${chains.join(' ')}" aria-labelledby="xpH">
-    <div class="ixp-head"><h2 id="xpH">Blockchain Xposure today</h2><a href="/xposure">Full index <span aria-hidden="true">→</span></a></div>
+    <div class="ixp-head"><h2 id="xpH">Blockchain Xposure today</h2><a href="/xposure">Full index <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
     <p class="hint">How much ${chains.map(c => CHAIN_NAME[c]).join(', ').replace(/, ([^,]*)$/, ' and $1')} already sits behind a public key on chain.</p>
     <div class="ixp-grid" id="xpGrid">${chains.map(c => `<div class="ixp-k" data-c="${c}"><span><img src="/chains/${c.toLowerCase()}.svg" alt="" width="18" height="18">${CHAIN_NAME[c]}</span><b>–</b><small>loading</small></div>`).join('')}</div>
   </section>

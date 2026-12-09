@@ -394,7 +394,7 @@ fetch('/data/intel/latest.json').then(r => r.ok ? r.json() : null).then(j => {
   if (!items.length || Date.now() - Date.parse(items[0].date) > (j.staleDays || 30) * 864e5) return;
   const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   $('intelList').innerHTML = items.map(i => `<article class="panel intel-card"><p class="intel-meta"><b>${esc(i.source)}</b> · ${day(i.date)} · ${i.chains.map(esc).join(', ')}</p>
-    <h3><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h3><p>${esc(i.take)}</p><a class="intel-more" href="/intel/${encodeURIComponent(i.id)}">Read more →</a></article>`).join('');
+    <h3><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h3><p>${esc(i.take)}</p><a class="intel-more" href="/intel/${encodeURIComponent(i.id)}">Read more <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></article>`).join('');
   $('intel').hidden = false;
 }).catch(() => {});
 
