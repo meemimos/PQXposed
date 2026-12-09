@@ -24,7 +24,7 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 - **Key scanner** that detects the chain and address type as you type
 - **Portfolio scan**: up to 20 addresses, one exposure score, CSV export
 - **Blockchain Xposure** (`/xposure`): daily index of BTC, ETH and SOL value behind exposed keys, with open data in `data/xposure/`
-- **PQIntel** (`/intel`): curated post-quantum news with a short take on each item, per-item permalinks and an [RSS feed](https://pqxposed.vercel.app/intel/feed.xml)
+- **PQXIntel** (`/intel`): curated post-quantum news with a short take on each item, per-item permalinks and an [RSS feed](https://pqxposed.vercel.app/intel/feed.xml)
 - **Live leaderboard** of the biggest exposed exchange and whale wallets, with filters
 - **Q-day clock**, **BIP-361 freeze simulator** and **share badges**
 - **Get-safe playbook** per chain
@@ -46,7 +46,7 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 Static site plus a few stateless edge functions. No database, no accounts, no cookies.
 
 - Your address goes only from your browser to `mempool.space`, `ethereum-rpc.publicnode.com`, `eth.blockscout.com` and `solana-rpc.publicnode.com`.
-- Prices come from `api.coingecko.com`, the star count from `api.github.com`, fonts from Google Fonts (PQIntel pages self-host their fonts). None of them receive your address.
+- Prices come from `api.coingecko.com`, the star count from `api.github.com`, fonts from Google Fonts (PQXIntel pages self-host their fonts). None of them receive your address.
 - If every public explorer is busy, the browser falls back to our stateless relay (`/api/rpc`, `/api/btc`). It forwards the request once and never logs, caches or stores the address. Set `SOL_RPC_URL` / `ETH_RPC_URL` in Vercel to use private RPC keys there.
 - Prices (`/api/prices`, 60 s) and the leaderboard (`/api/leaderboard`, 15 min) are edge-cached. They contain public data only.
 - Anonymous page-view counts use [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which is cookieless and never sees an address.
@@ -67,7 +67,7 @@ No build step. Plain HTML, CSS and ES modules:
 | `core.js` | Offline address classification (base58check, bech32/bech32m, Ed25519 on-curve check) |
 | `api.js` | Live lookups and prices |
 | `data.js` | Leaderboard wallets, playbooks |
-| `data/intel/intel.json` | PQIntel items. `node scripts/pqintel.mjs build` regenerates `/intel` pages, `feed.xml` and `latest.json` |
+| `data/intel/intel.json` | PQXIntel items. `node scripts/pqintel.mjs build` regenerates `/intel` pages, `feed.xml` and `latest.json` |
 | `app.js` | UI |
 
 ## Contributing
@@ -77,14 +77,14 @@ PRs welcome. Good places to start:
 - **Add a chain**: extend `classify()` in `core.js` and add an API in `api.js`
 - **Add a whale**: one line in `WHALES` in `data.js`
 - **Audit the detection**: review `core.js` and add test vectors
-- **Add a PQIntel item**: one entry in `data/intel/intel.json`, then `node scripts/pqintel.mjs build` and `node tests/intel.test.mjs`
+- **Add a PQXIntel item**: one entry in `data/intel/intel.json`, then `node scripts/pqintel.mjs build` and `node tests/intel.test.mjs`
 - **Improve playbooks or translations**
 
 See the [good first issues](https://github.com/meemimos/pqxposed/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Sources
 
-Glassnode, Project Eleven, CoinShares, BIP-360/361 drafts, Solana and Ethereum quantum roadmaps. Full links are the essential reads in [PQIntel](https://pqxposed.vercel.app/intel) (`data/intel/intel.json`). Chain logos are the official marks from the Bitcoin Core, ethereum.org and Solana Foundation repositories.
+Glassnode, Project Eleven, CoinShares, BIP-360/361 drafts, Solana and Ethereum quantum roadmaps. Full links are the essential reads in [PQXIntel](https://pqxposed.vercel.app/intel) (`data/intel/intel.json`). Chain logos are the official marks from the Bitcoin Core, ethereum.org and Solana Foundation repositories.
 
 Not financial advice. Nobody can break a 256-bit elliptic-curve key today; the largest broken on quantum hardware so far is 15 bits (Q-Day Prize, April 2026).
 

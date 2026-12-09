@@ -1,5 +1,5 @@
-// PQIntel schema and generated-file checks. Run with: node tests/intel.test.mjs
-import { load, validate, build, parseFeed, drafts, xLength, normUrl, renderAll } from '../scripts/pqintel.mjs';
+// PQXIntel schema and generated-file checks. Run with: node tests/intel.test.mjs
+import { load, validate, build, parseFeed, drafts, xLength, normUrl, renderAll, related } from '../scripts/pqintel.mjs';
 
 let fail = 0;
 const ok = (cond, msg) => { if (!cond) { fail++; console.error(`FAIL ${msg}`); } else console.log(`ok   ${msg}`); };
@@ -14,7 +14,7 @@ const stale = build({ check: true, allowTodo: true });
 ok(stale.length === 0, `generated files are up to date${stale.length ? `: ${stale.join(', ')} (run node scripts/pqintel.mjs build)` : ''}`);
 
 // The schema rejects bad items.
-const base = { id: 'x-1', title: 'T', url: 'https://example.com/a', source: 'S', date: '2026-01-01', added: '2026-01-02', chains: ['BTC'], tags: ['research'], take: 'Fine.', pinned: false };
+const base = { id: 'x-1', title: 'T', url: 'https://example.com/a', source: 'S', date: '2026-01-01', added: '2026-01-02', chains: ['BTC'], tags: ['research'], take: 'Fine.', tldr: ['One.', 'Two.', 'Three.'], pinned: false };
 ok(validate([base]).length === 0, 'schema accepts a valid item');
 ok(validate([{ ...base, take: 'TODO' }]).length === 1, 'schema rejects a TODO take');
 ok(validate([{ ...base, take: 'TODO' }], { allowTodo: true }).length === 0, 'collector may build TODO drafts');
@@ -25,6 +25,9 @@ ok(validate([{ ...base, tags: ['memes'] }]).length === 1, 'schema rejects unknow
 ok(validate([{ ...base, url: 'http://example.com' }]).length === 1, 'schema rejects non-https urls');
 ok(validate([{ ...base, date: '2026-02-30' }]).length === 1, 'schema rejects impossible dates');
 ok(validate([base, { ...base, id: 'x-2', url: 'https://www.example.com/a/' }]).length === 1, 'schema rejects duplicate urls');
+ok(validate([{ ...base, tldr: ['One.', 'Two.'] }]).length === 1, 'schema requires exactly 3 TL;DR bullets');
+ok(validate([{ ...base, tldr: ['One.', 'TODO', 'Three.'] }]).length === 1, 'schema rejects TODO TL;DR bullets');
+ok(validate([{ ...base, tldr: ['x'.repeat(141), 'Two.', 'Three.'] }]).length === 1, 'schema rejects TL;DR bullets over 140 chars');
 const { added, ...noAdded } = base;
 ok(validate([noAdded]).some(e => e.includes('missing "added"')), 'schema requires "added"');
 
@@ -38,6 +41,10 @@ ok(blank.length > 0 && blank.every(a => a.includes('rel="noopener noreferrer"'))
 ok(pages.every(c => !/fonts\.googleapis|fonts\.gstatic|<img [^>]*src="https?:/.test(c)), 'no third-party fonts or images on /intel pages');
 const one = renderAll(items).get(`intel/${items[0].id}.html`);
 ok(one.includes(`og:url" content="https://pqxposed.vercel.app/intel/${items[0].id}"`) && one.includes('og:description'), 'item pages carry their own OG tags');
+
+const rel = related(items[0], items);
+ok(rel.length > 0 && rel.length <= 3 && !rel.some(o => o.id === items[0].id), 'related items exclude the item itself');
+ok(one.includes('TL;DR') && one.includes('id="qf"') && one.includes('href="/xposure"'), 'item pages have TL;DR, the checker and an Xposure link');
 
 // RSS 2.0 basics.
 const rss = renderAll(items).get('intel/feed.xml');
@@ -57,4 +64,4 @@ ok(drafts([], [{ ...base, take: 'TODO' }]).length === 0, 'no X drafts for TODO i
 ok(xLength('hi https://example.com/very/long/path') === 26, 'counts links as 23 chars');
 
 if (fail) { console.error(`\n${fail} failed`); process.exit(1); }
-console.log('\nall PQIntel tests passed');
+console.log('\nall PQXIntel tests passed');

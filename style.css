@@ -348,7 +348,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   summary{padding-block:8px}
   .term .copy{min-height:36px;padding-inline:12px}
 }
-/* Latest from PQIntel (homepage) */
+/* Latest from PQXIntel (homepage) */
 .intel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
 .intel-head a{font-weight:700;color:var(--hot)}
 .intel-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}

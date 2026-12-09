@@ -6,9 +6,18 @@
     "source": "Chainlink",
     "date": "2026-12-07",
     "added": "2026-12-09",
-    "chains": ["ETH"],
-    "tags": ["industry"],
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
     "take": "DeFi contracts and oracles sign with ECDSA too. A public roadmap from core infrastructure is a sign the migration is being planned, not just discussed.",
+    "tldr": [
+      "Chainlink published a post-quantum security roadmap for DeFi.",
+      "Oracles, bridges and DeFi contracts sign with the same elliptic curves as wallets.",
+      "Watch for crypto-agile designs that can swap signature schemes without redeploying."
+    ],
     "pinned": false
   },
   {
@@ -18,9 +27,19 @@
     "source": "NSA",
     "date": "2026-12-02",
     "added": "2026-12-09",
-    "chains": ["ALL"],
-    "tags": ["policy", "standards"],
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "policy",
+      "standards"
+    ],
     "take": "US national security systems are told to move to CNSA 2.0 now. Blockchains still sign with elliptic curves, the same family this guidance moves away from.",
+    "tldr": [
+      "NSA tells national security system owners and vendors to move to post-quantum crypto now.",
+      "CNSA 2.0 should be a purchase requirement, with an inventory of every key and signature in use.",
+      "Issued jointly with CISA and the White House cyber office; no CNSA 2.0 dates changed."
+    ],
     "pinned": false
   },
   {
@@ -30,9 +49,18 @@
     "source": "The Block",
     "date": "2026-08-10",
     "added": "2026-12-09",
-    "chains": ["ETH"],
-    "tags": ["protocol"],
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "protocol"
+    ],
     "take": "Quantum resistance is now a headline roadmap item. Until it ships, any account that has sent a transaction has its key on chain.",
+    "tldr": [
+      "Vitalik Buterin's latest roadmap puts quantum resistance next to privacy as a top priority.",
+      "Ethereum accounts reveal their public key with the first sent transaction.",
+      "Account abstraction is the likely path to post-quantum signatures for existing wallets."
+    ],
     "pinned": true
   },
   {
@@ -42,9 +70,18 @@
     "source": "The Block",
     "date": "2026-05-06",
     "added": "2026-12-09",
-    "chains": ["ALL"],
-    "tags": ["research"],
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
     "take": "Project Eleven argues the break could arrive all at once, with Q-day as early as 2030. Keys already on chain would be first in line.",
+    "tldr": [
+      "Project Eleven warns a working quantum attack could arrive suddenly, as early as 2030.",
+      "Coins whose public keys are already on chain would be the first targets.",
+      "Its case: migrate before Q-day, because a rushed migration would congest chains."
+    ],
     "pinned": true
   },
   {
@@ -54,9 +91,18 @@
     "source": "Glassnode",
     "date": "2026-05-01",
     "added": "2026-12-09",
-    "chains": ["BTC"],
-    "tags": ["research"],
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "research"
+    ],
     "take": "About 4.1M BTC sits where the public key is already visible, mostly from address reuse. Our Xposure index uses this figure for Bitcoin.",
+    "tldr": [
+      "Glassnode counts BTC whose public key is already visible on chain.",
+      "Most of it comes from behaviour, like address reuse and spending, not the address type.",
+      "Moving funds to a fresh, never-spent address hides the key again."
+    ],
     "pinned": true
   },
   {
@@ -66,9 +112,18 @@
     "source": "Solana Foundation",
     "date": "2026-04-27",
     "added": "2026-12-09",
-    "chains": ["SOL"],
-    "tags": ["protocol"],
+    "chains": [
+      "SOL"
+    ],
+    "tags": [
+      "protocol"
+    ],
     "take": "A Solana address is the public key, so every wallet is exposed by design. The plan: post-quantum signatures for new wallets, then migrate old ones.",
+    "tldr": [
+      "The Solana Foundation says quantum threats are distant but migration research is ready.",
+      "Every Solana wallet address is a public key, so exposure is by design.",
+      "Plan: test Falcon and others, then PQ signatures for new wallets, then migrate old ones."
+    ],
     "pinned": true
   },
   {
@@ -78,9 +133,18 @@
     "source": "CoinDesk",
     "date": "2026-04-24",
     "added": "2026-12-09",
-    "chains": ["ALL"],
-    "tags": ["hardware"],
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "hardware"
+    ],
     "take": "The largest elliptic-curve key broken on quantum hardware so far is 15 bits. Bitcoin, Ethereum and Solana keys are 256 bits.",
+    "tldr": [
+      "A researcher won the 1 BTC Q-Day Prize by breaking a 15-bit elliptic-curve key on quantum hardware.",
+      "Real Bitcoin, Ethereum and Solana keys are 256 bits, far beyond this.",
+      "It is still the largest such key broken, and a marker to watch."
+    ],
     "pinned": true
   },
   {
@@ -90,9 +154,18 @@
     "source": "Cointelegraph",
     "date": "2026-04-15",
     "added": "2026-12-09",
-    "chains": ["BTC"],
-    "tags": ["protocol"],
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
     "take": "A draft to sunset legacy signatures and, years after activation, freeze coins left in exposed addresses. Early sketch, not close to adoption.",
+    "tldr": [
+      "Jameson Lopp and five co-authors drafted BIP-361, a sunset of legacy signatures.",
+      "One phase blocks sends to old address types; a later one freezes coins left in exposed addresses.",
+      "The authors call it a rough sketch, not ready for adoption."
+    ],
     "pinned": true
   },
   {
@@ -102,9 +175,19 @@
     "source": "Decrypt",
     "date": "2026-03-31",
     "added": "2026-12-09",
-    "chains": ["ALL"],
-    "tags": ["research", "hardware"],
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research",
+      "hardware"
+    ],
     "take": "Google estimates fewer qubits are needed to break elliptic curves than thought. One co-author puts the odds of a broken key by 2032 at 10% or more.",
+    "tldr": [
+      "Google researchers found elliptic curves may fall with fewer qubits and steps than thought.",
+      "Co-author Justin Drake puts the odds of a broken secp256k1 key by 2032 at 10% or more.",
+      "Google's own chips are still far from that scale."
+    ],
     "pinned": true
   },
   {
@@ -114,9 +197,19 @@
     "source": "Coin360",
     "date": "2026-02-13",
     "added": "2026-12-09",
-    "chains": ["BTC"],
-    "tags": ["protocol", "research"],
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol",
+      "research"
+    ],
     "take": "BIP-360 adds a new output type that hides keys. CoinShares counts only 10,230 BTC in large raw-key outputs as a near-term target.",
+    "tldr": [
+      "BIP-360, a draft for a new Bitcoin output type, was merged into the BIPs repo as a draft.",
+      "CoinShares counts 10,230 BTC in large raw-key (P2PK) outputs as the realistic near-term target.",
+      "Other studies count far more exposed BTC by including reused and spent addresses."
+    ],
     "pinned": true
   },
   {
@@ -126,9 +219,18 @@
     "source": "NIST",
     "date": "2024-08-13",
     "added": "2026-12-09",
-    "chains": ["ALL"],
-    "tags": ["standards"],
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "standards"
+    ],
     "take": "Home of the ML-DSA and SLH-DSA signature standards (FIPS 204 and 205), the likely building blocks for post-quantum wallets.",
+    "tldr": [
+      "NIST runs the US post-quantum standardisation project.",
+      "FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA) were finalised in August 2024.",
+      "ML-DSA and SLH-DSA are the signature schemes wallets are most likely to adopt."
+    ],
     "pinned": true
   }
 ]

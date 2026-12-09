@@ -1,4 +1,4 @@
-// PQIntel: curated post-quantum news feed. data/intel/intel.json is the single source of truth.
+// PQXIntel: curated post-quantum news feed. data/intel/intel.json is the single source of truth.
 //
 //   node scripts/pqintel.mjs build           regenerate /intel pages, /intel/feed.xml and data/intel/latest.json
 //   node scripts/pqintel.mjs build --check   exit 1 if the generated files are out of date
@@ -23,7 +23,8 @@ export const load = () => JSON.parse(readFileSync(JSON_PATH, 'utf8'));
 /* ---------- schema ---------- */
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const validDay = d => DAY.test(d) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
-const KEYS = ['id', 'title', 'url', 'source', 'date', 'added', 'chains', 'tags', 'take', 'pinned'];
+const KEYS = ['id', 'title', 'url', 'source', 'date', 'added', 'chains', 'tags', 'take', 'tldr', 'pinned'];
+export const TLDR_MAX = 140;
 
 // Returns a list of problems. allowTodo lets the collector build pages for draft items.
 export function validate(items, { allowTodo = false } = {}) {
@@ -48,12 +49,19 @@ export function validate(items, { allowTodo = false } = {}) {
       if (it.take.trim() === 'TODO') { if (!allowTodo) errs.push(`${at}: take is still "TODO"`); }
       else if (/\bTODO\b/.test(it.take)) errs.push(`${at}: take contains TODO`);
       if ([...it.take].length > TAKE_MAX) errs.push(`${at}: take is ${[...it.take].length} chars (max ${TAKE_MAX})`);
-      if (/\b(buy|sell|moon|pump|dump|price target|bullish|bearish)\b/i.test(it.take)) errs.push(`${at}: take must stay neutral (no buy/sell or price talk)`);
+      if (NOT_NEUTRAL.test(it.take)) errs.push(`${at}: take must stay neutral (no buy/sell or price talk)`);
     }
+    if (!Array.isArray(it.tldr) || it.tldr.length !== 3 || it.tldr.some(b => typeof b !== 'string' || !b.trim())) errs.push(`${at}: tldr must be 3 non-empty bullets`);
+    else it.tldr.forEach((b, k) => {
+      if (/\bTODO\b/.test(b) && !(allowTodo && b.trim() === 'TODO')) errs.push(`${at}: tldr ${k + 1} is still TODO`);
+      if ([...b].length > TLDR_MAX) errs.push(`${at}: tldr ${k + 1} is ${[...b].length} chars (max ${TLDR_MAX})`);
+      if (NOT_NEUTRAL.test(b)) errs.push(`${at}: tldr ${k + 1} must stay neutral`);
+    });
   });
   return errs;
 }
 
+const NOT_NEUTRAL = /\b(buy|sell|moon|pump|dump|price target|bullish|bearish)\b/i;
 export const normUrl = u => { try { const x = new URL(u); x.hash = ''; x.search = ''; return (x.host.replace(/^www\./, '') + x.pathname).replace(/\/+$/, '').toLowerCase(); } catch { return String(u); } };
 
 // Newest first by article date, then by when it was added, then id.
@@ -65,12 +73,12 @@ const fmtD = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 
 const chainChip = c => c === 'ALL' ? '<span class="ichip">All chains</span>' : `<span class="ichip"><img src="/chains/${c.toLowerCase()}.svg" alt="" width="16" height="16">${c}</span>`;
 const OUT = 'target="_blank" rel="noopener noreferrer"';
 
-function card(it, { link = true } = {}) {
-  return `<article class="icard" data-chains="${esc(it.chains.join(' '))}" data-tags="${esc(it.tags.join(' '))}" id="${esc(it.id)}">
-  <div class="imeta"><b>${esc(it.source)}</b><time datetime="${esc(it.date)}">${fmtD(it.date)}</time>${it.chains.map(chainChip).join('')}${it.tags.map(t => `<span class="itag">${esc(t)}</span>`).join('')}</div>
-  <h3><a href="${esc(it.url)}" ${OUT}>${esc(it.title)}<span class="sr"> (opens ${esc(new URL(it.url).host)} in a new tab)</span></a></h3>
-  <p>${esc(it.take)}</p>
-  ${link ? `<a class="iperma" href="/intel/${esc(it.id)}">Permalink</a>` : ''}
+function card(it, { link = true, compact = false } = {}) {
+  return `<article class="icard${compact ? ' icompact' : ''}" data-chains="${esc(it.chains.join(' '))}" data-tags="${esc(it.tags.join(' '))}" id="${esc(it.id)}">
+  <div class="imeta"><b>${esc(it.source)}</b><time datetime="${esc(it.date)}">${fmtD(it.date)}</time>${compact ? '' : it.chains.map(chainChip).join('') + it.tags.map(t => `<span class="itag">${esc(t)}</span>`).join('')}</div>
+  <h3>${link ? `<a href="/intel/${esc(it.id)}">${esc(it.title)}</a>` : `<a href="${esc(it.url)}" ${OUT}>${esc(it.title)}<span class="sr"> (opens ${esc(new URL(it.url).host)} in a new tab)</span></a>`}</h3>
+  ${compact ? '' : `<p>${esc(it.take)}</p>`}
+  ${link ? `<div class="iacts"><a class="iread" href="/intel/${esc(it.id)}">Read more <span aria-hidden="true">→</span></a><a class="iout" href="${esc(it.url)}" ${OUT}>${esc(it.source)} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div>` : ''}
 </article>`;
 }
 
@@ -82,7 +90,7 @@ const NAV = (cur) => `<nav class="nav"><div class="pricebar" aria-label="Live pr
   <span class="pb-src" id="pbSrc">CoinGecko</span>
 </div></div><div class="wrap nrow">
   <a class="logo" href="/"><img class="logo-img" src="/logo-white.png" alt="PQXposed" width="720" height="203"></a>
-  <div class="links"><a href="/#check">Check</a><a href="/#portfolio">Portfolio</a><a href="/#whales">Leaderboard</a><a href="/xposure">Xposure</a><a href="/intel"${cur ? ' aria-current="page" style="color:#FF6FB5;font-weight:700"' : ''}>PQIntel</a><a href="/#safe">Get safe</a><a href="/#privacy">Privacy</a><a href="/#open">Open source</a></div>
+  <div class="links"><a href="/#check">Check</a><a href="/#portfolio">Portfolio</a><a href="/#whales">Leaderboard</a><a href="/xposure">Xposure</a><a href="/intel"${cur ? ' aria-current="page" style="color:#FF6FB5;font-weight:700"' : ''}>PQXIntel</a><a href="/#safe">Get safe</a><a href="/#privacy">Privacy</a><a href="/#open">Open source</a></div>
   <a class="gh-btn" href="https://github.com/meemimos/pqxposed" ${OUT} aria-label="Star PQXposed on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Star</span><b class="gh-count" data-gh="stars">–</b></a>
 </div></nav>`;
 
@@ -101,8 +109,8 @@ const FOOT = `<footer class="site-foot"><div class="wrap">
       <li><a href="/#safe">Get-safe playbooks</a></li>
     </ul></nav>
     <nav aria-label="Resources"><h4>Resources</h4><ul>
-      <li><a href="/intel">PQIntel news and sources</a></li>
-      <li><a href="/intel/feed.xml">PQIntel RSS feed</a></li>
+      <li><a href="/intel">PQXIntel news and sources</a></li>
+      <li><a href="/intel/feed.xml">PQXIntel RSS feed</a></li>
       <li><a href="/#how">How it works</a></li>
       <li><a href="/#sources">Methodology</a></li>
       <li><a href="https://github.com/meemimos/pqxposed" ${OUT}>Source code on GitHub</a></li>
@@ -140,7 +148,7 @@ function page({ title, desc, path, ogTitle, ogType = 'website', extraHead = '', 
 <meta name="twitter:title" content="${esc(ogTitle || title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
-${extraHead}<link rel="alternate" type="application/rss+xml" title="PQIntel" href="/intel/feed.xml">
+${extraHead}<link rel="alternate" type="application/rss+xml" title="PQXIntel" href="/intel/feed.xml">
 <!-- Vercel Web Analytics: cookieless, anonymous page views. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -167,60 +175,98 @@ function renderIndex(items) {
 
 <main>
 <section class="band"><div class="wrap">
-  <span class="tag hotc">PQIntel · post-quantum news for crypto keys</span>
+  <span class="tag hotc">PQXIntel · post-quantum news for crypto keys</span>
   <h1 style="margin-top:14px">What's new in post-quantum crypto</h1>
-  <p class="lead">Curated news and research on quantum risk to BTC, ETH and SOL keys, each with a one-line take. We link out and never copy articles. <a href="/intel/feed.xml">RSS</a></p>
+  <p class="lead">Curated news and research on quantum risk to BTC, ETH and SOL keys, each with a short take. We link out and never copy articles. <a href="/intel/feed.xml">RSS</a></p>
   <div class="ifilters" id="filters">
     <div class="seg" role="group" aria-label="Chain">${btn('chain', '', 'All')}${['BTC', 'ETH', 'SOL'].map(c => btn('chain', c, c)).join('')}</div>
     <div class="seg" role="group" aria-label="Topic">${btn('tag', '', 'All topics')}${TAGS.map(t => btn('tag', t, t[0].toUpperCase() + t.slice(1))).join('')}</div>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0" id="essential"><div class="wrap">
-  <h2>Essential reads</h2>
-  <div class="ilist">
-${pinned.map(i => card(i)).join('\n')}
-  </div>
-</div></section>
-
-<section class="band" style="padding-top:0" id="feed"><div class="wrap">
-  <h2>Latest</h2>
-  <div class="ilist">
+<div class="band" style="padding-top:0"><div class="wrap ilayout">
+  <section id="feed" class="imain" aria-labelledby="feedH">
+    <h2 id="feedH">Latest</h2>
+    <div class="ilist">
 ${feed.map(i => card(i)).join('\n')}
-  </div>
-  <p class="hint" id="none" hidden>Nothing matches these filters. <a href="/intel">Clear filters</a></p>
-  <p class="hint">Missing something? <a href="https://github.com/meemimos/pqxposed/edit/main/data/intel/intel.json" ${OUT}>Suggest an item</a> on GitHub.</p>
-</div></section>
+    </div>
+    <p class="hint" id="none" hidden>Nothing new matches these filters. <a href="/intel">Clear filters</a></p>
+    <p class="hint">Missing something? <a href="https://github.com/meemimos/pqxposed/edit/main/data/intel/intel.json" ${OUT}>Suggest an item</a> on GitHub.</p>
+  </section>
+  <aside id="essential" class="irail" aria-labelledby="essH">
+    <h2 id="essH"><span class="rail-d">Essential reads</span><span class="rail-m">Start here</span></h2>
+    <p class="hint rail-d">The background worth knowing. These stay here.</p>
+    <div class="ilist">
+${pinned.map(i => card(i, { compact: true })).join('\n')}
+    </div>
+  </aside>
+</div></div>
 </main>
 
 ${FOOT}`;
   return page({
-    title: 'PQIntel: post-quantum news for crypto keys | PQXposed',
-    ogTitle: 'PQIntel: post-quantum news for crypto keys',
+    title: 'PQXIntel: post-quantum news for crypto keys | PQXposed',
+    ogTitle: 'PQXIntel: post-quantum news for crypto keys',
     desc: 'Curated post-quantum news and research for Bitcoin, Ethereum and Solana, each with a short take on what it means for exposed keys.',
     path: '/intel',
     body,
   });
 }
 
-function renderItem(it) {
+// Related items: most shared chains and tags first, then newest.
+export function related(it, items, n = 3) {
+  const score = o => o.chains.filter(c => it.chains.includes(c) || c === 'ALL' || it.chains.includes('ALL')).length * 2 + o.tags.filter(t => it.tags.includes(t)).length;
+  return sorted(items.filter(o => o.id !== it.id && o.take.trim() !== 'TODO')).map(o => [score(o), o]).filter(([k]) => k > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(([, o]) => o);
+}
+
+const CHAIN_NAME = { BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana' };
+function renderItem(it, items) {
+  const rel = related(it, items);
+  const chains = it.chains.includes('ALL') ? ['BTC', 'ETH', 'SOL'] : it.chains;
   const body = `${NAV(false)}
 
 <main>
 <section class="band"><div class="wrap iitem">
-  <p><a href="/intel">← All PQIntel</a></p>
+  <p><a href="/intel">← All PQXIntel</a></p>
 ${card(it, { link: false })}
+  <section class="panel itldr" aria-labelledby="tldrH">
+    <h2 id="tldrH">TL;DR</h2>
+    <ul>${it.tldr.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+  </section>
   <div class="row">
     <a class="btn cta" href="${esc(it.url)}" ${OUT}>Read at ${esc(it.source)} <span aria-hidden="true">↗</span></a>
     <a class="btn ghost" href="https://x.com/intent/post?text=${encodeURIComponent(`${it.title}\n\n${SITE}/intel/${it.id}`)}" ${OUT}>Share on X</a>
   </div>
-  <p class="hint">Is your wallet exposed? <a href="/#check" class="hotc"><b>Check an address →</b></a></p>
+
+  <section class="panel ixp" id="xp" data-chains="${chains.join(' ')}" aria-labelledby="xpH">
+    <div class="ixp-head"><h2 id="xpH">Blockchain Xposure today</h2><a href="/xposure">Full index <span aria-hidden="true">→</span></a></div>
+    <p class="hint">How much ${chains.map(c => CHAIN_NAME[c]).join(', ').replace(/, ([^,]*)$/, ' and $1')} already sits behind a public key on chain.</p>
+    <div class="ixp-grid" id="xpGrid">${chains.map(c => `<div class="ixp-k" data-c="${c}"><span><img src="/chains/${c.toLowerCase()}.svg" alt="" width="18" height="18">${CHAIN_NAME[c]}</span><b>–</b><small>loading</small></div>`).join('')}</div>
+  </section>
+
+  <section class="panel icheck" aria-labelledby="chkH">
+    <h2 id="chkH">Are you Xposed?</h2>
+    <p class="hint">Paste a BTC, ETH or SOL address. It goes only from your browser to public explorers. We store nothing.</p>
+    <form class="icheck-f" id="qf" autocomplete="off">
+      <label class="sr" for="qaddr">Wallet address</label>
+      <input id="qaddr" type="text" spellcheck="false" placeholder="Paste a BTC, ETH or SOL address">
+      <button type="submit" class="cta" id="qgo">Check</button>
+    </form>
+    <div id="qout" aria-live="polite"></div>
+  </section>
+${rel.length ? `
+  <section aria-labelledby="relH">
+    <h2 id="relH" style="margin-top:28px">Related on PQXIntel</h2>
+    <div class="ilist">
+${rel.map(o => card(o, { compact: true })).join('\n')}
+    </div>
+  </section>` : ''}
 </div></section>
 </main>
 
 ${FOOT}`;
   return page({
-    title: `${it.title} | PQIntel`,
+    title: `${it.title} | PQXIntel`,
     ogTitle: it.title,
     desc: it.take,
     path: `/intel/${it.id}`,
@@ -239,7 +285,7 @@ function renderFeed(items) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>PQIntel by PQXposed</title>
+<title>PQXIntel by PQXposed</title>
 <link>${SITE}/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
@@ -250,7 +296,7 @@ ${s.map(i => `<item>
 <link>${xml(i.url)}</link>
 <guid isPermaLink="true">${SITE}/intel/${i.id}</guid>
 <pubDate>${rfc822(i.added)}</pubDate>
-<source url="${SITE}/intel/feed.xml">PQIntel</source>
+<source url="${SITE}/intel/feed.xml">PQXIntel</source>
 <description>${xml(`${i.take} (${i.source}, ${fmtD(i.date)})`)}</description>
 ${[...i.chains, ...i.tags].map(c => `<category>${xml(c)}</category>`).join('\n')}
 </item>`).join('\n')}
@@ -268,7 +314,7 @@ function renderLatest(items) {
 export function renderAll(items) {
   const files = new Map();
   files.set('intel/index.html', renderIndex(items));
-  for (const it of items) files.set(`intel/${it.id}.html`, renderItem(it));
+  for (const it of items) files.set(`intel/${it.id}.html`, renderItem(it, items));
   files.set('intel/feed.xml', renderFeed(items));
   files.set('data/intel/latest.json', renderLatest(items));
   return files;
@@ -353,7 +399,7 @@ export async function collect({ today = new Date().toISOString().slice(0, 10), f
       const nu = normUrl(e.link); if (seen.has(nu)) continue; seen.add(nu);
       const date = e.date && !isNaN(e.date) ? e.date.toISOString().slice(0, 10) : today;
       let id = `${date}-${slug(e.title)}`; for (let k = 2; ids.has(id); k++) id = `${date}-${slug(e.title)}-${k}`; ids.add(id);
-      found.push({ id, title: e.title.slice(0, 160), url: e.link, source: f.name, date, added: today, chains: guessChains(`${e.title} ${e.summary}`, f.chains), tags: f.tags, take: 'TODO', pinned: false });
+      found.push({ id, title: e.title.slice(0, 160), url: e.link, source: f.name, date, added: today, chains: guessChains(`${e.title} ${e.summary}`, f.chains), tags: f.tags, take: 'TODO', tldr: ['TODO', 'TODO', 'TODO'], pinned: false });
       n++;
     }
     console.log(`${f.name}: ${entries.length} entries, ${n} candidates`);
@@ -382,8 +428,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (cmd === 'build') {
     const check = arg === '--check';
     const stale = build({ check, allowTodo: true });
-    if (check && stale.length) { console.error(`Generated PQIntel files are out of date. Run: node scripts/pqintel.mjs build\n  ${stale.join('\n  ')}`); process.exit(1); }
-    console.log(stale.length ? `${check ? 'stale' : 'wrote'}: ${stale.join(', ')}` : 'PQIntel files up to date');
+    if (check && stale.length) { console.error(`Generated PQXIntel files are out of date. Run: node scripts/pqintel.mjs build\n  ${stale.join('\n  ')}`); process.exit(1); }
+    console.log(stale.length ? `${check ? 'stale' : 'wrote'}: ${stale.join(', ')}` : 'PQXIntel files up to date');
   } else if (cmd === 'collect') {
     const add = await collect();
     console.log(`${add.length} new candidate(s)`);
@@ -392,7 +438,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const oldItems = arg && existsSync(arg) ? JSON.parse(readFileSync(arg, 'utf8') || '[]') : [];
     const d = drafts(oldItems, load());
     if (!d.length) { console.log('No new items to post.'); process.exit(0); }
-    console.log(`## X drafts for ${d.length} new PQIntel item(s)\n\nPost these by hand. Each link unfurls with the item's title, take and the PQXposed card.\n`);
+    console.log(`## X drafts for ${d.length} new PQXIntel item(s)\n\nPost these by hand. Each link unfurls with the item's title, take and the PQXposed card.\n`);
     for (const x of d) console.log(`### ${x.id} (${x.chars}/280)\n\n\`\`\`text\n${x.text}\n\`\`\`\n`);
   } else {
     console.error('usage: node scripts/pqintel.mjs build [--check] | collect | drafts OLD.json');
