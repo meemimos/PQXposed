@@ -2,5 +2,9 @@
   "name": "pqxposed",
   "private": true,
   "type": "module",
-  "description": "Static site plus a few stateless edge functions in /api. No build step, no dependencies."
+  "description": "Static site plus a few stateless edge functions in /api. No build step, no dependencies.",
+  "scripts": {
+    "test": "node tests/core.test.mjs && node tests/known-keys.test.mjs && node tests/p2pk.test.mjs && node tests/p2pk-dataset.test.mjs",
+    "test:e2e": "node tests/e2e/p2pk.e2e.mjs"
+  }
 }

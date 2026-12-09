@@ -1,0 +1,6 @@
+{
+  "_note": "Esplora GET /scripthash/348dc4a6a27203ca9acb1c9073872fff5c7c837e794c82f1249ffebe11710dcc (block 1 P2PK script, plain sha256) as reported in issue #17: 3 funded outputs, 5000005777 sats, none spent.",
+  "scripthash": "348dc4a6a27203ca9acb1c9073872fff5c7c837e794c82f1249ffebe11710dcc",
+  "chain_stats": { "funded_txo_count": 3, "funded_txo_sum": 5000005777, "spent_txo_count": 0, "spent_txo_sum": 0, "tx_count": 3 },
+  "mempool_stats": { "funded_txo_count": 0, "funded_txo_sum": 0, "spent_txo_count": 0, "spent_txo_sum": 0, "tx_count": 0 }
+}

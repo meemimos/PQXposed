@@ -1,0 +1,28 @@
+name: Tests
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: { contents: read }
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Offline only: no live Esplora calls in CI. Includes dataset integrity and the per-shard size budget.
+      - run: |
+          node tests/core.test.mjs
+          node tests/known-keys.test.mjs
+          node tests/p2pk.test.mjs
+          node tests/p2pk-dataset.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tests/e2e/p2pk.e2e.mjs

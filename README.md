@@ -40,6 +40,8 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 | Ethereum account | After the first sent transaction |
 | Ethereum contract | No private key |
 
+A `1...` address also counts as exposed when the same key sits in a P2PK output on chain (Satoshi-era coins). That uses the known-keys dataset in [`data/p2pk/`](data/p2pk/README.md). If any lookup fails, the result is "Couldn't verify", never Hidden.
+
 ## Privacy
 
 Static site plus a few stateless edge functions. No database, no accounts, no cookies.

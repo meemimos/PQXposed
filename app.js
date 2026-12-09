@@ -19,13 +19,20 @@ let current = null;
 const usdOf = res => (res.bal || 0) * price[res.chain];
 function tier(res) {
   if (res.exposed === false) return ['Quantum Ready', 'okc'];
-  if (res.exposed == null) return ['Unknown', 'midc'];
+  if (res.exposed == null) return ['Unknown', 'unkc'];
   const u = usdOf(res);
   return u >= 1e7 ? ['Satoshi-tier', 'hotc'] : u >= 1e5 ? ['Sitting Duck', 'hotc'] : ['Xposed', 'hotc'];
 }
 async function exposedSince(res) {
   if (!res.exposed || !res.live) return null;
   if (res.chain === 'SOL') return api.solFirstSeen(res.a);
+  // P2PK hit: the key went public with the earliest output paid to it (from the dataset),
+  // unless an address spend reveals it earlier.
+  if (res.p2pk && !res.keyIn) {
+    let h = null;
+    try { h = await api.btcExposedSince(res.a, false, res.txs); } catch {}
+    return { t: Math.min(res.p2pk.t, h && h.t ? h.t : Infinity), atLeast: false };
+  }
   if (res.chain === 'BTC') return api.btcExposedSince(res.a, res.keyIn, res.txs);
   return api.ethFirstSend(res.a);
 }
@@ -36,10 +43,12 @@ async function check(a) {
   if (!a) return;
   $('go').disabled = true;
   $('out').innerHTML = '<div class="empty">Reading the chain…</div>';
-  const res = await assess(a);
+  let res = await assess(a);
+  if (res.exposed == null && res.fail) { await sleep(1500); res = await assess(a); } // one automatic retry
   $('go').disabled = false;
   if (res.err) { $('out').innerHTML = `<div class="verdict midc" style="font-size:30px">Can't read that</div><p>${esc(res.err)}</p>`; $('tools').hidden = true; return; }
   current = res;
+  if (res.exposed == null) { renderUnknown(res); $('retry').onclick = () => check(a); $('tools').hidden = true; return; }
   renderResult();
   if ($('retry')) $('retry').onclick = () => check(a);
   $('tools').hidden = false;
@@ -55,7 +64,16 @@ const lbl = (v, size = 'm') => v === 'Xposed' ? `<img class="stamp stamp-${size}
 function verdictOf(res) {
   if (res.exposed === true) return ['Xposed', 'hotc', 'Your public key is on chain.'];
   if (res.exposed === false) return res.r.st === 'safe' || res.contract ? ['No private key', 'okc', 'Nothing here for a quantum computer to crack.'] : ['Hidden for now', 'okc', 'Your key is still behind a hash.'];
-  return ['Couldn\'t confirm', 'midc', 'Couldn\'t reach the chain.'];
+  return ['Couldn\'t verify', 'unkc', 'We couldn\'t check this address right now.'];
+}
+// Third state: a check failed, so we can't say either way. Never shown as Hidden.
+function renderUnknown(res) {
+  $('out').innerHTML = `<span class="tag unkc">${esc(res.r.chain)} · ${esc(res.r.type)}</span>
+  <div class="unk" role="status"><span class="unk-q" aria-hidden="true">?</span><span>Couldn't verify</span></div>
+  <h3>Couldn't check this address right now.</h3>
+  <p>We couldn't reach the data we need, so we can't say either way. This isn't a sign anything is wrong.</p>
+  <p><button type="button" class="ghost" id="retry">Try again</button></p>
+  <details class="more"><summary>What failed</summary><p>${esc(res.what || res.fail)}</p></details>`;
 }
 function renderResult() {
   const res = current, { r } = res, [v, cls, line] = verdictOf(res), u = usdOf(res);
@@ -64,13 +82,14 @@ function renderResult() {
   const rank = u > 0 ? whaleRows.filter(w => w.exposed && usdOf(w) > u).length + 2 : null; // +1 for Satoshi row
   const vs = hot && u > 0 ? `Satoshi has ${num(sat / u)}× more at risk.${whaleRows.length ? ` You'd rank #${rank} on our leaderboard.` : ''}`
     : hot && res.bal == null ? `Balance unknown until the explorers answer.` : hot ? `Same risk as Satoshi, just an empty wallet.` : `Unlike Satoshi's coins, your key isn't showing.`;
-  $('out').innerHTML = `<span class="tag ${cls}">${esc(r.chain)} · ${esc(r.type)}</span>
+  $('out').innerHTML = `<span class="tag ${cls}">${esc(r.chain)} · ${esc(r.type)}${res.p2pk ? ' · P2PK output' : ''}</span>
   <div class="verdict ${cls}">${lbl(v, 'l')}</div><p>${line}</p>
   ${res.note ? `<p><b>${esc(res.note)}</b></p>` : ''}
   ${res.fail ? (res.busy
     ? `<div class="busy"><b>Block explorers are busy right now.</b> We're showing what the address format tells us. <button type="button" class="ghost" id="retry">Retry</button></div>`
     : `<p class="err">Live lookup failed (${esc(res.fail)}). Showing what the address format alone tells us.</p>`) : ''}
   <div class="chain"><div><b>Private key</b>secret</div><div class="${hot ? 'brk' : 'safe'}"><b>${hot ? 'Breakable' : 'Out of reach'}</b>${hot ? "Shor's algorithm" : 'nothing to attack'}</div><div class="${hot ? 'brk' : ''}"><b>Public key</b>${hot ? 'visible on chain' : 'not visible'}</div></div>
+  ${res.p2pk ? `<p class="split">P2PK outputs <b>${num(res.p2pk.bal, 8)} BTC</b> · Address (P2PKH) <b>${num(res.p2pk.addrBal, 8)} BTC</b> · Total <b>${num(res.bal, 8)} BTC</b></p>` : ''}
   <div class="figs"><div><b>${res.bal == null ? '–' : num(res.bal, 4) + ' ' + r.chain}</b>balance now</div><div class="${hot ? 'hot' : ''}"><b>${hot ? money(u) : '$0'}</b>at risk on Q-day</div><div class="${hot ? 'hot' : ''}" id="timer"><b>–</b>key exposed for</div></div>
   <p>${esc(vs)}</p>
   <details class="more"><summary>Why</summary><p>${esc(r.why)}</p></details>
@@ -239,13 +258,13 @@ function drawScan() {
   ${by.length ? `<div class="bychain">${by.map(b => `<div class="bc-row"><span>${cg(b.c)} ${b.n} addr</span><div class="bc-track" style="width:${Math.max(4, (b.x + b.s) / max * 100)}%"><div class="bc-x" style="flex:${b.x || 0}"></div><div class="bc-s" style="flex:${b.s || 0}"></div></div><span class="r">${money(b.x)}</span></div>`).join('')}
     <div class="legend-dots"><span><i style="background:var(--hot)"></i>Xposed value</span><span><i style="background:var(--ok)"></i>Hidden or keyless</span></div></div>` : ''}
   <div class="tabs"><div class="seg" id="pfTabs">${[['all', 'All'], ['x', 'Xposed'], ['s', 'Safe'], ['e', 'Unknown']].map(([k, t]) => `<button data-v="${k}" class="${pfTab === k ? 'on' : ''}">${t} ${n[k]}</button>`).join('')}</div>
-    <button type="button" class="ghost" id="pfCsv">Export CSV</button>${pfRows.some(r => r.busy) ? '<button type="button" class="ghost" id="pfRetry">Retry busy lookups</button>' : ''}</div>
+    <button type="button" class="ghost" id="pfCsv">Export CSV</button>${pfRows.some(r => r.busy || (!r.err && r.exposed == null)) ? '<button type="button" class="ghost" id="pfRetry">Retry failed lookups</button>' : ''}</div>
   <div class="res-list">${shown.map(r => r.err
     ? `<div class="res"><span>⚠</span><div><span class="mono">${esc(short(r.a))}</span><small class="err">${esc(r.err)}</small></div></div>`
     : `<div class="res">${cg(r.chain)}<div><a class="mono" href="${esc(EXPLORER[r.chain](r.a))}" target="_blank" rel="noopener">${esc(short(r.a))}</a><small>${esc(r.r.type)}</small></div>${pill(r)}<div class="amt ${r.exposed ? 'hotc' : ''}">${r.exposed ? money(usdOf(r)) : '$0'}<small>${r.bal == null ? '–' : num(r.bal, 4) + ' ' + r.chain}</small></div></div>`).join('')}</div>`;
   if ($('pfRetry')) $('pfRetry').onclick = async () => {
     $('pfRetry').disabled = true;
-    for (let i = 0; i < pfRows.length; i++) if (pfRows[i].busy) { pfRows[i] = await assess(pfRows[i].a); await sleep(400); }
+    for (let i = 0; i < pfRows.length; i++) if (pfRows[i].busy || (!pfRows[i].err && pfRows[i].exposed == null)) { pfRows[i] = await assess(pfRows[i].a); await sleep(400); }
     drawScan();
   };
   $('pfTabs').onclick = e => { const b = e.target.closest('button'); if (b) { pfTab = b.dataset.v; drawScan(); } };
@@ -297,7 +316,7 @@ async function loadWhales() {
   } catch {
     for (let i = 0; i < WHALES.length; i += 3) {
       const got = await Promise.all(WHALES.slice(i, i + 3).map(async w => {
-        const r = await assess(w.addr);
+        const r = await assess(w.addr, { knownKeys: false }); // no dataset fetch at page load
         return { ...r, name: w.name, a: w.addr, err: r.err || (r.live ? null : r.fail) };
       }));
       whaleRows.push(...got); drawWhales();

@@ -187,7 +187,7 @@ a{color:var(--hot)}
 .status{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .status.x{background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot)}
 .status.s{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
-.status.u{background:color-mix(in srgb,var(--mid) 14%,transparent);color:var(--mid)}
+.status.u{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
 .status img{height:18px;width:auto}
 /* segmented controls + leaderboard */
 .seg{display:inline-flex;background:var(--sea);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
@@ -348,3 +348,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   summary{padding-block:8px}
   .term .copy{min-height:36px;padding-inline:12px}
 }
+/* Third state: couldn't verify. Neutral grey, never amber or red/green. */
+.unkc{color:var(--mute)}
+.unk{display:inline-flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:700;font-size:clamp(22px,3vw,30px);color:var(--mute)}
+.unk-q{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border:2px solid currentColor;border-radius:50%;font-size:.8em;line-height:1}
+.split{font-size:14px;color:var(--mute)}.split b{color:var(--ink)}

@@ -3,8 +3,14 @@
 import { classify } from './core.js';
 import * as api from './api.js';
 import { KNOWN_KEYS } from './data.js';
+import { knownKey, p2pkScript, scripthash } from './p2pk.js';
 
-export async function assess(a) {
+export const P2PK_NOTE = 'Coins are held in a pay-to-public-key (P2PK) output, so the key is in plain view.';
+export const P2PK_SPENT_NOTE = 'This key was paid in a pay-to-public-key (P2PK) output, so it is in plain view.';
+
+// opts.knownKeys = false skips the dataset (used by the page-load leaderboard fallback, which must not
+// fetch it). A legacy address that would otherwise read as Hidden is then reported as unknown.
+export async function assess(a, opts = {}) {
   const r = await classify(a);
   if (!r || r.err) return { a, err: r ? r.err : 'Empty' };
   const res = { a, r, chain: r.chain, bal: null, exposed: null, keyIn: r.st === 'hot', live: false, note: '' };
@@ -15,10 +21,20 @@ export async function assess(a) {
     } else if (r.chain === 'BTC') {
       if (/^[0-9a-f]+$/i.test(a)) { res.exposed = true; res.note = 'Raw public keys are not looked up; balance unknown.'; return res; }
       if (KNOWN_KEYS[a]) { res.keyIn = true; res.note = KNOWN_KEYS[a].note; }
-      const d = await api.btc(a);
+      // Legacy addresses: also check the known-keys dataset for the same key in a P2PK output.
+      // Both lookups must succeed, or the result is unknown.
+      const [d, kk] = await Promise.all([api.btc(a), r.type === 'Legacy (P2PKH)' && opts.knownKeys !== false ? knownKey(a) : null]);
       res.bal = d.bal; res.txs = d.txs; res.spent = d.spent;
-      res.exposed = res.keyIn || d.spent;
-      if (!d.used) res.note = 'This address has never been used on chain.';
+      if (kk) {
+        const ps = await Promise.all(kk.keys.map(async k => api.btcScripthash(await scripthash(p2pkScript(k)))));
+        const p2pkSats = ps.reduce((s, p) => s + p.sats, 0);
+        res.p2pk = { bal: p2pkSats / 1e8, addrBal: d.bal, h: kk.h, t: kk.t };
+        res.bal = (d.sats + p2pkSats) / 1e8;
+        if (!res.keyIn) res.note = p2pkSats > 0 ? P2PK_NOTE : P2PK_SPENT_NOTE;
+      }
+      res.exposed = res.keyIn || d.spent || !!kk;
+      if (!res.exposed && r.type === 'Legacy (P2PKH)' && opts.knownKeys === false) { res.exposed = null; res.what = 'Known-keys lookup skipped'; }
+      if (!d.used && !kk) res.note = 'This address has never been used on chain.';
     } else {
       const d = await api.eth(a);
       res.bal = d.bal; res.contract = d.contract;
@@ -29,7 +45,10 @@ export async function assess(a) {
   } catch (e) {
     res.busy = api.isBusy(e);
     res.fail = res.busy ? 'Block explorers are busy right now' : e.message;
-    res.exposed = r.st === 'hot' ? true : r.st === 'safe' ? false : null;
+    res.what = e.what || (res.busy ? 'Blockchain API busy' : 'Blockchain API unavailable');
+    // Only the address format can still decide. Otherwise the result is unknown, never Hidden.
+    res.exposed = r.st === 'hot' || res.keyIn ? true : r.st === 'safe' ? false : null;
+    res.bal = null; delete res.p2pk;
   }
   return res;
 }

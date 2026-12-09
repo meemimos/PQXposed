@@ -48,6 +48,12 @@ async function rpc(urls, method, params, chain) {
 // Esplora (mempool.space / blockstream.info) with fallback, then the relay.
 async function esplora(path) {
   let last;
+  try { return await esploraRaw(path); } catch (e) { last = e; }
+  last.what = last.what || (last.name === 'AbortError' || /timed out/i.test(last.message) ? 'Blockchain API timed out' : 'Blockchain API unavailable');
+  throw last;
+}
+async function esploraRaw(path) {
+  let last;
   for (const base of ESPLORA) {
     try { return await get(base + path); } catch (e) { last = e; }
   }
@@ -79,11 +85,24 @@ export async function prices() {
 }
 
 /* ---------- Bitcoin ---------- */
-export async function btc(a) {
-  const j = await esplora(`/address/${a}`);
+const stats = j => {
   const c = j.chain_stats, m = j.mempool_stats;
   const sats = c.funded_txo_sum - c.spent_txo_sum + m.funded_txo_sum - m.spent_txo_sum;
-  return { bal: sats / 1e8, spent: c.spent_txo_count + m.spent_txo_count > 0, txs: c.tx_count, used: c.tx_count + m.tx_count > 0 };
+  return { sats, bal: sats / 1e8, spent: c.spent_txo_count + m.spent_txo_count > 0, txs: c.tx_count, used: c.tx_count + m.tx_count > 0 };
+};
+export async function btc(a) {
+  return stats(await esplora(`/address/${a}`));
+}
+// Balance of one output script (e.g. P2PK), by the plain sha256 of the script. Successes are
+// kept in memory for 60 s; failures are never cached.
+const shCache = new Map();
+export const clearBtcCache = () => shCache.clear(); // tests
+export async function btcScripthash(sh) {
+  const hit = shCache.get(sh);
+  if (hit && Date.now() - hit.at < 60000) return hit.v;
+  const v = stats(await esplora(`/scripthash/${sh}`));
+  shCache.set(sh, { at: Date.now(), v });
+  return v;
 }
 // When did the key become public? Known keys: the date it was published. Taproot: first funding.
 // Hashed types: first spend. Pages back through history (25 txs a page, newest first), capped so busy wallets stay fast.

@@ -3,7 +3,7 @@
 import { json, upstream } from './_util.js';
 export const config = { runtime: 'edge' };
 const UP = ['https://mempool.space/api', 'https://blockstream.info/api'];
-const OK = /^\/address\/[A-Za-z0-9]{20,100}(\/txs\/chain(\/[0-9a-f]{64})?)?$/;
+const OK = /^(\/address\/[A-Za-z0-9]{20,100}(\/txs\/chain(\/[0-9a-f]{64})?)?|\/scripthash\/[0-9a-f]{64})$/;
 export default async function handler(req) {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   let path;
