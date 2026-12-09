@@ -23,7 +23,6 @@
 <!-- Vercel Web Analytics: cookieless, anonymous page views. Never receives addresses. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("typing");setTimeout(function(){document.documentElement.classList.remove("typing")},2500)}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -49,7 +48,7 @@
 
 <header class="hero" id="top"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="prompt"><span class="ok">open-source</span><i>//</i>runs in your browser<i>//</i>stores nothing</p>
+    <p class="pill"><span class="dot"></span>Open source · runs in your browser · stores nothing</p>
     <h1>Is your crypto already <span class="hl">Xposed</span> to quantum computers?</h1>
     <p class="hero-sub">See if your public key is on chain, and what is at risk on Q-day.</p>
     <form class="hero-search" id="hf">
@@ -58,7 +57,7 @@
       <button type="submit" class="cta">Scan address</button>
     </form>
     <div class="hero-ctas">
-      <a class="btn cta-alt" href="#portfolio">Scan portfolio <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="btn cta-alt" href="#portfolio">Scan portfolio <span aria-hidden="true">→</span></a>
       <a class="btn cta-ghost" href="#open">Contribute on GitHub</a>
     </div>
     <ul class="chains-row" aria-label="Supported chains"><li><img class="cg" src="chains/btc.svg" alt="" width="26" height="26">Bitcoin</li><li><img class="cg" src="chains/eth.svg" alt="" width="26" height="26">Ethereum</li><li><img class="cg" src="chains/sol.svg" alt="" width="26" height="26">Solana</li></ul>
@@ -256,6 +255,5 @@ cd pqxposed && python3 -m http.server 8000</pre></div>
 </div></footer>
 
 <script type="module" src="app.js"></script>
-<script type="module" src="/type.js"></script>
 </body>
 </html>

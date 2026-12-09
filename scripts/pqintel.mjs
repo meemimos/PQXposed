@@ -152,7 +152,6 @@ ${extraHead}<link rel="alternate" type="application/rss+xml" title="PQIntel" hre
 <!-- Vercel Web Analytics: cookieless, anonymous page views. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("typing");setTimeout(function(){document.documentElement.classList.remove("typing")},2500)}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -164,7 +163,6 @@ ${extraHead}<link rel="alternate" type="application/rss+xml" title="PQIntel" hre
 <body>
 ${body}
 <script type="module" src="/intel.js"></script>
-<script type="module" src="/type.js"></script>
 </body>
 </html>
 `;
@@ -281,8 +279,9 @@ ${FOOT}`;
 const rfc822 = d => new Date(d + 'T00:00:00Z').toUTCString();
 const xml = s => esc(s).replace(/&#39;/g, '&apos;');
 
+// Pinned essential reads are background, not news, so they stay out of the feed.
 function renderFeed(items) {
-  const s = sorted(items).sort((a, b) => b.added.localeCompare(a.added) || b.date.localeCompare(a.date));
+  const s = sorted(items.filter(i => !i.pinned)).sort((a, b) => b.added.localeCompare(a.added) || b.date.localeCompare(a.date));
   const last = s.reduce((m, i) => i.added > m ? i.added : m, '1970-01-01');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -416,7 +415,7 @@ export async function collect({ today = new Date().toISOString().slice(0, 10), f
 export const xLength = t => [...t.replace(/https?:\/\/\S+/g, 'x'.repeat(23))].length;
 export function drafts(oldItems, newItems) {
   const old = new Set(oldItems.map(i => i.id));
-  return sorted(newItems.filter(i => !old.has(i.id) && i.take.trim() !== 'TODO')).map(i => {
+  return sorted(newItems.filter(i => !old.has(i.id) && !i.pinned && i.take.trim() !== 'TODO')).map(i => {
     const url = `${SITE}/intel/${i.id}`;
     let text = `${i.title}\n\n${i.take}\n\n${url}`;
     if (xLength(text) > 280) text = `${i.take}\n\n${url}`;
@@ -437,7 +436,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`${add.length} new candidate(s)`);
     build({ allowTodo: true });
   } else if (cmd === 'drafts') {
-    const oldItems = arg && existsSync(arg) ? JSON.parse(readFileSync(arg, 'utf8') || '[]') : [];
+    // No old file (first merge) means nothing is new: treat every current item as already posted.
+    const oldItems = arg && existsSync(arg) && readFileSync(arg, 'utf8').trim() ? JSON.parse(readFileSync(arg, 'utf8')) : load();
     const d = drafts(oldItems, load());
     if (!d.length) { console.log('No new items to post.'); process.exit(0); }
     console.log(`## X drafts for ${d.length} new PQIntel item(s)\n\nPost these by hand. Each link unfurls with the item's title, take and the PQXposed card.\n`);

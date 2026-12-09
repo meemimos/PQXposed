@@ -7,16 +7,16 @@
     "date": "2026-12-07",
     "added": "2026-12-09",
     "chains": [
-      "ETH"
+      "ALL"
     ],
     "tags": [
       "industry"
     ],
-    "take": "DeFi contracts and oracles sign with ECDSA too. A public roadmap from core infrastructure is a sign the migration is being planned, not just discussed.",
+    "take": "Chainlink sets out its plan for post-quantum security in DeFi. Core infrastructure is starting to plan the switch, not just discuss it.",
     "tldr": [
       "Chainlink published a post-quantum security roadmap for DeFi.",
-      "Oracles, bridges and DeFi contracts sign with the same elliptic curves as wallets.",
-      "Watch for crypto-agile designs that can swap signature schemes without redeploying."
+      "DeFi users still sign transactions with ordinary elliptic-curve wallet keys.",
+      "A fresh address that has never sent keeps its key hidden until a fix ships."
     ],
     "pinned": false
   },
@@ -38,7 +38,7 @@
     "tldr": [
       "NSA tells national security system owners and vendors to move to post-quantum crypto now.",
       "CNSA 2.0 should be a purchase requirement, with an inventory of every key and signature in use.",
-      "Issued jointly with CISA and the White House cyber office; no CNSA 2.0 dates changed."
+      "Equipment that can't switch needs a plan to upgrade or replace it."
     ],
     "pinned": false
   },
@@ -59,7 +59,7 @@
     "tldr": [
       "Vitalik Buterin's latest roadmap puts quantum resistance next to privacy as a top priority.",
       "Ethereum accounts reveal their public key with the first sent transaction.",
-      "Account abstraction is the likely path to post-quantum signatures for existing wallets."
+      "Until then, an address that has never sent still keeps its key hidden."
     ],
     "pinned": true
   },
@@ -85,11 +85,11 @@
     "pinned": true
   },
   {
-    "id": "2026-05-01-glassnode-quantum-exposed-supply",
+    "id": "2026-05-20-glassnode-quantum-exposed-supply",
     "title": "Glassnode: measuring Bitcoin's quantum-exposed supply",
     "url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
     "source": "Glassnode",
-    "date": "2026-05-01",
+    "date": "2026-05-20",
     "added": "2026-12-09",
     "chains": [
       "BTC"
@@ -97,11 +97,11 @@
     "tags": [
       "research"
     ],
-    "take": "About 4.1M BTC sits where the public key is already visible, mostly from address reuse. Our Xposure index uses this figure for Bitcoin.",
+    "take": "Glassnode counts 6.04M BTC (30.2% of supply) behind keys already visible on chain. 4.12M of it is operational, mostly address reuse.",
     "tldr": [
-      "Glassnode counts BTC whose public key is already visible on chain.",
-      "Most of it comes from behaviour, like address reuse and spending, not the address type.",
-      "Moving funds to a fresh, never-spent address hides the key again."
+      "Glassnode puts 6.04M BTC, 30.2% of supply, behind public keys already visible on chain.",
+      "4.12M BTC of that is operational exposure, mostly from address reuse.",
+      "Our Xposure index uses Glassnode's later update, 6.26M BTC (Oct 2026)."
     ],
     "pinned": true
   },

@@ -59,6 +59,7 @@ jobs:
       # On the bot's own branches, regenerate the pages after a maintainer edits takes in the GitHub UI.
       - name: Regenerate pages on pqintel/ branches
         if: startsWith(github.head_ref, 'pqintel/') && github.event.pull_request.head.repo.full_name == github.repository
+        env: { HEAD_REF: '${{ github.head_ref }}' }
         run: |
           node scripts/pqintel.mjs build
           git diff --quiet && exit 0
@@ -66,7 +67,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/intel intel
           git commit -m "Regenerate PQIntel pages"
-          git push origin "HEAD:${{ github.head_ref }}"
+          git push origin "HEAD:$HEAD_REF"
       - run: node tests/intel.test.mjs
       - run: node tests/core.test.mjs
 
@@ -80,9 +81,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Write X drafts for new items
+        env: { BEFORE: '${{ github.event.before }}' }
         run: |
           mkdir -p x-drafts
-          git show "${{ github.event.before }}:data/intel/intel.json" > /tmp/old.json 2>/dev/null || echo '[]' > /tmp/old.json
+          git show "$BEFORE:data/intel/intel.json" > /tmp/old.json 2>/dev/null || : > /tmp/old.json
           node scripts/pqintel.mjs drafts /tmp/old.json | tee x-drafts/drafts.md >> "$GITHUB_STEP_SUMMARY"
           cp og-image.png x-drafts/card.png
       - uses: actions/upload-artifact@v4

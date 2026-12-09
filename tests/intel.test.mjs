@@ -48,7 +48,7 @@ ok(one.includes('TL;DR') && one.includes('id="qf"') && one.includes('href="/xpos
 
 // RSS 2.0 basics.
 const rss = renderAll(items).get('intel/feed.xml');
-ok(rss.startsWith('<?xml') && rss.includes('<rss version="2.0"') && (rss.match(/<item>/g) || []).length === items.length, 'feed.xml is RSS 2.0 with one <item> per entry');
+ok(rss.startsWith('<?xml') && rss.includes('<rss version="2.0"') && (rss.match(/<item>/g) || []).length === items.filter(i => !i.pinned).length, 'feed.xml is RSS 2.0 with one <item> per non-pinned entry');
 ok(!/&(?!amp;|lt;|gt;|quot;|apos;)/.test(rss), 'feed.xml has no unescaped ampersands');
 
 // Collector parsing and X drafts.
@@ -61,6 +61,7 @@ ok(normUrl('https://www.ex.com/a/?utm=1#x') === normUrl('https://ex.com/a'), 'de
 const d = drafts(items.slice(1), items);
 ok(d.length === 1 && d[0].text.includes(`/intel/${items[0].id}`) && d[0].chars <= 280, 'X draft for a new item fits in 280 chars');
 ok(drafts([], [{ ...base, take: 'TODO' }]).length === 0, 'no X drafts for TODO items');
+ok(drafts([], [{ ...base, pinned: true }]).length === 0, 'no X drafts for pinned items');
 ok(xLength('hi https://example.com/very/long/path') === 26, 'counts links as 23 chars');
 
 if (fail) { console.error(`\n${fail} failed`); process.exit(1); }
