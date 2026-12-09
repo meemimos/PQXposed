@@ -6,7 +6,7 @@ name: P2PK known-keys dataset
 on:
   workflow_dispatch:
     inputs:
-      to: { description: 'Pinned block height to build up to', required: true }
+      to: { description: 'Pinned block height to build up to', required: true, type: number }
       branch: { description: 'Branch to commit the dataset to', required: true, default: 'claude/project-thread-elw0kp-p2pk' }
 permissions: { contents: write, actions: write }
 concurrency: p2pk-dataset
@@ -20,9 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Build (up to 5.5 h of work)
-        run: node scripts/p2pk-dataset.mjs --to "${{ inputs.to }}" --max-seconds 19800 --concurrency 4
+        run: node scripts/p2pk-dataset.mjs --to "$TO" --max-seconds 19800 --concurrency 4
         env:
           BITCOIN_RPC_URL: ${{ secrets.BITCOIN_RPC_URL }}
+          TO: ${{ inputs.to }}
       - name: Commit progress
         run: |
           git config user.name "p2pk-dataset-bot"
@@ -32,7 +33,10 @@ jobs:
           git diff --cached --quiet || (git commit -m "P2PK dataset to height $h" && git push)
           echo "HEIGHT=$h" >> "$GITHUB_ENV"
       - name: Continue if not done
-        if: fromJSON(env.HEIGHT) < fromJSON(inputs.to)
-        run: gh workflow run p2pk-dataset.yml --ref "${{ github.ref_name }}" -f to="${{ inputs.to }}" -f branch="${{ inputs.branch }}"
+        if: fromJSON(env.HEIGHT) < inputs.to
+        run: gh workflow run p2pk-dataset.yml --ref "$REF" -f to="$TO" -f branch="$BRANCH"
         env:
           GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+          TO: ${{ inputs.to }}
+          BRANCH: ${{ inputs.branch }}
