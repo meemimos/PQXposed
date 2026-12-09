@@ -343,7 +343,10 @@ fetch('/data/xposure/latest.json').then(r => r.ok ? r.json() : null).then(j => {
 function renderTicker() {
   $('tickUsd').textContent = money(btcExp.v * price.BTC);
   $('tickBtc').textContent = `${num(btcExp.v / 1e6, 2)}M BTC`;
-  $('tickSrc').textContent = btcExp.live ? `at risk (${btcExp.src})` : `at risk (${btcExp.src}, as of ${fmtDay(btcExp.asOf)})`;
+  $('tickSrc').textContent = `at risk (${btcExp.src}, as of ${fmtDay(btcExp.asOf)})`;
+  const st = STATS.btcStructural;
+  $('tickStruct').textContent = `${num(st.v / 1e6, 2)}M BTC`;
+  $('tickStructSrc').textContent = `exposed by design, incl. Satoshi (${st.src}, as of ${fmtDay(st.asOf)})`;
 }
 function renderPricebar(live) {
   for (const el of document.querySelectorAll('.pb-i')) {
