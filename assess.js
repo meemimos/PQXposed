@@ -20,7 +20,7 @@ export async function assess(a, opts = {}) {
       res.bal = (await api.sol(a)).bal;
     } else if (r.chain === 'BTC') {
       if (/^[0-9a-f]+$/i.test(a)) { res.exposed = true; res.note = 'Raw public keys are not looked up; balance unknown.'; return res; }
-      if (KNOWN_KEYS[a]) { res.keyIn = true; res.note = KNOWN_KEYS[a].note; }
+      if (Object.hasOwn(KNOWN_KEYS, a)) { res.keyIn = true; res.note = KNOWN_KEYS[a].note; }
       // Legacy addresses: also check the known-keys dataset for the same key in a P2PK output.
       // Both lookups must succeed, or the result is unknown.
       const kkP = r.type === 'Legacy (P2PKH)' && opts.knownKeys !== false ? knownKey(a) : null;
