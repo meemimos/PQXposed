@@ -88,7 +88,7 @@ export async function btc(a) {
 // When did the key become public? Known keys: the date it was published. Taproot: first funding.
 // Hashed types: first spend. Pages back through history (25 txs a page, newest first), capped so busy wallets stay fast.
 export async function btcExposedSince(a, keyInAddress, txCount, maxPages = 8) {
-  if (KNOWN_KEYS[a]) return { t: KNOWN_KEYS[a].since, atLeast: false };
+  if (Object.hasOwn(KNOWN_KEYS, a)) return { t: KNOWN_KEYS[a].since, atLeast: false };
   let all = [], path = `/address/${a}/txs/chain`;
   for (let p = 0; p < maxPages; p++) {
     const page = await esplora(path);

@@ -12,6 +12,9 @@ globalThis.fetch = () => { throw new Error('unexpected network call'); };
 
 const GENESIS = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa';
 
+await t('prototype keys are not known keys', async () => {
+  assert.equal(await btcExposedSince('constructor', false, 0, 0), null); // no history read, and not treated as known
+});
 await t('every KNOWN_KEYS entry has a note and a valid date', () => {
   for (const [a, k] of Object.entries(KNOWN_KEYS)) {
     assert.ok(k.note && typeof k.note === 'string', a);
@@ -28,10 +31,11 @@ await t('fallback BTC figure matches the newest Glassnode row', () => {
   const last = gn.points.at(-1);
   assert.equal(STATS.btcExposed.v, last.btc);
   assert.equal(STATS.btcExposed.asOf, last.d);
-  assert.equal(STATS.btcExposed.src, 'Glassnode');
+  assert.equal(STATS.btcExposed.src, /glassnode\.com/.test(last.src) ? 'Glassnode' : 'Glassnode, via Forklog');
   const s = gn.points.filter(p => p.structural).at(-1);
   assert.equal(STATS.btcStructural.v, s.structural);
   assert.equal(STATS.btcStructural.asOf, s.d);
+  assert.match(s.src, /glassnode\.com/);
 });
 await t('no stale 6.04M or unlabelled 6.9M figure on the site', () => {
   for (const f of ['index.html', 'app.js', 'data.js', 'xposure.html']) {
