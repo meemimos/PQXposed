@@ -364,3 +364,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .prompt i{font-style:normal;color:var(--hot);opacity:.7}.prompt .ok{color:var(--ok)}
 .hero .prompt{color:#B9BDD0}
 @keyframes cur{50%{opacity:0}}
+.typing .prompt{visibility:hidden}
