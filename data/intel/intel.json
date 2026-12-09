@@ -16,7 +16,7 @@
     "tldr": [
       "Chainlink published a post-quantum security roadmap for DeFi.",
       "DeFi users still sign transactions with ordinary elliptic-curve wallet keys.",
-      "A fresh address that has never sent keeps its key hidden until a fix ships."
+      "Not sure where your own wallet stands? Run the check below."
     ],
     "pinned": false
   },
