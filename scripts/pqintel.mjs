@@ -70,12 +70,12 @@ export const sorted = items => [...items].sort((a, b) => b.date.localeCompare(a.
 /* ---------- rendering ---------- */
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtD = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const chainChip = c => c === 'ALL' ? '<span class="ichip">All chains</span>' : `<span class="ichip"><img src="/chains/${c.toLowerCase()}.svg" alt="" width="16" height="16">${c}</span>`;
+const chainChip = c => c === 'ALL' ? '<span class="ichip">ALL</span>' : `<span class="ichip"><img src="/chains/${c.toLowerCase()}.svg" alt="" width="16" height="16">${c}</span>`;
 const OUT = 'target="_blank" rel="noopener noreferrer"';
 
 function card(it, { link = true, compact = false } = {}) {
   return `<article class="icard${compact ? ' icompact' : ''}" data-chains="${esc(it.chains.join(' '))}" data-tags="${esc(it.tags.join(' '))}" id="${esc(it.id)}">
-  <div class="imeta"><b>${esc(it.source)}</b><time datetime="${esc(it.date)}">${fmtD(it.date)}</time>${compact ? '' : it.chains.map(chainChip).join('') + it.tags.map(t => `<span class="itag">${esc(t)}</span>`).join('')}</div>
+  <div class="imeta"><b>${esc(it.source)}</b><time datetime="${esc(it.date)}">${fmtD(it.date)}</time>${compact ? '' : it.chains.map(chainChip).join('') + it.tags.map(t => `<span class="itag">#${esc(t)}</span>`).join('')}</div>
   <h3>${link ? `<a href="/intel/${esc(it.id)}">${esc(it.title)}</a>` : `<a href="${esc(it.url)}" ${OUT}>${esc(it.title)}<span class="sr"> (opens ${esc(new URL(it.url).host)} in a new tab)</span></a>`}</h3>
   ${compact ? '' : `<p>${esc(it.take)}</p>`}
   ${link ? `<div class="iacts"><a class="iread" href="/intel/${esc(it.id)}">Read more <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="iout" href="${esc(it.url)}" ${OUT}>${esc(it.source)} <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> (opens in a new tab)</span></a></div>` : ''}
@@ -175,7 +175,7 @@ function renderIndex(items) {
 
 <main>
 <section class="band"><div class="wrap">
-  <span class="tag hotc">PQIntel · post-quantum news for crypto keys</span>
+  <p class="prompt">pqintel<i>//</i>post-quantum news for crypto keys</p>
   <h1 style="margin-top:14px">What's new in post-quantum crypto</h1>
   <p class="lead">Curated news and research on quantum risk to BTC, ETH and SOL keys, each with a short take. We link out and never copy articles. <a href="/intel/feed.xml">RSS</a></p>
   <div class="ifilters" id="filters">
