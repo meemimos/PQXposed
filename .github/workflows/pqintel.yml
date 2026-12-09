@@ -1,0 +1,89 @@
+name: PQIntel
+# Weekly: collect candidate post-quantum news into a pull request (never pushes to main).
+# On PRs: validate intel.json and the generated pages. After merge: print X drafts to post by hand.
+on:
+  schedule: [{ cron: '0 6 * * 1' }]
+  workflow_dispatch:
+  pull_request:
+    paths: ['data/intel/**', 'intel/**', 'scripts/pqintel.mjs', 'tests/**', 'core.js', '.github/workflows/pqintel.yml']
+  push:
+    branches: [main]
+    paths: ['data/intel/intel.json']
+permissions: { contents: read }
+concurrency: pqintel-${{ github.event_name }}-${{ github.ref }}
+
+jobs:
+  collect:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/pqintel.mjs collect
+      - name: Open a pull request with the candidates
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet && { echo "No new candidates."; exit 0; }
+          branch="pqintel/$(date -u +%F)-${{ github.run_id }}"
+          git config user.name "pqintel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/intel intel
+          git commit -m "PQIntel candidates $(date -u +%F)"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" --title "PQIntel candidates $(date -u +%F)" --body "$(cat <<'MD'
+          New candidate items from the PQIntel feed allowlist. Each has `take: "TODO"`.
+
+          To publish:
+          1. In `data/intel/intel.json`, delete the noise and write a short, neutral take (at most 200 characters) for each item you keep. Fix `chains` and `tags` if needed.
+          2. Push. This workflow regenerates the `/intel` pages, `feed.xml` and `latest.json` on this branch.
+          3. Merge once the check passes. It fails while any take is still TODO.
+
+          After merge, the PQIntel workflow run on `main` lists ready-to-post X drafts in its summary. Nothing is posted automatically.
+          MD
+          )"
+
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.pull_request.head.sha }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # On the bot's own branches, regenerate the pages after a maintainer edits takes in the GitHub UI.
+      - name: Regenerate pages on pqintel/ branches
+        if: startsWith(github.head_ref, 'pqintel/') && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          node scripts/pqintel.mjs build
+          git diff --quiet && exit 0
+          git config user.name "pqintel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/intel intel
+          git commit -m "Regenerate PQIntel pages"
+          git push origin "HEAD:${{ github.head_ref }}"
+      - run: node tests/intel.test.mjs
+      - run: node tests/core.test.mjs
+
+  x-drafts:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Write X drafts for new items
+        run: |
+          mkdir -p x-drafts
+          git show "${{ github.event.before }}:data/intel/intel.json" > /tmp/old.json 2>/dev/null || echo '[]' > /tmp/old.json
+          node scripts/pqintel.mjs drafts /tmp/old.json | tee x-drafts/drafts.md >> "$GITHUB_STEP_SUMMARY"
+          cp og-image.png x-drafts/card.png
+      - uses: actions/upload-artifact@v4
+        with: { name: x-drafts, path: x-drafts, retention-days: 30 }

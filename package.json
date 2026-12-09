@@ -2,5 +2,9 @@
   "name": "pqxposed",
   "private": true,
   "type": "module",
-  "description": "Static site plus a few stateless edge functions in /api. No build step, no dependencies."
+  "description": "Static site plus a few stateless edge functions in /api. No build step, no dependencies.",
+  "scripts": {
+    "test": "node tests/core.test.mjs && node tests/intel.test.mjs",
+    "intel": "node scripts/pqintel.mjs build"
+  }
 }

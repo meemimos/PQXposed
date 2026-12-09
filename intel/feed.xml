@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>PQIntel by PQXposed</title>
+<link>https://pqxposed.vercel.app/intel</link>
+<description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
+<language>en</language>
+<lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
+<atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Chainlink&apos;s post-quantum roadmap for DeFi</title>
+<link>https://chain.link/blog/post-quantum-security</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-07-chainlink-pq-roadmap</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>DeFi contracts and oracles sign with ECDSA too. A public roadmap from core infrastructure is a sign the migration is being planned, not just discussed. (Chainlink, 7 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>NSA advises immediate transition to post-quantum cryptography</title>
+<link>https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-02-nsa-immediate-pq-transition</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>US national security systems are told to move to CNSA 2.0 now. Blockchains still sign with elliptic curves, the same family this guidance moves away from. (NSA, 2 Dec 2026)</description>
+<category>ALL</category>
+<category>policy</category>
+<category>standards</category>
+</item>
+<item>
+<title>Ethereum roadmap: quantum resistance</title>
+<link>https://www.theblock.co/news/ecosystems/2026-08-10-vitalik-buterin-privacy-quantum-resistance-front-and-center-ethereum-latest-roadmap-411298</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-08-10-ethereum-roadmap-quantum-resistance</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>Quantum resistance is now a headline roadmap item. Until it ships, any account that has sent a transaction has its key on chain. (The Block, 10 Aug 2026)</description>
+<category>ETH</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Project Eleven: Q-day as early as 2030</title>
+<link>https://www.theblock.co/news/ecosystems/2026-05-06-project-eleven-warns-quantum-moment-all-at-once-q-day-early-2030-400274</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-05-06-project-eleven-qday-2030</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>Project Eleven argues the break could arrive all at once, with Q-day as early as 2030. Keys already on chain would be first in line. (The Block, 6 May 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>Glassnode: measuring Bitcoin&apos;s quantum-exposed supply</title>
+<link>https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-05-01-glassnode-quantum-exposed-supply</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>About 4.1M BTC sits where the public key is already visible, mostly from address reuse. Our Xposure index uses this figure for Bitcoin. (Glassnode, 1 May 2026)</description>
+<category>BTC</category>
+<category>research</category>
+</item>
+<item>
+<title>Solana quantum readiness</title>
+<link>https://solana.com/news/quantum-readiness</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-04-27-solana-quantum-readiness</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>A Solana address is the public key, so every wallet is exposed by design. The plan: post-quantum signatures for new wallets, then migrate old ones. (Solana Foundation, 27 Apr 2026)</description>
+<category>SOL</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Q-Day Prize: 15-bit ECC key broken</title>
+<link>https://www.coindesk.com/tech/2026/04/24/researcher-wins-1-bitcoin-bounty-for-largest-quantum-attack-on-underlying-tech</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-04-24-qday-prize-15-bit-key</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>The largest elliptic-curve key broken on quantum hardware so far is 15 bits. Bitcoin, Ethereum and Solana keys are 256 bits. (CoinDesk, 24 Apr 2026)</description>
+<category>ALL</category>
+<category>hardware</category>
+</item>
+<item>
+<title>BIP-361: freezing quantum-vulnerable coins</title>
+<link>https://cointelegraph.com/news/bitcoin-devs-and-researchers-propose-freezing-quantum-vulnerable-coins-bip-361</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-04-15-bip-361-freeze-vulnerable-coins</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>A draft to sunset legacy signatures and, years after activation, freeze coins left in exposed addresses. Early sketch, not close to adoption. (Cointelegraph, 15 Apr 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Google quantum paper and the 2032 odds</title>
+<link>https://decrypt.co/362856/google-quantum-paper-boosts-odds-of-bitcoin-q-day-by-2032-researchers-warn</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-03-31-google-quantum-paper-2032</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>Google estimates fewer qubits are needed to break elliptic curves than thought. One co-author puts the odds of a broken key by 2032 at 10% or more. (Decrypt, 31 Mar 2026)</description>
+<category>ALL</category>
+<category>research</category>
+<category>hardware</category>
+</item>
+<item>
+<title>BIP-360 and CoinShares&apos; 10,230 BTC estimate</title>
+<link>https://coin360.com/news/bitcoin-moves-toward-post-quantum-defense-with-bip-360-as-coin-shares-says-only-10-230-btc-face-near-term-risk</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-02-13-bip-360-coinshares-estimate</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>BIP-360 adds a new output type that hides keys. CoinShares counts only 10,230 BTC in large raw-key outputs as a near-term target. (Coin360, 13 Feb 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+<category>research</category>
+</item>
+<item>
+<title>NIST post-quantum cryptography</title>
+<link>https://csrc.nist.gov/projects/post-quantum-cryptography</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2024-08-13-nist-post-quantum-cryptography</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>Home of the ML-DSA and SLH-DSA signature standards (FIPS 204 and 205), the likely building blocks for post-quantum wallets. (NIST, 13 Aug 2024)</description>
+<category>ALL</category>
+<category>standards</category>
+</item>
+</channel>
+</rss>

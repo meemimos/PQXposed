@@ -1,7 +1,7 @@
 import { classify } from './core.js';
 import * as api from './api.js';
 import { assess } from './assess.js';
-import { SNAPSHOT_PRICES, STATS, WHALES, QDAY_MARKS, SOURCES, PLAYBOOK } from './data.js';
+import { SNAPSHOT_PRICES, STATS, WHALES, QDAY_MARKS, PLAYBOOK } from './data.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -366,7 +366,6 @@ setInterval(() => { if (!document.hidden) loadPrices(); }, 60000);
 const RULES = [['Solana wallet', 'Base58, on the Ed25519 curve', 'Always', 'The address is the public key.'], ['Solana PDA', 'Base58, off the curve', 'No key', 'No private key exists; risk sits with the program authority.'], ['Bitcoin P2PK', 'Raw public key (early coinbase)', 'Always', 'Coins are locked straight to the key.'], ['Bitcoin Taproot', 'bc1p…', 'Always', 'The output key is in the address.'], ['Bitcoin P2PKH / P2WPKH', '1… / bc1q… (short)', 'After first spend', 'A hash hides the key until a signature reveals it.'], ['Bitcoin P2SH / P2WSH', '3… / bc1q… (long)', 'After first spend', 'Spending reveals the script and its keys.'], ['Ethereum account', '0x…', 'After first send', 'The key can be recovered from any signed transaction.'], ['Ethereum contract', '0x… with code', 'No key', 'Contracts have no private key.']];
 $('rules').innerHTML = RULES.map(r => `<tr>${r.map((c, i) => `<td${i === 2 ? ` class="${c === 'Always' ? 'hotc' : c === 'No key' ? 'okc' : 'midc'}" style="font-weight:600"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('');
 for (const c of document.querySelectorAll('.stack td')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i++; c.dataset.l = c.closest('table').rows[0].cells[i].textContent; }
-$('sources').innerHTML = SOURCES.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
 const HOSTS = [...new Set(Object.values(api.SOURCES).join(' + ').split(' + '))];
 $('srcs').textContent = HOSTS.join(', ');
 $('flHosts').textContent = HOSTS.filter(h => h !== 'api.coingecko.com').join(', ');
@@ -388,6 +387,16 @@ $('hf').onsubmit = e => {
 renderTicker();
 loadPrices();
 loadWhales();
+
+/* ---------- latest from PQIntel (one small same-origin JSON; hidden when stale) ---------- */
+fetch('/data/intel/latest.json').then(r => r.ok ? r.json() : null).then(j => {
+  const items = j?.items || [];
+  if (!items.length || Date.now() - Date.parse(items[0].date) > (j.staleDays || 30) * 864e5) return;
+  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  $('intelList').innerHTML = items.map(i => `<article class="panel intel-card"><p class="intel-meta"><b>${esc(i.source)}</b> · ${day(i.date)} · ${i.chains.map(esc).join(', ')}</p>
+    <h3><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h3><p>${esc(i.take)}</p><a class="intel-more" href="/intel/${encodeURIComponent(i.id)}">Permalink</a></article>`).join('');
+  $('intel').hidden = false;
+}).catch(() => {});
 
 /* ---------- sources modal (footer link) ---------- */
 const srcModal = $('srcModal');

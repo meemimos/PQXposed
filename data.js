@@ -30,18 +30,6 @@ export const QDAY_MARKS = [
   { y: 2033, t: 'Project Eleven: "more likely than not" by 2033' },
 ];
 
-export const SOURCES = [
-  ['Glassnode: Measuring Bitcoin\'s quantum-exposed supply', 'https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/'],
-  ['Project Eleven: Q-day as early as 2030', 'https://www.theblock.co/news/ecosystems/2026-05-06-project-eleven-warns-quantum-moment-all-at-once-q-day-early-2030-400274'],
-  ['Google quantum paper and the 2032 odds', 'https://decrypt.co/362856/google-quantum-paper-boosts-odds-of-bitcoin-q-day-by-2032-researchers-warn'],
-  ['BIP-361: freezing quantum-vulnerable coins', 'https://cointelegraph.com/news/bitcoin-devs-and-researchers-propose-freezing-quantum-vulnerable-coins-bip-361'],
-  ['BIP-360 and CoinShares\' 10,230 BTC estimate', 'https://coin360.com/news/bitcoin-moves-toward-post-quantum-defense-with-bip-360-as-coin-shares-says-only-10-230-btc-face-near-term-risk'],
-  ['Q-Day Prize: 15-bit ECC key broken', 'https://www.coindesk.com/tech/2026/04/24/researcher-wins-1-bitcoin-bounty-for-largest-quantum-attack-on-underlying-tech'],
-  ['Solana quantum readiness', 'https://solana.com/news/quantum-readiness'],
-  ['Ethereum roadmap: quantum resistance', 'https://www.theblock.co/news/ecosystems/2026-08-10-vitalik-buterin-privacy-quantum-resistance-front-and-center-ethereum-latest-roadmap-411298'],
-  ['NIST post-quantum cryptography', 'https://csrc.nist.gov/projects/post-quantum-cryptography'],
-];
-
 export const PLAYBOOK = {
   BTC: [
     'Move to a fresh bc1q address that has never sent.',
