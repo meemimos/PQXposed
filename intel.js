@@ -1,4 +1,4 @@
-// PQXIntel pages. Cards are rendered at build time; this adds filters and the shared header.
+// PQIntel pages. Cards are rendered at build time; this adds filters and the shared header.
 const $ = id => document.getElementById(id);
 
 // Shared header: live price bar and GitHub stars (public data, no address involved).

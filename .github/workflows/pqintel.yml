@@ -1,4 +1,4 @@
-name: PQXIntel
+name: PQIntel
 # Weekly: collect candidate post-quantum news into a pull request (never pushes to main).
 # On PRs: validate intel.json and the generated pages. After merge: print X drafts to post by hand.
 on:
@@ -32,17 +32,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add data/intel intel
-          git commit -m "PQXIntel candidates $(date -u +%F)"
+          git commit -m "PQIntel candidates $(date -u +%F)"
           git push -u origin "$branch"
-          gh pr create --base main --head "$branch" --title "PQXIntel candidates $(date -u +%F)" --body "$(cat <<'MD'
-          New candidate items from the PQXIntel feed allowlist. Each has `take` and `tldr` set to "TODO".
+          gh pr create --base main --head "$branch" --title "PQIntel candidates $(date -u +%F)" --body "$(cat <<'MD'
+          New candidate items from the PQIntel feed allowlist. Each has `take` and `tldr` set to "TODO".
 
           To publish:
           1. In `data/intel/intel.json`, delete the noise. For each item you keep, write a short, neutral take (at most 200 characters) and 3 TL;DR bullets (at most 140 each). Fix `chains` and `tags` if needed.
           2. Push. This workflow regenerates the `/intel` pages, `feed.xml` and `latest.json` on this branch.
           3. Merge once the check passes. It fails while any take or TL;DR bullet is still TODO.
 
-          After merge, the PQXIntel workflow run on `main` lists ready-to-post X drafts in its summary. Nothing is posted automatically.
+          After merge, the PQIntel workflow run on `main` lists ready-to-post X drafts in its summary. Nothing is posted automatically.
           MD
           )"
 
@@ -65,7 +65,7 @@ jobs:
           git config user.name "pqintel-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/intel intel
-          git commit -m "Regenerate PQXIntel pages"
+          git commit -m "Regenerate PQIntel pages"
           git push origin "HEAD:${{ github.head_ref }}"
       - run: node tests/intel.test.mjs
       - run: node tests/core.test.mjs

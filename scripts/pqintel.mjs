@@ -1,4 +1,4 @@
-// PQXIntel: curated post-quantum news feed. data/intel/intel.json is the single source of truth.
+// PQIntel: curated post-quantum news feed. data/intel/intel.json is the single source of truth.
 //
 //   node scripts/pqintel.mjs build           regenerate /intel pages, /intel/feed.xml and data/intel/latest.json
 //   node scripts/pqintel.mjs build --check   exit 1 if the generated files are out of date
@@ -90,7 +90,7 @@ const NAV = (cur) => `<nav class="nav"><div class="pricebar" aria-label="Live pr
   <span class="pb-src" id="pbSrc">CoinGecko</span>
 </div></div><div class="wrap nrow">
   <a class="logo" href="/"><img class="logo-img" src="/logo-white.png" alt="PQXposed" width="720" height="203"></a>
-  <div class="links"><a href="/#check">Check</a><a href="/#portfolio">Portfolio</a><a href="/#whales">Leaderboard</a><a href="/xposure">Xposure</a><a href="/intel"${cur ? ' aria-current="page" style="color:#FF6FB5;font-weight:700"' : ''}>PQXIntel</a><a href="/#safe">Get safe</a><a href="/#privacy">Privacy</a><a href="/#open">Open source</a></div>
+  <div class="links"><a href="/#check">Check</a><a href="/#portfolio">Portfolio</a><a href="/#whales">Leaderboard</a><a href="/xposure">Xposure</a><a href="/intel"${cur ? ' aria-current="page" style="color:#FF6FB5;font-weight:700"' : ''}>PQIntel</a><a href="/#safe">Get safe</a><a href="/#privacy">Privacy</a><a href="/#open">Open source</a></div>
   <a class="gh-btn" href="https://github.com/meemimos/pqxposed" ${OUT} aria-label="Star PQXposed on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Star</span><b class="gh-count" data-gh="stars">–</b></a>
 </div></nav>`;
 
@@ -109,8 +109,8 @@ const FOOT = `<footer class="site-foot"><div class="wrap">
       <li><a href="/#safe">Get-safe playbooks</a></li>
     </ul></nav>
     <nav aria-label="Resources"><h4>Resources</h4><ul>
-      <li><a href="/intel">PQXIntel news and sources</a></li>
-      <li><a href="/intel/feed.xml">PQXIntel RSS feed</a></li>
+      <li><a href="/intel">PQIntel news and sources</a></li>
+      <li><a href="/intel/feed.xml">PQIntel RSS feed</a></li>
       <li><a href="/#how">How it works</a></li>
       <li><a href="/#sources">Methodology</a></li>
       <li><a href="https://github.com/meemimos/pqxposed" ${OUT}>Source code on GitHub</a></li>
@@ -148,7 +148,7 @@ function page({ title, desc, path, ogTitle, ogType = 'website', extraHead = '', 
 <meta name="twitter:title" content="${esc(ogTitle || title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
-${extraHead}<link rel="alternate" type="application/rss+xml" title="PQXIntel" href="/intel/feed.xml">
+${extraHead}<link rel="alternate" type="application/rss+xml" title="PQIntel" href="/intel/feed.xml">
 <!-- Vercel Web Analytics: cookieless, anonymous page views. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -175,7 +175,7 @@ function renderIndex(items) {
 
 <main>
 <section class="band"><div class="wrap">
-  <span class="tag hotc">PQXIntel · post-quantum news for crypto keys</span>
+  <span class="tag hotc">PQIntel · post-quantum news for crypto keys</span>
   <h1 style="margin-top:14px">What's new in post-quantum crypto</h1>
   <p class="lead">Curated news and research on quantum risk to BTC, ETH and SOL keys, each with a short take. We link out and never copy articles. <a href="/intel/feed.xml">RSS</a></p>
   <div class="ifilters" id="filters">
@@ -205,8 +205,8 @@ ${pinned.map(i => card(i, { compact: true })).join('\n')}
 
 ${FOOT}`;
   return page({
-    title: 'PQXIntel: post-quantum news for crypto keys | PQXposed',
-    ogTitle: 'PQXIntel: post-quantum news for crypto keys',
+    title: 'PQIntel: post-quantum news for crypto keys | PQXposed',
+    ogTitle: 'PQIntel: post-quantum news for crypto keys',
     desc: 'Curated post-quantum news and research for Bitcoin, Ethereum and Solana, each with a short take on what it means for exposed keys.',
     path: '/intel',
     body,
@@ -227,7 +227,7 @@ function renderItem(it, items) {
 
 <main>
 <section class="band"><div class="wrap iitem">
-  <p><a href="/intel">← All PQXIntel</a></p>
+  <p><a href="/intel">← All PQIntel</a></p>
 ${card(it, { link: false })}
   <section class="panel itldr" aria-labelledby="tldrH">
     <h2 id="tldrH">TL;DR</h2>
@@ -256,7 +256,7 @@ ${card(it, { link: false })}
   </section>
 ${rel.length ? `
   <section aria-labelledby="relH">
-    <h2 id="relH" style="margin-top:28px">Related on PQXIntel</h2>
+    <h2 id="relH" style="margin-top:28px">Related on PQIntel</h2>
     <div class="ilist">
 ${rel.map(o => card(o, { compact: true })).join('\n')}
     </div>
@@ -266,7 +266,7 @@ ${rel.map(o => card(o, { compact: true })).join('\n')}
 
 ${FOOT}`;
   return page({
-    title: `${it.title} | PQXIntel`,
+    title: `${it.title} | PQIntel`,
     ogTitle: it.title,
     desc: it.take,
     path: `/intel/${it.id}`,
@@ -285,7 +285,7 @@ function renderFeed(items) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>PQXIntel by PQXposed</title>
+<title>PQIntel by PQXposed</title>
 <link>${SITE}/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
@@ -296,7 +296,7 @@ ${s.map(i => `<item>
 <link>${xml(i.url)}</link>
 <guid isPermaLink="true">${SITE}/intel/${i.id}</guid>
 <pubDate>${rfc822(i.added)}</pubDate>
-<source url="${SITE}/intel/feed.xml">PQXIntel</source>
+<source url="${SITE}/intel/feed.xml">PQIntel</source>
 <description>${xml(`${i.take} (${i.source}, ${fmtD(i.date)})`)}</description>
 ${[...i.chains, ...i.tags].map(c => `<category>${xml(c)}</category>`).join('\n')}
 </item>`).join('\n')}
@@ -428,8 +428,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (cmd === 'build') {
     const check = arg === '--check';
     const stale = build({ check, allowTodo: true });
-    if (check && stale.length) { console.error(`Generated PQXIntel files are out of date. Run: node scripts/pqintel.mjs build\n  ${stale.join('\n  ')}`); process.exit(1); }
-    console.log(stale.length ? `${check ? 'stale' : 'wrote'}: ${stale.join(', ')}` : 'PQXIntel files up to date');
+    if (check && stale.length) { console.error(`Generated PQIntel files are out of date. Run: node scripts/pqintel.mjs build\n  ${stale.join('\n  ')}`); process.exit(1); }
+    console.log(stale.length ? `${check ? 'stale' : 'wrote'}: ${stale.join(', ')}` : 'PQIntel files up to date');
   } else if (cmd === 'collect') {
     const add = await collect();
     console.log(`${add.length} new candidate(s)`);
@@ -438,7 +438,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const oldItems = arg && existsSync(arg) ? JSON.parse(readFileSync(arg, 'utf8') || '[]') : [];
     const d = drafts(oldItems, load());
     if (!d.length) { console.log('No new items to post.'); process.exit(0); }
-    console.log(`## X drafts for ${d.length} new PQXIntel item(s)\n\nPost these by hand. Each link unfurls with the item's title, take and the PQXposed card.\n`);
+    console.log(`## X drafts for ${d.length} new PQIntel item(s)\n\nPost these by hand. Each link unfurls with the item's title, take and the PQXposed card.\n`);
     for (const x of d) console.log(`### ${x.id} (${x.chars}/280)\n\n\`\`\`text\n${x.text}\n\`\`\`\n`);
   } else {
     console.error('usage: node scripts/pqintel.mjs build [--check] | collect | drafts OLD.json');

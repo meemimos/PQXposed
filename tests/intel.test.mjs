@@ -1,4 +1,4 @@
-// PQXIntel schema and generated-file checks. Run with: node tests/intel.test.mjs
+// PQIntel schema and generated-file checks. Run with: node tests/intel.test.mjs
 import { load, validate, build, parseFeed, drafts, xLength, normUrl, renderAll, related } from '../scripts/pqintel.mjs';
 
 let fail = 0;
@@ -64,4 +64,4 @@ ok(drafts([], [{ ...base, take: 'TODO' }]).length === 0, 'no X drafts for TODO i
 ok(xLength('hi https://example.com/very/long/path') === 26, 'counts links as 23 chars');
 
 if (fail) { console.error(`\n${fail} failed`); process.exit(1); }
-console.log('\nall PQXIntel tests passed');
+console.log('\nall PQIntel tests passed');

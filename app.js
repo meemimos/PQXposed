@@ -388,7 +388,7 @@ renderTicker();
 loadPrices();
 loadWhales();
 
-/* ---------- latest from PQXIntel (one small same-origin JSON; hidden when stale) ---------- */
+/* ---------- latest from PQIntel (one small same-origin JSON; hidden when stale) ---------- */
 fetch('/data/intel/latest.json').then(r => r.ok ? r.json() : null).then(j => {
   const items = j?.items || [];
   if (!items.length || Date.now() - Date.parse(items[0].date) > (j.staleDays || 30) * 864e5) return;
