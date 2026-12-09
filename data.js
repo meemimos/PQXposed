@@ -2,9 +2,10 @@
 export const SNAPSHOT_PRICES = { BTC: 43271, ETH: 1374, SOL: 56.27, asOf: 'Dec 5, 2026' };
 
 export const STATS = {
-  btcExposedP11: 6.9e6,      // Project Eleven, "exposed under certain conditions"
-  btcExposedGlassnode: 6.04e6, // Glassnode, key visible at rest (30.2% of supply)
-  btcP2PK: 1.7e6,            // incl. Satoshi
+  // Fallback only. The page reads the live figure from data/xposure/latest.json (Glassnode).
+  // Keep in step with the newest row of data/xposure/btc-glassnode.json (a test checks this).
+  btcExposed: { v: 6.26e6, src: 'Glassnode', asOf: '2026-10-08' },
+  btcStructural: { v: 1.92e6, src: 'Glassnode', asOf: '2026-05-20' }, // P2PK + Taproot, incl. Satoshi
   satoshi: 1.1e6,
   coinshares: 10230,         // CoinShares: realistic near-term risk
   biggestKeyBroken: 15,      // bits, Project Eleven Q-Day Prize, Apr 2026
@@ -62,6 +63,10 @@ export const PLAYBOOK = {
 };
 
 // Hashed addresses whose public key is public anyway (e.g. published in an early P2PK output).
+// `since` is when the key became public (ms since epoch), used as the "exposed since" date.
 export const KNOWN_KEYS = {
-  '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa': 'Its public key was published in the genesis block, so anything sent here is exposed.',
+  '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa': {
+    note: 'Its public key was published in the genesis block, so anything sent here is exposed.',
+    since: Date.UTC(2009, 0, 3, 18, 15, 5), // block 0
+  },
 };

@@ -7,6 +7,8 @@ export const SOURCES = {
   ETH: 'ethereum-rpc.publicnode.com + eth.blockscout.com',
   SOL: 'solana-rpc.publicnode.com',
 };
+import { KNOWN_KEYS } from './data.js';
+
 const IN_BROWSER = typeof window !== 'undefined' && typeof location !== 'undefined' && /^https?:$/.test(location.protocol);
 const RELAY = IN_BROWSER ? '/api' : null; // same-origin relay, only used as a last resort
 const SOL_RPC = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
@@ -83,9 +85,10 @@ export async function btc(a) {
   const sats = c.funded_txo_sum - c.spent_txo_sum + m.funded_txo_sum - m.spent_txo_sum;
   return { bal: sats / 1e8, spent: c.spent_txo_count + m.spent_txo_count > 0, txs: c.tx_count, used: c.tx_count + m.tx_count > 0 };
 }
-// When did the key become public? Taproot: first funding. Hashed types: first spend.
-// Pages back through history (25 txs a page, newest first), capped so busy wallets stay fast.
+// When did the key become public? Known keys: the date it was published. Taproot: first funding.
+// Hashed types: first spend. Pages back through history (25 txs a page, newest first), capped so busy wallets stay fast.
 export async function btcExposedSince(a, keyInAddress, txCount, maxPages = 8) {
+  if (KNOWN_KEYS[a]) return { t: KNOWN_KEYS[a].since, atLeast: false };
   let all = [], path = `/address/${a}/txs/chain`;
   for (let p = 0; p < maxPages; p++) {
     const page = await esplora(path);
