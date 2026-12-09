@@ -7,10 +7,15 @@ import { normalise, hashesOf, sha256 } from '../scripts/p2pk-lib.mjs';
 // Per-shard size budget (bytes, uncompressed JSON). Provisional until the first full build reports
 // its real maxShardBytes; then pin this to roughly 1.25x that figure.
 export const SHARD_BUDGET = 1_500_000;
+// The height the committed data/p2pk/ must be built to. Set it with the first full build and on each refresh,
+// so a half-built chunk (from --max-seconds) can't pass.
+export const PINNED_HEIGHT = null;
 
-export function checkDataset(dir) {
+export function checkDataset(dir, expectHeight) {
   const man = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
-  assert.ok(Number.isInteger(man.height) && man.height >= 0, 'manifest records the build height');
+  assert.ok(Number.isInteger(expectHeight), 'expected build height is pinned');
+  assert.equal(man.target, expectHeight, 'manifest was built towards the pinned height');
+  assert.equal(man.height, expectHeight, `build is complete (reached ${man.height} of ${expectHeight})`);
   const ids = Object.keys(man.shards);
   assert.equal(ids.length, 256, 'exactly 256 shards');
   let entries = 0;

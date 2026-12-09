@@ -105,6 +105,6 @@ shards.forEach((s, i) => {
   digests[name] = sha256(Buffer.from(body)).toString('hex');
   maxBytes = Math.max(maxBytes, body.length);
 });
-const man = { version: 1, source: 'Bitcoin Core getblock verbosity 2, scriptPubKey.type == "pubkey"', height: done, blockHash: await rpc('getblockhash', [done]), outputs, keys: keys.size, entries, skipped, maxShardBytes: maxBytes, shards: digests };
+const man = { version: 1, source: 'Bitcoin Core getblock verbosity 2, scriptPubKey.type == "pubkey"', target: TO, height: done, blockHash: await rpc('getblockhash', [done]), outputs, keys: keys.size, entries, skipped, maxShardBytes: maxBytes, shards: digests };
 writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
 console.error(`${done < TO ? `Partial (rerun to continue to ${TO})` : 'Done'}: height ${done}, ${outputs} P2PK outputs, ${keys.size} keys, ${entries} entries, largest shard ${maxBytes} bytes.`);

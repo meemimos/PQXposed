@@ -16,11 +16,11 @@ Needs a full, **unpruned** Bitcoin Core node with RPC enabled (`txindex` is not 
 
 ```sh
 node scripts/p2pk-dataset.mjs --rpc http://127.0.0.1:8332 --cookie ~/.bitcoin/.cookie --to <pinned height>
-node tests/p2pk-dataset.test.mjs   # integrity, pinned sha256 and size budget
+node tests/p2pk-dataset.test.mjs   # integrity, pinned height and sha256, size budget
 ```
 
 Runs are incremental from the height in `manifest.json` (`--full` rebuilds from block 0) and output is deterministic,
-so the same height always gives the same bytes. Refresh monthly or on demand, and land each refresh as a reviewed PR
+so the same height always gives the same bytes. Set `PINNED_HEIGHT` in `tests/p2pk-integrity.mjs` to the build height (a partial chunk then fails), and spot-check the result: the block 1 key should be present, and `manifest.blockHash` should match a second source. Refresh monthly or on demand, and land each refresh as a reviewed PR
 that shows the manifest diff.
 
 Key validation: off-curve points and bad lengths are skipped and counted in `manifest.skipped`. Hybrid `06`/`07` keys
