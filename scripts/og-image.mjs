@@ -1,6 +1,6 @@
 // Social card (og-image.png, 1200x630) with the live P2PK stat from data/xposure/p2pk-stats.json.
 // Renders an HTML card with headless Chrome (preinstalled on GitHub's ubuntu runners). No dependencies.
-// Usage: node scripts/og-image.mjs [--chrome /path/to/chrome] [--out og-image.png]
+// Usage: node scripts/og-image.mjs [--root .] [--chrome /path/to/chrome] [--out og-image.png]
 // Run after scripts/p2pk-timeline.mjs whenever the dataset is refreshed.
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -8,11 +8,13 @@ import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CODE = join(dirname(fileURLToPath(import.meta.url)), '..'); // logo and fonts
+const argv = (f, d) => { const i = process.argv.indexOf(f); return i > 0 ? process.argv[i + 1] : d; };
+const ROOT = resolve(argv('--root', CODE)); // stats in, og-image.png out (the checkout being refreshed)
 const num = n => n.toLocaleString('en-US');
 
 export function card(st) {
-  const u = f => pathToFileURL(join(ROOT, f)).href;
+  const u = f => pathToFileURL(join(CODE, f)).href;
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Overpass;src:url(${u('fonts/overpass-latin.woff2')}) format("woff2");font-weight:100 900}
 @font-face{font-family:"Overpass Mono";src:url(${u('fonts/overpass-mono-latin.woff2')}) format("woff2");font-weight:300 700}
