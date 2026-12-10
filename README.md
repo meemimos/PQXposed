@@ -71,7 +71,7 @@ No build step. Plain HTML, CSS and ES modules:
 | `api.js` | Live lookups and prices |
 | `data.js` | Leaderboard wallets, playbooks |
 | `data/intel/intel.json` | PQIntel items. `node scripts/pqintel.mjs build` regenerates `/intel` pages, `feed.xml` and `latest.json` |
-| `data/intel/cyberxposed.json` | Snapshot of crypto and quantum incidents from sister site [cyberXposed](https://cyberxposed.vercel.app), refreshed weekly by `node scripts/pqintel.mjs cross`. Shown as "Related on cyberXposed" when the shared tags in `data/intel/tags.json` (a copy of cyberXposed's `data/tags.json`) clear `min_score`. Never added to our feed |
+| `data/intel/cyberxposed.json` | Snapshot of crypto and quantum incidents from sister site [cyberXposed](https://cyberxposed.vercel.app), refreshed daily by `node scripts/pqintel.mjs cross`. Shown as "Related on cyberXposed" when the shared tags in `data/intel/tags.json` (a copy of cyberXposed's `data/tags.json`) clear `min_score`. Never added to our feed |
 | `app.js` | UI |
 
 ## Tests

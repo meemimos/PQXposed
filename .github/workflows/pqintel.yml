@@ -1,8 +1,9 @@
 name: PQIntel
-# Weekly: collect candidate post-quantum news into a pull request (never pushes to main).
+# Daily: collect candidate post-quantum news into one open pull request (never pushes to main).
+# If a candidates PR is still open, new items are added to it instead of opening another.
 # On PRs: validate intel.json and the generated pages. After merge: print X drafts to post by hand.
 on:
-  schedule: [{ cron: '0 6 * * 1' }]
+  schedule: [{ cron: '0 6 * * *' }]
   workflow_dispatch:
   pull_request:
     paths: ['data/intel/**', 'intel/**', 'scripts/pqintel.mjs', 'tests/**', 'core.js', '.github/workflows/pqintel.yml']
@@ -22,6 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Continue the open candidates PR, if any
+        id: open
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          branch=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[] | select(.head.repo.full_name == "${{ github.repository }}" and (.head.ref | startswith("pqintel/")))][0].head.ref // empty')
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          [ -n "$branch" ] && git fetch origin "$branch" && git checkout -B "$branch" FETCH_HEAD && echo "Adding to open PR on $branch" || true
       - name: Refresh the cyberXposed cross-post snapshot
         run: node scripts/pqintel.mjs cross || echo "::warning::cyberXposed feed unavailable; keeping the last snapshot"
       - run: node scripts/pqintel.mjs collect
@@ -29,9 +37,15 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git diff --quiet && { echo "No new candidates."; exit 0; }
-          branch="pqintel/$(date -u +%F)-${{ github.run_id }}"
           git config user.name "pqintel-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "${{ steps.open.outputs.branch }}" ]; then
+            git add data/intel intel
+            git commit -m "PQIntel candidates $(date -u +%F)"
+            git push origin "HEAD:${{ steps.open.outputs.branch }}"
+            exit 0
+          fi
+          branch="pqintel/$(date -u +%F)-${{ github.run_id }}"
           git checkout -b "$branch"
           git add data/intel intel
           git commit -m "PQIntel candidates $(date -u +%F)"

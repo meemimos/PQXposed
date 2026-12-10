@@ -66,16 +66,33 @@ ok(drafts([], [{ ...base, take: 'TODO' }]).length === 0, 'no X drafts for TODO i
 ok(drafts([], [{ ...base, pinned: true }]).length === 0, 'no X drafts for pinned items');
 ok(xLength('hi https://example.com/very/long/path') === 26, 'counts links as 23 chars');
 
-// The collector skips bad candidates instead of failing the weekly run, and caps ids.
+// The collector skips bad candidates instead of failing the daily run, and caps ids.
 {
   const fs = await import('node:fs'), { collect } = await import('../scripts/pqintel.mjs');
   const orig = fs.readFileSync(new URL('../data/intel/intel.json', import.meta.url), 'utf8');
-  const feed = '<rss><item><title>Cryptographically relevant quantum computers threaten implementation vulnerabilities everywhere</title><link>https://ex.com/long</link></item><item><title>quantum bare</title><link>https://</link></item><item><title>quantum &#1;ctl</title><link>https://ex.com/ctl</link></item></rss>';
+  const feed = '<rss><item><title>Cryptographically relevant quantum computers threaten implementation vulnerabilities everywhere</title><link>https://ex.com/long</link></item><item><title>quantum bare</title><link>https://</link></item><item><title>quantum attack on bitcoin &#1;ctl</title><link>https://ex.com/ctl</link></item></rss>';
   let add = [];
   try { add = await collect({ today: '2026-12-09', fetcher: async () => ({ ok: true, text: async () => feed }), log: { log() {}, warn() {} } }); }
   finally { fs.writeFileSync(new URL('../data/intel/intel.json', import.meta.url), orig); }
   ok(add.length === 2 && validate(add, { allowTodo: true }).length === 0, 'collector skips invalid candidates and caps long ids');
   ok(add.every(a => !/[\u0000-\u001f]/.test(a.title)), 'collector strips control characters');
+}
+
+// Breaking news ranks first, repeats of one story collapse, arXiv links become https, labs need a crypto term.
+{
+  const fs = await import('node:fs'), { collect, score, sameStory } = await import('../scripts/pqintel.mjs');
+  const orig = fs.readFileSync(new URL('../data/intel/intel.json', import.meta.url), 'utf8');
+  ok(score('Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies') > score('Quantum token lists on exchange'), 'key-breaking research outranks noise');
+  ok(score('Coinbase plans to protect all Bitcoin it holds from quantum attacks') >= 6, 'custodian quantum news scores high');
+  ok(sameStory('Coinbase plans to protect all Bitcoin it holds from quantum attacks', 'Coinbase to protect all Bitcoin it holds from quantum attacks by 2027'), 'same story from two outlets');
+  const rss = '<rss><item><title>Quantum Inc token surges</title><link>https://ex.com/noise</link></item><item><title>Kraken moves custody Bitcoin to fresh keys against quantum attacks</title><link>https://ex.com/cb</link></item><item><title>Kraken moves custody Bitcoin to fresh keys against quantum attacks in 2027</title><link>https://ex.com/cb2</link></item></rss>';
+  const atom = '<feed><entry><title>Quantum ECDSA key recovery in block time</title><link href="http://arxiv.org/abs/2612.13694v1" rel="alternate"/></entry><entry><title>Quantum error correction threshold</title><link href="http://arxiv.org/abs/2612.00001v1" rel="alternate"/></entry></feed>';
+  let add = [];
+  try { add = await collect({ today: '2026-12-10', fetcher: async u => ({ ok: true, text: async () => u.includes('arxiv') ? atom : rss }), log: { log() {}, warn() {} } }); }
+  finally { fs.writeFileSync(new URL('../data/intel/intel.json', import.meta.url), orig); }
+  ok(add.length === 2, 'drops noise and repeats');
+  ok(add[0].url === 'https://arxiv.org/abs/2612.13694v1' && add[0].tags.includes('research'), 'arXiv link upgraded to https and ranked first');
+  ok(add.some(a => a.url === 'https://ex.com/cb'), 'keeps the custodian story once');
 }
 
 // Cross-posts with cyberXposed: only relevant incidents on its host are kept, and related needs min_score.

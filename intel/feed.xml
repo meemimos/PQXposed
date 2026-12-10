@@ -5,8 +5,28 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Coinbase plans to protect all Bitcoin it holds from quantum attacks by January 2027</title>
+<link>https://cryptobriefing.com/coinbase-aims-for-quantum-resistant-bitcoin-storage-by-january-2027/</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-coinbase-quantum-resistant-bitcoin-by-jan-2027</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>Coinbase will move custodied BTC off reused addresses so public keys stay hidden, starting Jan 19, 2027. It cuts exposure but is not post-quantum crypto. (Crypto Briefing, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies</title>
+<link>https://arxiv.org/abs/2612.13694</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-google-ecc-attack-within-block-times</guid>
+<pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>Google Quantum AI estimates a fleet of up to 13 linked quantum computers could recover a secp256k1 key in about 21 seconds. That fits inside a block, so spends become a target. (Google Quantum AI (arXiv), 9 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
 <item>
 <title>Chainlink&apos;s post-quantum roadmap for DeFi</title>
 <link>https://chain.link/blog/post-quantum-security</link>

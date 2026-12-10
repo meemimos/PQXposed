@@ -232,5 +232,47 @@
       "ML-DSA and SLH-DSA are the signature schemes wallets are most likely to adopt."
     ],
     "pinned": true
+  },
+  {
+    "id": "2026-12-09-google-ecc-attack-within-block-times",
+    "title": "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies",
+    "url": "https://arxiv.org/abs/2612.13694",
+    "source": "Google Quantum AI (arXiv)",
+    "date": "2026-12-09",
+    "added": "2026-12-10",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "Google Quantum AI estimates a fleet of up to 13 linked quantum computers could recover a secp256k1 key in about 21 seconds. That fits inside a block, so spends become a target.",
+    "tldr": [
+      "Shor is split into a pre-key phase, run ahead of time, and a fast post-key phase once a public key appears.",
+      "Up to 13 quantum-networked (or 37 classically networked) machines bring key recovery to about 21 seconds.",
+      "On-spend attack odds rise to about 96% on Bitcoin and reach Ethereum for the first time. Hardware does not exist yet."
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-coinbase-quantum-resistant-bitcoin-by-jan-2027",
+    "title": "Coinbase plans to protect all Bitcoin it holds from quantum attacks by January 2027",
+    "url": "https://cryptobriefing.com/coinbase-aims-for-quantum-resistant-bitcoin-storage-by-january-2027/",
+    "source": "Crypto Briefing",
+    "date": "2026-12-10",
+    "added": "2026-12-10",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "Coinbase will move custodied BTC off reused addresses so public keys stay hidden, starting Jan 19, 2027. It cuts exposure but is not post-quantum crypto.",
+    "tldr": [
+      "Single-use keys for Prime Vault wallets from Dec 16; balances on reused withdrawal addresses move automatically from Jan 19.",
+      "Target: 100% of BTC on Coinbase by Jan 19, 85% of all assets by end of February, all assets by year end.",
+      "Customers need do nothing. Bitcoin itself still needs a protocol upgrade to be quantum safe."
+    ],
+    "pinned": false
   }
 ]

@@ -433,7 +433,7 @@ export function build({ check = false, allowTodo = false } = {}) {
   return stale;
 }
 
-/* ---------- collection (weekly workflow) ---------- */
+/* ---------- collection (daily workflow) ---------- */
 // Fixed allowlist. Each source gets default chains and tags; the maintainer fixes them in the PR.
 export const FEEDS = [
   { name: 'NIST', url: 'https://www.nist.gov/news-events/news/rss.xml', chains: ['ALL'], tags: ['standards'] },
@@ -448,9 +448,36 @@ export const FEEDS = [
   { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss', chains: ['ALL'], tags: ['industry'] },
   { name: 'The Block', url: 'https://www.theblock.co/rss.xml', chains: ['ALL'], tags: ['industry'] },
   { name: 'Decrypt', url: 'https://decrypt.co/feed', chains: ['ALL'], tags: ['industry'] },
+  { name: 'Bitcoin Magazine', url: 'https://bitcoinmagazine.com/.rss/full/', chains: ['BTC'], tags: ['industry'] },
+  { name: 'Watcher Guru', url: 'https://watcher.guru/news/feed', chains: ['ALL'], tags: ['industry'] },
+  // Exchanges and custodians: their own announcements on protecting customer keys.
+  { name: 'Coinbase', url: 'https://www.coinbase.com/blog/rss.xml', chains: ['ALL'], tags: ['industry'] },
+  { name: 'Kraken', url: 'https://blog.kraken.com/feed', chains: ['ALL'], tags: ['industry'] },
+  // Quantum labs and preprints, where resource estimates like Google's first appear.
+  { name: 'Google Research', url: 'https://research.google/blog/rss/', chains: ['ALL'], tags: ['research'] },
+  { name: 'Google Quantum AI', url: 'https://blog.google/technology/research/rss/', chains: ['ALL'], tags: ['research'] },
+  { name: 'IBM Quantum', url: 'https://www.ibm.com/quantum/blog/rss.xml', chains: ['ALL'], tags: ['hardware'] },
+  { name: 'arXiv', url: 'https://export.arxiv.org/api/query?search_query=%28cat:quant-ph+OR+cat:cs.CR%29+AND+%28abs:bitcoin+OR+abs:cryptocurrency+OR+abs:blockchain+OR+abs:secp256k1+OR+abs:ECDSA+OR+abs:%22elliptic+curve%22%29&sortBy=submittedDate&sortOrder=descending&max_results=50', chains: ['ALL'], tags: ['research'], strict: true },
 ];
 export const KEYWORDS = /\b(quantum|post-quantum|pqc|ml-dsa|slh-dsa|ml-kem|fips[- ]20[345]|bip[- ]?360|bip[- ]?361|p2qrh|p2mr|sphincs|winternitz|cnsa 2\.0|shor'?s)\b/i;
-const MAX_NEW = 15, MAX_AGE_DAYS = 14;
+const MAX_NEW = 15, MAX_AGE_DAYS = 14, MIN_SCORE = 2;
+// "strict" sources (labs, preprints) publish plenty of quantum work unrelated to keys: they also need a crypto term.
+const CRYPTO_CTX = /\b(bitcoin|btc|ethereum|solana|crypto(currenc(y|ies)|graphy)?|blockchain|wallets?|custod(y|ian)|private keys?|public keys?|signatures?|ecdsa|ecc|elliptic[- ]curves?|secp256k1|ed25519|rsa)\b/i;
+
+// Relevance score: ranks candidates so a capped run keeps the news that matters for exposed keys.
+const SIGNALS = [
+  [/\b(shor'?s|elliptic[- ]curves?|ecdsa|secp256k1|ecdlp|private[- ]keys?|block times?)\b/i, 4],
+  [/\b(break|crack|attack|recover|threat|vulnerab\w*|q-?day|cryptographically relevant)\w*/i, 3],
+  [/\b(qubits?|logical qubits?|resource estimates?|toffoli|error[- ]correct\w*|fault[- ]tolerant)\b/i, 2],
+  [/\b(coinbase|binance|kraken|blackrock|fidelity|bitgo|anchorage|custod(y|ian)|exchange|etf)\b/i, 2],
+  [/\b(post-quantum|quantum[- ](safe|resistant|secure|proof)|pqc|bip[- ]?36[01]|p2qrh|p2mr|ml-dsa|slh-dsa|falcon|migrat\w*)\b/i, 2],
+  [/\b(google|quantum ai|ibm|ionq|quantinuum|psiquantum|microsoft|nist)\b/i, 1],
+  [/\b(bitcoin|ethereum|solana|crypto\w*)\b/i, 1],
+];
+export const score = text => SIGNALS.reduce((n, [re, w]) => n + (re.test(text) ? w : 0), 0);
+// The same story from several outlets: keep the first (best-scored) one.
+const words = t => new Set(t.toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+export const sameStory = (a, b) => { const A = words(a), B = words(b); const n = [...A].filter(w => B.has(w)).length; return n / Math.min(A.size || 1, B.size || 1) >= 0.7; };
 
 const cp = n => (n >= 0x20 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff)) || n === 9 || n === 10 || n === 13 ? String.fromCodePoint(n) : ' ';
 // Decodes entities and strips control characters, which are invalid in feed.xml.
@@ -493,21 +520,31 @@ export async function collect({ today = new Date().toISOString().slice(0, 10), f
     let n = 0;
     for (const e of entries) {
       if (/^Merge (pull request|branch)\b/i.test(e.title)) continue;
-      if (!e.title || !/^https:\/\//.test(e.link) || !KEYWORDS.test(`${e.title} ${e.summary}`)) continue;
+      if (/^http:\/\/(export\.)?arxiv\.org\//.test(e.link)) e.link = e.link.replace(/^http:\/\/(export\.)?/, 'https://');
+      const text = `${e.title} ${e.summary}`;
+      if (!e.title || !/^https:\/\//.test(e.link) || !KEYWORDS.test(text) || (f.strict && !CRYPTO_CTX.test(text))) continue;
       if (e.date && !isNaN(e.date) && e.date.getTime() < cutoff) continue;
       const nu = normUrl(e.link); if (seen.has(nu)) continue; seen.add(nu);
       const date = e.date && !isNaN(e.date) ? e.date.toISOString().slice(0, 10) : today;
       let id = `${date}-${slug(e.title)}`; for (let k = 2; ids.has(id); k++) id = `${date}-${slug(e.title)}-${k}`; ids.add(id);
       const cand = { id, title: e.title.slice(0, 160), url: e.link, source: f.name, date, added: today, chains: guessChains(`${e.title} ${e.summary}`, f.chains), tags: f.tags, take: 'TODO', tldr: ['TODO', 'TODO', 'TODO'], pinned: false };
-      // One bad candidate must not fail the whole weekly run: skip it with a warning.
+      // One bad candidate must not fail the whole daily run: skip it with a warning.
       const bad = validate([cand], { allowTodo: true });
       if (bad.length) { log.warn(`skip candidate from ${f.name}: ${bad.join('; ')}`); continue; }
-      found.push(cand);
+      const sc = score(text);
+      if (sc < MIN_SCORE) continue; // "quantum" alone: token names, unrelated physics.
+      found.push({ cand, score: sc });
       n++;
     }
     log.log(`${f.name}: ${entries.length} entries, ${n} candidates`);
   }
-  const add = sorted(found).slice(0, MAX_NEW);
+  // Highest score first, then newest. Drop repeats of a story already kept.
+  const add = [];
+  for (const { cand } of found.sort((a, b) => b.score - a.score || b.cand.date.localeCompare(a.cand.date))) {
+    if (add.length >= MAX_NEW) break;
+    if (items.some(i => sameStory(i.title, cand.title)) || add.some(a => sameStory(a.title, cand.title))) { log.log(`skip repeat: ${cand.title}`); continue; }
+    add.push(cand);
+  }
   if (add.length) writeFileSync(JSON_PATH, JSON.stringify([...items, ...add], null, 2) + '\n');
   return add;
 }
