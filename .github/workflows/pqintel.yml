@@ -23,16 +23,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-<<<<<<< HEAD
       - name: Continue the open candidates PR, if any
         id: open
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           branch=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[] | select(.head.repo.full_name == "${{ github.repository }}" and (.head.ref | startswith("pqintel/")))][0].head.ref // empty')
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          [ -n "$branch" ] && git fetch origin "$branch" && git checkout -B "$branch" FETCH_HEAD && echo "Adding to open PR on $branch" || true
-=======
->>>>>>> origin/main
+          # Only reuse the branch if it was checked out; otherwise open a fresh PR from main.
+          if [ -n "$branch" ] && git fetch origin "$branch" && git checkout -B "$branch" FETCH_HEAD; then
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"; echo "Adding to open PR on $branch"
+          fi
       - name: Refresh the cyberXposed cross-post snapshot
         run: node scripts/pqintel.mjs cross || echo "::warning::cyberXposed feed unavailable; keeping the last snapshot"
       - run: node scripts/pqintel.mjs collect
