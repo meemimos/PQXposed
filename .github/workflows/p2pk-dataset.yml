@@ -2,7 +2,7 @@ name: P2PK known-keys dataset
 # Extends data/p2pk/ from a Bitcoin Core RPC endpoint (your own node, or a hosted full node such as
 # Chainstack's free plan). Monthly, it builds from the committed height + 1 up to the node's tip minus
 # CONFIRMATIONS, so no block is fetched twice and a shallow reorg can't land in the data. It then updates
-# the pinned height, the timeline, the public stats and the social card, checks the result, pushes branch p2pk/refresh-<height> and opens a
+# the pinned height, the timeline, the public stats, the BTC-in-P2PK value point and the social card, checks the result, pushes branch p2pk/refresh-<height> and opens a
 # PR for review. Long builds run in chunks: each job works for up to 5.5 h, keeps its progress in the
 # Actions cache, and dispatches the next chunk with the same height and branch.
 #
@@ -81,9 +81,13 @@ jobs:
         id: commit
         if: env.SKIP != '1' && env.HEIGHT == env.TO
         working-directory: target
+        env:
+          BITCOIN_RPC_URL: ${{ secrets.BITCOIN_RPC_URL }}
         run: |
           mkdir -p data/p2pk && cp ../work/*.json data/p2pk/
           node ../code/scripts/p2pk-timeline.mjs --in data/p2pk --out data/xposure/p2pk-timeline.json # + p2pk-stats.json
+          # BTC still in P2PK outputs and its % of supply: one new point per run (history is not rebuilt).
+          node ../code/scripts/p2pk-value.mjs --in data/p2pk --out data/xposure/p2pk-value.json || echo "::warning::P2PK value scan failed (does the node allow scantxoutset?). Dataset still committed."
           node ../code/scripts/og-image.mjs --root . # social card with the new counts
           sed -i -E "s/^export const PINNED_HEIGHT = [0-9]+;/export const PINNED_HEIGHT = $TO;/" tests/p2pk-integrity.mjs
           grep -q "PINNED_HEIGHT = $TO;" tests/p2pk-integrity.mjs
@@ -91,7 +95,7 @@ jobs:
           node --input-type=module -e "import { checkDataset } from '$GITHUB_WORKSPACE/code/tests/p2pk-integrity.mjs'; checkDataset('data/p2pk', $TO); console.log('integrity ok')"
           git config user.name "p2pk-dataset-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/p2pk data/xposure/p2pk-timeline.json data/xposure/p2pk-stats.json og-image.png tests/p2pk-integrity.mjs
+          git add data/p2pk data/xposure/p2pk-timeline.json data/xposure/p2pk-stats.json $(ls data/xposure/p2pk-value.json 2>/dev/null) og-image.png tests/p2pk-integrity.mjs
           git diff --cached --quiet || git commit -m "P2PK dataset to height $TO"
           git push origin "$BRANCH"
       - name: Open the pull request
@@ -109,7 +113,7 @@ jobs:
           BODY="Monthly P2PK dataset refresh: blocks $((OLD + 1)) to $TO (node tip minus $CONFIRMATIONS confirmations).
 
           - Keys: $KEYS_OLD → $KEYS_NEW
-          - Updated: \`data/p2pk/\`, \`data/xposure/p2pk-timeline.json\`, \`data/xposure/p2pk-stats.json\`, \`og-image.png\`, \`PINNED_HEIGHT\` in \`tests/p2pk-integrity.mjs\`
+          - Updated: \`data/p2pk/\`, \`data/xposure/p2pk-timeline.json\`, \`data/xposure/p2pk-stats.json\`, \`data/xposure/p2pk-value.json\`, \`og-image.png\`, \`PINNED_HEIGHT\` in \`tests/p2pk-integrity.mjs\`
           - Integrity check passed in the build. A push by the Action doesn't start CI: re-run the checks, and spot-check \`manifest.blockHash\` against a second source before merging."
           N=$(gh api "repos/$REPO/pulls" -f title="P2PK dataset to height $TO" -f head="$BRANCH" -f base="$DEFAULT" -f body="$BODY" --jq .number)
           gh api -X PATCH "repos/$REPO/pulls/$N" -f title="PQX$N - Extend P2PK dataset to height $TO" >/dev/null

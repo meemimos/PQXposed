@@ -60,7 +60,7 @@
 <section class="band" style="padding-top:0"><div class="wrap panel" style="position:relative">
   <div class="tb"><h2 style="margin:0;font-size:19px">Exposed share over time</h2>
     <div class="seg" id="unitSeg" role="group" aria-label="Unit"><button type="button" data-u="pct" aria-pressed="true">% exposed</button><button type="button" data-u="usd" aria-pressed="false">USD</button></div></div>
-  <div class="lg"><span><i style="background:#FF2D8A"></i>BTC (all supply)</span><span><i style="background:#8B7CFF"></i>ETH (top holders)</span><span><i style="background:#22D3A6"></i>SOL (largest accounts)</span></div>
+  <div class="lg"><span><i style="background:#FF2D8A"></i>BTC (all supply)</span><span id="lgP2pk" hidden><i style="background:#FF6FB5"></i>BTC in P2PK (our node)</span><span><i style="background:#8B7CFF"></i>ETH (top holders)</span><span><i style="background:#22D3A6"></i>SOL (largest accounts)</span></div>
   <svg id="chart" viewBox="0 0 1180 320" style="width:100%;height:auto;display:block;margin-top:10px" role="img" aria-label="Exposed share per chain over time"></svg>
   <div id="tip" class="tip"></div>
 </div></section>
@@ -119,7 +119,7 @@
   <h2>Methodology</h2>
   <ul>
     <li><b>Bitcoin:</b> Glassnode's published count of BTC whose public key is visible on chain (P2PK and Taproot outputs, plus addresses that have spent). Their data API is paid, so we add each new figure they publish. <span id="mBtc"></span></li>
-    <li><b>P2PK keys:</b> every Bitcoin output paid straight to a public key, read block by block from a full node (<a href="https://github.com/meemimos/pqxposed/blob/main/scripts/p2pk-dataset.mjs">script</a>). Each key is counted once, from the first block it appeared in. Counts only: the BTC figure is Glassnode's.</li>
+    <li><b>P2PK keys:</b> every Bitcoin output paid straight to a public key, read block by block from a full node (<a href="https://github.com/meemimos/pqxposed/blob/main/scripts/p2pk-dataset.mjs">script</a>). Each key is counted once, from the first block it appeared in. Each monthly run also asks the node how much BTC those keys still hold (dashed line, % of issued supply). That line starts at the first run.</li>
     <li><b>Q-day progress:</b> published estimates of the physical qubits needed to break one 256-bit elliptic-curve key, the largest superconducting chips announced, and the largest elliptic-curve key broken on real quantum hardware. Curated by hand in <a href="/data/xposure/qday.json">qday.json</a>, one source per point.</li>
     <li><b>Ethereum:</b> the <span id="mEthN">250</span> largest accounts by balance (Blockscout). An account counts as exposed if it is a regular wallet that has sent at least one transaction. Contracts (staking deposit, bridges, WETH) have no private key, so the % is taken over wallet-held ETH only.</li>
     <li><b>Solana:</b> the largest circulating accounts (Solana RPC <code>getLargestAccounts</code>). An account counts as exposed if its address is on the Ed25519 curve, because then the address is the public key.</li>

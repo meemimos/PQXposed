@@ -19,13 +19,16 @@ fetch('https://api.github.com/repos/meemimos/pqxposed').then(r => r.ok ? r.json(
   if (j) document.querySelectorAll('[data-gh]').forEach(el => el.textContent = (j.stargazers_count ?? 0).toLocaleString('en'));
 }).catch(() => {});
 
-const C = { btc: '#FF2D8A', eth: '#8B7CFF', sol: '#22D3A6' };
+const C = { p2pk: '#FF6FB5', btc: '#FF2D8A', eth: '#8B7CFF', sol: '#22D3A6' };
 const money = v => v >= 1e12 ? `$${(v / 1e12).toFixed(2)}T` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.round(v / 1e6)}M`;
 const amt = v => v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : `${Math.round(v)}`;
 const fmtD = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const bar = (el, parts) => { el.innerHTML = parts.map(([w, c, o]) => `<div style="width:${w}%;background:${c};opacity:${o || 1}"></div>`).join(''); };
 
 const [hist, gn] = await Promise.all(['history', 'btc-glassnode'].map(f => fetch(`/data/xposure/${f}.json`).then(r => r.json())));
+// BTC in P2PK outputs from our own node, one point per monthly dataset run (none until the first run).
+const pv = await fetch('/data/xposure/p2pk-value.json').then(r => r.ok ? r.json() : null).catch(() => null);
+if (pv?.points?.length) $('lgP2pk').hidden = false;
 const L = hist.at(-1);
 if (!L) { $('usd').textContent = 'Soon'; throw new Error('no data yet'); }
 
@@ -58,6 +61,7 @@ const series = unit => {
   return [
     ['btc', 'BTC', btcPts],
     ['eth', 'ETH', hist.map(h => ({ d: h.d, pct: h.eth.pct, usd: h.eth.exp * h.px.ETH }))],
+    ['p2pk', 'BTC P2PK', (pv?.points || []).map(p => ({ d: p.d, pct: p.pct, usd: (hist.find(h => h.d === p.d) || L).px.BTC * p.btc }))],
     ['sol', 'SOL', hist.filter(h => h.sol && !h.sol.stale).map(h => ({ d: h.d, pct: h.sol.pct, usd: h.sol.exp * h.px.SOL }))],
   ].map(([k, n, pts]) => [k, n, pts.filter(p => p[unit] != null)]);
 };
@@ -75,7 +79,7 @@ function draw(unit) {
   (W < 600 ? [t0, t1] : [t0, (t0 + t1) / 2, t1]).forEach(v => { const d = new Date(v).toISOString().slice(0, 10); s += `<text x="${X(d)}" y="${H - 8}" fill="var(--mute)" font-size="12" text-anchor="${v === t0 ? 'start' : v === t1 ? 'end' : 'middle'}">${fmtD(d)}</text>`; });
   for (const [k, , pts] of S) {
     if (!pts.length) continue;
-    s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p.d) + ' ' + Y(p[unit])).join('')}" fill="none" stroke="${C[k]}" stroke-width="3"/>`;
+    s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p.d) + ' ' + Y(p[unit])).join('')}" fill="none" stroke="${C[k]}" stroke-width="3"${k === 'p2pk' ? ' stroke-dasharray="6 5"' : ''}/>`;
     s += pts.map(p => `<circle cx="${X(p.d)}" cy="${Y(p[unit])}" r="${pts.length < 40 ? 4 : 0}" fill="${C[k]}"/>`).join('');
   }
   const svg = el; svg.innerHTML = s;

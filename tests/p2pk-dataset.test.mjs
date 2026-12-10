@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { startFakeCore } from './fixtures/fake-core-rpc.mjs';
 import { TIP, KEYS, TIME } from './fixtures/p2pk-blocks.mjs';
 import { checkDataset, PINNED_HEIGHT } from './p2pk-integrity.mjs';
-import { normalise, hashesOf } from '../scripts/p2pk-lib.mjs';
+import { normalise, hashesOf, issued } from '../scripts/p2pk-lib.mjs';
 
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log(`PASS  ${name}`); };
@@ -56,6 +56,21 @@ try {
     await gen(core.url, inc, '--to', '100');
     await gen(core.url, inc, '--to', String(TIP));
     assert.deepEqual(JSON.parse(readFileSync(join(inc, 'manifest.json'))), JSON.parse(readFileSync(join(dir, 'manifest.json'))));
+  });
+  await t('p2pk-value sums unspent P2PK outputs, appends one point per height and takes % of issued supply', async () => {
+    const out = join(mkdtempSync(join(tmpdir(), 'p2pk-val-')), 'v.json');
+    const run = (...a) => promisify(execFile)(process.execPath, ['scripts/p2pk-value.mjs', '--rpc', core.url, '--in', dir, '--out', out, ...a]);
+    await run('--batch', '2'); await run();
+    const v = JSON.parse(readFileSync(out));
+    assert.equal(v.points.length, 1, 'same height replaces, not duplicates');
+    const p = v.points[0], scripts = 5; // the 5 fixture keys, each seen in one encoding
+    assert.equal(p.h, TIP); assert.equal(p.utxos, scripts); assert.equal(p.btc, 50 * scripts);
+    assert.equal(p.supply, 50 * (TIP + 1));
+    assert.equal(p.pct, Math.round(scripts / (TIP + 1) * 1e6) / 1e4);
+    assert.equal(issued(0), 5_000_000_000n);
+    assert.equal(issued(209999), 210000n * 5_000_000_000n);
+    assert.equal(issued(210000), 210000n * 5_000_000_000n + 2_500_000_000n);
+    assert.equal(issued(979397), 2_012_311_875_000_000n); // 19,687,500 BTC by the 4th halving + 139,398 blocks x 3.125
   });
   await t('hybrid 06/07 keys are kept and indexed by their point; bad lengths are skipped', () => {
     const k = '0411db93e1dcdb8a016b49840f8c53bc1eb68a382e97b1482ecad7b148a6909a5cb2e0eaddfb84ccf9744464f82e160bfa9b8b64f9d4c03f999b8643f656b412a3';

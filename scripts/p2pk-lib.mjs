@@ -42,3 +42,9 @@ export const uncompressed = ({ x, y }) => '04' + x + y;
 export const hashesOf = pt => [hash160(compressed(pt)), hash160(uncompressed(pt))];
 // P2PK output script for a key as it appears on chain: <push len> <key> OP_CHECKSIG.
 export const p2pkScript = k => (k.length / 2).toString(16).padStart(2, '0') + k + 'ac';
+// Issued supply in sats up to and including block h (50 BTC, halving every 210,000 blocks).
+export function issued(h) {
+  let s = 0n;
+  for (let era = 0, from = 0; from <= h && era < 64; era++, from += 210000) s += BigInt(Math.min(h, from + 209999) - from + 1) * (5_000_000_000n >> BigInt(era));
+  return s;
+}
