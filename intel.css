@@ -41,3 +41,6 @@
 .icheck-f{display:flex;gap:8px;margin-top:6px}.icheck-f input{flex:1}.icheck-f button{flex:none}
 .icheck-r{margin-top:14px}.icheck-v{font:800 28px/1.1 Overpass,sans-serif;margin:8px 0 4px}.icheck-r h3{margin-top:12px}
 @media(max-width:480px){.seg button{padding:0 10px;font-size:13px}.icard{padding:14px}.icheck-f{flex-direction:column}}
+/* Sister site cross-posts (cyberXposed) */
+.cx-brand{font:700 13px/1 "Overpass Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--ink)}.cx-brand b{color:#ff3b3b}
+.icross h2 .cx-brand{font-size:inherit}.icross{margin-top:24px}.icard.cx{border-left:3px solid #ff3b3b}

@@ -78,5 +78,22 @@ ok(xLength('hi https://example.com/very/long/path') === 26, 'counts links as 23 
   ok(add.every(a => !/[\u0000-\u001f]/.test(a.title)), 'collector strips control characters');
 }
 
+// Cross-posts with cyberXposed: only relevant incidents on its host are kept, and related needs min_score.
+{
+  const { crossSnapshot, cxRelated, vocab, cxTags } = await import('../scripts/pqintel.mjs');
+  const v = vocab();
+  const rss = '<rss><channel>'
+    + '<item><title>Exchange wallet drained</title><link>https://cyberxposed.vercel.app/incident/ex-2026-12/</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate><description>Hot wallet theft.</description><category>crypto-assets</category><category>supply-chain</category></item>'
+    + '<item><title>Hospital ransomware</title><link>https://cyberxposed.vercel.app/incident/hosp-2026-12/</link><description>Patients affected.</description><category>health</category><category>ransomware</category></item>'
+    + '<item><title>Bitcoin phish</title><link>https://evil.example/incident/x/</link><category>crypto-assets</category></item>'
+    + '</channel></rss>';
+  const snap = crossSnapshot(rss, [], v);
+  ok(snap.items.length === 1 && snap.items[0].id === 'ex-2026-12', 'cross snapshot keeps only relevant incidents on the cyberXposed host');
+  const p = { ...snap.items[0], tags: cxTags(snap.items[0], v) };
+  ok(cxRelated({ ...base, title: 'Supply chain attack on wallets', take: 'Fine.', chains: ['BTC'] }, [p], v).length === 1, 'related incident clears min_score');
+  ok(cxRelated({ ...base, chains: ['BTC'], take: 'Fine.' }, [p], v).length === 0, 'weak matches are not shown');
+  ok(!renderAll(items).get('intel/feed.xml').includes('cyberxposed'), 'sister items never enter our RSS feed');
+}
+
 if (fail) { console.error(`\n${fail} failed`); process.exit(1); }
 console.log('\nall PQIntel tests passed');

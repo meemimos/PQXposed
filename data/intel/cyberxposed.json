@@ -1,0 +1,19 @@
+{
+  "source": "https://cyberxposed.vercel.app/feed.xml",
+  "items": [
+    {
+      "id": "npm-chalk-debug-package-hijack-2025-09",
+      "title": "npm 'chalk' / 'debug' package hijack told the public the same day",
+      "url": "https://cyberxposed.vercel.app/incident/npm-chalk-debug-package-hijack-2025-09/",
+      "date": "2025-09-07",
+      "summary": "npm 'chalk' / 'debug' package hijack (Software supply chain): Maintainer account phishing leading to malicious package versions (crypto-stealer). A phished developer's npm account was used to push crypto-stealing code into 18 hugely popular JavaScript packages (~2 billion weekly downloads) for about two hours.",
+      "categories": [
+        "credentials",
+        "crypto-assets",
+        "financial",
+        "software",
+        "supply-chain"
+      ]
+    }
+  ]
+}

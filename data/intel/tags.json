@@ -1,0 +1,34 @@
+{
+  "_doc": "Shared tag vocabulary for cyberXposed and PQXposed cross-posts. Each tag has a weight (how strongly a shared tag signals relevance) and case-insensitive regex keywords matched against titles, summaries, sector, attack type, impact and notes. `pqintel_categories` maps PQIntel RSS <category> values onto tags. Keep ids lowercase-kebab and stable: other sites read them from feed.json.",
+  "version": 1,
+  "min_score": 2.5,
+  "max_related": 3,
+  "tags": {
+    "ransomware":       {"label": "Ransomware",            "weight": 1.5, "keywords": ["ransomware", "extortion", "leak site", "lockbit", "alphv", "blackcat", "cl0p", "akira", "medusa"]},
+    "data-breach":      {"label": "Data breach",           "weight": 1,   "keywords": ["data breach", "exfiltrat", "stolen data", "data theft", "personal information", "records", "dark web"]},
+    "supply-chain":     {"label": "Supply chain",          "weight": 1.5, "keywords": ["supply[- ]chain", "third[- ]party", "vendor", "\\bnpm\\b", "packagist", "pypi", "malicious package", "dependency", "trojanised"]},
+    "credentials":      {"label": "Credentials and phishing", "weight": 1, "keywords": ["credential", "password", "stuffing", "account takeover", "phishing", "mfa", "session token"]},
+    "vulnerability":    {"label": "Vulnerability",         "weight": 1,   "keywords": ["vulnerab", "\\bcve-", "zero-day", "0-day", "exploit", "backdoor", "\\bflaw\\b"]},
+    "encryption":       {"label": "Encryption and keys",   "weight": 1.5, "keywords": ["encryption key", "end-to-end encrypt", "cryptograph", "private key", "signing key", "public key", "elliptic", "\\becc\\b", "\\becdsa\\b", "\\brsa\\b", "signature", "\\bsigned\\b", "certificate"]},
+    "post-quantum":     {"label": "Post-quantum",          "weight": 2,   "keywords": ["post-quantum", "quantum", "\\bpqc\\b", "q-day", "cnsa", "ml-kem", "ml-dsa", "slh-dsa"]},
+    "crypto-assets":    {"label": "Crypto assets",         "weight": 2,   "keywords": ["crypto-?currenc", "crypto-stealer", "\\bcrypto\\b", "bitcoin", "\\bbtc\\b", "ethereum", "\\beth\\b", "solana", "blockchain", "wallet", "\\bdefi\\b", "stablecoin"]},
+    "policy":           {"label": "Policy and regulation", "weight": 1,   "keywords": ["regulat", "\\bpolicy\\b", "legislation", "\\boaic\\b", "\\bacsc\\b", "\\basd\\b", "\\bnsa\\b", "\\bcisa\\b", "national cyber security"]},
+    "standards":        {"label": "Standards",             "weight": 1,   "keywords": ["\\bnist\\b", "\\bfips\\b", "standard", "\\bbip-?\\d+", "\\beip-?\\d+"]},
+    "financial":        {"label": "Financial services",    "weight": 1,   "keywords": ["\\bbank", "financ", "superannuation", "payment", "insur", "exchange"]},
+    "health":           {"label": "Health",                "weight": 1,   "keywords": ["health", "hospital", "pathology", "medical", "\\bivf\\b", "aged care", "patient"]},
+    "government":       {"label": "Government",            "weight": 0.5, "keywords": ["government", "council", "department", "agency", "\\bcourt", "registry", "national security"]},
+    "software":         {"label": "Software and cloud",    "weight": 0.5, "keywords": ["software", "open source", "developer", "\\bsaas\\b", "\\bcloud\\b", "protocol", "infrastructure"]}
+  },
+  "pqintel_categories": {
+    "standards": ["standards", "post-quantum"],
+    "policy": ["policy", "post-quantum"],
+    "research": ["post-quantum"],
+    "hardware": ["post-quantum"],
+    "protocol": ["crypto-assets", "post-quantum"],
+    "industry": ["crypto-assets", "post-quantum"],
+    "BTC": ["crypto-assets"],
+    "ETH": ["crypto-assets"],
+    "SOL": ["crypto-assets"],
+    "ALL": ["crypto-assets"]
+  }
+}

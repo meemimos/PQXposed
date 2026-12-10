@@ -4,6 +4,7 @@
 //   node scripts/pqintel.mjs build --check   exit 1 if the generated files are out of date
 //   node scripts/pqintel.mjs collect         add candidate items (take "TODO") from the feed allowlist, then build
 //   node scripts/pqintel.mjs drafts OLD.json print ready-to-post X drafts for items not in OLD.json
+//   node scripts/pqintel.mjs cross [--from F] refresh data/intel/cyberxposed.json from the cyberXposed RSS
 //
 // No dependencies. The site has no build step, so the generated files are committed.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
@@ -19,6 +20,65 @@ export const STALE_DAYS = 30;
 const JSON_PATH = join(ROOT, 'data/intel/intel.json');
 
 export const load = () => JSON.parse(readFileSync(JSON_PATH, 'utf8'));
+
+/* ---------- cross-posts with cyberXposed (sister site) ----------
+   Same concept as cyberXposed's scripts/crosspost.py: a committed snapshot of the sister feed, scored with the
+   shared tag vocabulary data/intel/tags.json (a copy of cyberXposed's data/tags.json; keep the two in sync).
+   The build never calls the network. Sister items are shown, never added to intel.json or our feed.xml. */
+export const CX_FEED = 'https://cyberxposed.vercel.app/feed.xml';
+const CX_HOST = 'cyberxposed.vercel.app', CX_PATH = join(ROOT, 'data/intel/cyberxposed.json'), CX_MAX = 100;
+// Only incidents with one of these shared tags are relevant here: quantum, crypto assets, keys.
+export const CX_TOPICS = ['post-quantum', 'crypto-assets', 'encryption'];
+export const cxUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname === CX_HOST && !x.username && !x.password && !x.port ? x.href : null; } catch { return null; } };
+
+export function vocab(v = JSON.parse(readFileSync(join(ROOT, 'data/intel/tags.json'), 'utf8'))) {
+  return { ...v, re: Object.fromEntries(Object.entries(v.tags).map(([t, d]) => [t, new RegExp(d.keywords.join('|'), 'i')])) };
+}
+const textTags = (s, v) => Object.keys(v.re).filter(t => v.re[t].test(s));
+// A PQIntel item: text tags plus its chains and tags mapped through pqintel_categories.
+export const itemTags = (it, v) => [...new Set([...textTags(`${it.title} ${it.take}`, v), ...[...it.chains, ...it.tags].flatMap(c => v.pqintel_categories[c] || [])])].sort();
+// A cyberXposed incident: its RSS categories (already shared tag ids) plus text tags.
+export const cxTags = (p, v) => [...new Set([...p.categories.filter(c => c in v.tags), ...textTags(`${p.title} ${p.summary}`, v)])].sort();
+const weight = (a, b, v) => a.filter(t => b.includes(t)).reduce((n, t) => n + v.tags[t].weight, 0);
+
+// Up to max_related incidents with the most shared tag weight, favouring ones close in time. [] if none clears min_score.
+export function cxRelated(it, posts, v) {
+  const mine = itemTags(it, v), ref = Date.parse(it.date);
+  return posts.map(p => [weight(mine, p.tags, v), p]).filter(([s]) => s >= v.min_score)
+    .map(([s, p]) => [s / (1 + Math.abs(Date.parse(p.date) - ref) / 864e5 / 365), p])
+    .sort((a, b) => b[0] - a[0] || b[1].date.localeCompare(a[1].date) || a[1].id.localeCompare(b[1].id)).slice(0, v.max_related).map(([, p]) => p);
+}
+
+// Snapshot incidents, newest first, relevant ones only, each with `tags`.
+export function loadCross(v = vocab()) {
+  if (!existsSync(CX_PATH)) return [];
+  return JSON.parse(readFileSync(CX_PATH, 'utf8')).items.filter(p => cxUrl(p.url)).map(p => ({ ...p, tags: cxTags(p, v) }))
+    .filter(p => p.tags.some(t => CX_TOPICS.includes(t))).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+}
+
+export function crossSnapshot(xmlText, old = [], v = vocab()) {
+  const fresh = parseFeed(xmlText).filter(e => cxUrl(e.link) && e.title).map(e => ({
+    id: new URL(e.link).pathname.replace(/\/+$/, '').split('/').pop(), title: e.title.slice(0, 200), url: cxUrl(e.link),
+    date: e.date && !isNaN(e.date) ? e.date.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10),
+    summary: e.summary.slice(0, 400), categories: e.categories,
+  })).filter(p => cxTags(p, v).some(t => CX_TOPICS.includes(t)));
+  // Keep older incidents that dropped out of the RSS window, so related links stay stable.
+  const seen = new Set(fresh.map(p => p.id));
+  return { source: CX_FEED, items: [...fresh, ...old.filter(p => !seen.has(p.id))].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, CX_MAX) };
+}
+
+export async function cross({ from = CX_FEED, fetcher = fetch } = {}) {
+  let text;
+  if (/^https:\/\//.test(from)) {
+    const r = await fetcher(from, { headers: { 'user-agent': 'pqintel-collector (+https://github.com/meemimos/pqxposed)', accept: 'application/rss+xml, application/xml' }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    text = await r.text();
+  } else text = readFileSync(from, 'utf8');
+  const old = existsSync(CX_PATH) ? JSON.parse(readFileSync(CX_PATH, 'utf8')).items : [];
+  const snap = crossSnapshot(text, old);
+  writeFileSync(CX_PATH, JSON.stringify(snap, null, 2) + '\n');
+  return snap.items.length;
+}
 
 /* ---------- schema ---------- */
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -84,6 +144,14 @@ function card(it, { link = true, compact = false } = {}) {
   <${link ? 'h3' : 'h1'}>${link ? `<a href="/intel/${esc(it.id)}">${esc(it.title)}</a>` : `<a href="${esc(it.url)}" ${OUT}>${esc(it.title)}<span class="sr"> (opens ${esc(new URL(it.url).host)} in a new tab)</span></a>`}</${link ? 'h3' : 'h1'}>
   ${compact ? '' : `<p>${esc(it.take)}</p>`}
   ${link ? `<div class="iacts"><a class="iread" href="/intel/${esc(it.id)}">Read more <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="iout" href="${esc(it.url)}" ${OUT}>${esc(it.source)} <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> (opens in a new tab)</span></a></div>` : ''}
+</article>`;
+}
+
+const CX_LOGO = '<span class="cx-brand">cyber<b>X</b>posed</span>';
+function cxCard(p) {
+  return `<article class="icard icompact cx" aria-label="From cyberXposed, our sister site">
+  <div class="imeta">${CX_LOGO}<time datetime="${esc(p.date)}">${fmtD(p.date)}</time></div>
+  <h3><a href="${esc(p.url)}" ${OUT}>${esc(p.title)}<span class="sr"> (opens cyberXposed in a new tab)</span></a></h3>
 </article>`;
 }
 
@@ -176,7 +244,7 @@ ${body}
 `;
 }
 
-function renderIndex(items) {
+function renderIndex(items, cx = []) {
   const s = sorted(items), pinned = s.filter(i => i.pinned), feed = s.filter(i => !i.pinned);
   const btn = (k, v, label) => `<button type="button" data-${k}="${v}" aria-pressed="${v === '' ? 'true' : 'false'}">${label}</button>`;
   const body = `${NAV(true)}
@@ -199,6 +267,14 @@ function renderIndex(items) {
 ${feed.map(i => card(i)).join('\n')}
     </div>
     <p class="hint" id="none" hidden>Nothing new matches these filters. <a href="/intel">Clear filters</a></p>
+${cx.length ? `
+    <section class="icross" aria-labelledby="cxH">
+      <h2 id="cxH">From ${CX_LOGO}</h2>
+      <p class="hint">Verified incidents on our sister site that touch crypto or keys.</p>
+      <div class="ilist">
+${cx.slice(0, 3).map(cxCard).join('\n')}
+      </div>
+    </section>` : ''}
     <p class="hint">Missing something? <a href="https://github.com/meemimos/pqxposed/edit/main/data/intel/intel.json" ${OUT}>Suggest an item</a> on GitHub.</p>
   </section>
   <aside id="essential" class="irail" aria-labelledby="essH">
@@ -228,8 +304,8 @@ export function related(it, items, n = 3) {
 }
 
 const CHAIN_NAME = { BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana' };
-function renderItem(it, items) {
-  const rel = related(it, items);
+function renderItem(it, items, cx = [], v = null) {
+  const rel = related(it, items), crel = v ? cxRelated(it, cx, v) : [];
   const chains = it.chains.includes('ALL') ? ['BTC', 'ETH', 'SOL'] : it.chains;
   const body = `${NAV(false)}
 
@@ -267,6 +343,12 @@ ${rel.length ? `
     <h2 id="relH" style="margin-top:28px">Related on PQIntel</h2>
     <div class="ilist">
 ${rel.map(o => card(o, { compact: true })).join('\n')}
+    </div>
+  </section>` : ''}${crel.length ? `
+  <section class="icross" aria-labelledby="cxrH">
+    <h2 id="cxrH" style="margin-top:28px">Related on ${CX_LOGO}</h2>
+    <div class="ilist">
+${crel.map(cxCard).join('\n')}
     </div>
   </section>` : ''}
 </div></section>
@@ -320,10 +402,10 @@ function renderLatest(items) {
   return JSON.stringify({ staleDays: STALE_DAYS, items: top }) + '\n';
 }
 
-export function renderAll(items) {
+export function renderAll(items, { cx = [], v = null } = {}) {
   const files = new Map();
-  files.set('intel/index.html', renderIndex(items));
-  for (const it of items) files.set(`intel/${it.id}.html`, renderItem(it, items));
+  files.set('intel/index.html', renderIndex(items, cx));
+  for (const it of items) files.set(`intel/${it.id}.html`, renderItem(it, items, cx, v));
   files.set('intel/feed.xml', renderFeed(items));
   files.set('data/intel/latest.json', renderLatest(items));
   return files;
@@ -334,7 +416,7 @@ export function build({ check = false, allowTodo = false } = {}) {
   const items = load();
   const errs = validate(items, { allowTodo });
   if (errs.length) throw new Error('intel.json is invalid:\n  ' + errs.join('\n  '));
-  const files = renderAll(items), stale = [];
+  const v = vocab(), files = renderAll(items, { cx: loadCross(v), v }), stale = [];
   mkdirSync(join(ROOT, 'intel'), { recursive: true });
   for (const [p, c] of files) {
     const f = join(ROOT, p);
@@ -382,7 +464,8 @@ export function parseFeed(text) {
     const href = b.match(/<link\b[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)/i) || b.match(/<link\b[^>]*href=["']([^"']+)/i);
     const link = href ? decode(href[1]) : tagText(b, 'link');
     const when = tagText(b, 'pubDate') || tagText(b, 'published') || tagText(b, 'updated') || tagText(b, 'dc:date');
-    out.push({ title: tagText(b, 'title'), link, date: when ? new Date(when) : null, summary: tagText(b, 'description') || tagText(b, 'summary') || tagText(b, 'content') });
+    const categories = [...b.matchAll(/<category\b[^>]*>([\s\S]*?)<\/category>/gi)].map(m => decode(m[1])).filter(Boolean);
+    out.push({ title: tagText(b, 'title'), link, date: when ? new Date(when) : null, summary: tagText(b, 'description') || tagText(b, 'summary') || tagText(b, 'content'), categories });
   }
   return out;
 }
@@ -451,6 +534,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const add = await collect();
     console.log(`${add.length} new candidate(s)`);
     build({ allowTodo: true });
+  } else if (cmd === 'cross') {
+    const i = process.argv.indexOf('--from');
+    console.log(`cyberXposed: ${await cross(i > 0 ? { from: process.argv[i + 1] } : {})} relevant incident(s) in data/intel/cyberxposed.json`);
+    build({ allowTodo: true });
   } else if (cmd === 'drafts') {
     // No old file (first merge) means nothing is new: treat every current item as already posted.
     const oldItems = arg && existsSync(arg) && readFileSync(arg, 'utf8').trim() ? JSON.parse(readFileSync(arg, 'utf8')) : load();
@@ -462,7 +549,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log(`### ${x.id} (${x.chars}/280)\n\n${fence}text\n${x.text}\n${fence}\n`);
     }
   } else {
-    console.error('usage: node scripts/pqintel.mjs build [--check] | collect | drafts OLD.json');
+    console.error('usage: node scripts/pqintel.mjs build [--check] | collect | cross [--from FILE] | drafts OLD.json');
     process.exit(2);
   }
 }
