@@ -10,6 +10,8 @@
 //   (or --cookie ~/.bitcoin/.cookie with --rpc http://127.0.0.1:8332)
 // Options: --out data/p2pk  --concurrency 8  --full (ignore the existing manifest and rebuild)
 //          --max-seconds N (stop cleanly after N seconds and record the last complete height; rerun to continue)
+//          --tip [--confirmations 6]: print the node's tip height minus N confirmations and exit (the monthly
+//          refresh builds from manifest.height + 1 up to that height, so no block is fetched twice)
 //
 // Output: 256 shards <first byte of hash160>.json, each { "<hash160>": [[keys as on chain], height, blockTime] },
 // plus manifest.json with the build height, counts and the sha256 of every shard.
@@ -21,13 +23,14 @@ import { normalise, hashesOf, sha256 } from './p2pk-lib.mjs';
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i < 0 ? d : args[i + 1]; };
 const OUT = opt('out', 'data/p2pk');
+const TIP = args.includes('--tip');
+const CONFS = Number(opt('confirmations', 6));
 const TO = Number(opt('to'));
 const CONC = Number(opt('concurrency', 8));
 const FULL = args.includes('--full');
 const MAX_MS = Number(opt('max-seconds', 0)) * 1000;
 let RPC = opt('rpc', process.env.BITCOIN_RPC_URL || 'http://127.0.0.1:8332');
 const cookie = opt('cookie');
-if (!Number.isInteger(TO) || TO < 0) { console.error('Pass a pinned block height: --to <height>'); process.exit(2); }
 
 const url = new URL(RPC);
 let auth = url.username ? `${decodeURIComponent(url.username)}:${decodeURIComponent(url.password)}` : null;
@@ -43,6 +46,13 @@ async function rpc(method, params) {
     } catch (e) { if (attempt >= 4) throw e; await new Promise(r => setTimeout(r, 500 * 2 ** attempt)); }
   }
 }
+
+if (TIP) {
+  if (!Number.isInteger(CONFS) || CONFS < 0) { console.error('--confirmations must be a whole number'); process.exit(2); }
+  console.log((await rpc('getblockcount', [])) - CONFS);
+  process.exit(0);
+}
+if (!Number.isInteger(TO) || TO < 0) { console.error('Pass a pinned block height: --to <height>'); process.exit(2); }
 
 // keys: point "x:y" -> { enc: Set of encodings seen on chain, h, t }
 const keys = new Map();
