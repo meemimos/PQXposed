@@ -31,7 +31,7 @@ await t('fallback BTC figure matches the newest Glassnode row', () => {
   const last = gn.points.at(-1);
   assert.equal(STATS.btcExposed.v, last.btc);
   assert.equal(STATS.btcExposed.asOf, last.d);
-  assert.equal(STATS.btcExposed.src, /glassnode\.com/.test(last.src) ? 'Glassnode' : 'Glassnode, via Forklog');
+  assert.equal(STATS.btcExposed.src, /glassnode\.com/.test(last.src) ? 'Glassnode' : `Glassnode, via ${(h => h[0].toUpperCase() + h.slice(1))(new URL(last.src).hostname.replace(/^www\./, '').split('.').slice(-2, -1)[0])}`);
   const s = gn.points.filter(p => p.structural).at(-1);
   assert.equal(STATS.btcStructural.v, s.structural);
   assert.equal(STATS.btcStructural.asOf, s.d);

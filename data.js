@@ -4,7 +4,7 @@ export const SNAPSHOT_PRICES = { BTC: 43271, ETH: 1374, SOL: 56.27, asOf: 'Dec 5
 export const STATS = {
   // Fallback only. The page reads the live figure from data/xposure/latest.json (Glassnode).
   // Keep in step with the newest row of data/xposure/btc-glassnode.json (a test checks this).
-  btcExposed: { v: 6.26e6, src: 'Glassnode, via Forklog', asOf: '2026-10-08' }, // newest row's source is a Forklog report
+  btcExposed: { v: 7.12e6, src: 'Glassnode, via Cryptobriefing', asOf: '2026-11-10' }, // newest row's source is a Crypto Briefing report
   btcStructural: { v: 1.92e6, src: 'Glassnode', asOf: '2026-05-20' }, // research.glassnode.com // P2PK + Taproot, incl. Satoshi
   satoshi: 1.1e6,
   coinshares: 10230,         // CoinShares: realistic near-term risk

@@ -2,6 +2,7 @@
   "note": "Bitcoin figures are Glassnode's published numbers (their API is paid). Add a row when Glassnode posts a new one.",
   "points": [
     { "d": "2026-05-20", "btc": 6040000, "pct": 30.2, "src": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/", "structural": 1920000, "reuse": 4120000 },
-    { "d": "2026-10-08", "btc": 6260000, "pct": 31.2, "src": "https://forklog.com/en/news/glassnode-assesses-bitcoin-with-exposed-public-keys" }
+    { "d": "2026-10-08", "btc": 6260000, "pct": 31.2, "src": "https://forklog.com/en/news/glassnode-assesses-bitcoin-with-exposed-public-keys" },
+    { "d": "2026-11-10", "btc": 7120000, "pct": 35.4, "src": "https://cryptobriefing.com/glassnode-bitcoin-public-key-exposure-quantum/" }
   ]
 }
