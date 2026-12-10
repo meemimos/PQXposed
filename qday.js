@@ -14,7 +14,8 @@ const need = q.estimates.at(-1), chip = q.chips.reduce((a, b) => b.q > a.q ? b :
 $('qdUpd').textContent = fmtD(q.updated);
 $('qdNeed').textContent = `<${short(need.q)}`; $('qdNeedS').textContent = `${need.by}, ${fmtD(need.d)}`;
 $('qdChip').textContent = num(chip.q); $('qdChipS').textContent = `${chip.by}, ${fmtD(chip.d)}`;
-$('qdGap').textContent = `~${Math.round(need.q / chip.q)}×`;
+const gap = need.q / chip.q, mag = 10 ** Math.max(0, Math.floor(Math.log10(gap)) - 1);
+$('qdGap').textContent = `~${num(Math.round(gap / mag) * mag)}×`; // two significant figures: the estimate is an upper bound
 $('qdBits').textContent = key.bits;
 $('qdBar').innerHTML = `<div style="width:${key.bits / q.target * 100}%;background:${C.est}"></div>`;
 $('qdBy').innerHTML = `${esc(key.by)}, ${fmtD(key.d)}. <a href="${esc(key.src)}" target="_blank" rel="noopener">Source</a>.`;

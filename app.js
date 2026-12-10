@@ -53,8 +53,9 @@ async function check(a) {
   if (res.exposed == null && res.fail) { await sleep(1500); res = await assess(a); } // one automatic retry
   $('go').disabled = false;
   if (res.err) { $('out').innerHTML = `<div class="verdict midc" style="font-size:30px">${res.testnet ? 'Testnet address' : "Can't read that"}</div><p>${esc(res.err)}</p>`; $('tools').hidden = true; return; }
+  // An unknown result is never stored, so the price and leaderboard refreshes can't redraw it as a normal (safe-looking) result.
+  if (res.exposed == null) { current = null; renderUnknown(res); $('retry').onclick = () => check(a); $('tools').hidden = true; return; }
   current = res;
-  if (res.exposed == null) { renderUnknown(res); $('retry').onclick = () => check(a); $('tools').hidden = true; return; }
   renderResult();
   if ($('retry')) $('retry').onclick = () => check(a);
   $('tools').hidden = false;
