@@ -11,7 +11,7 @@ export default async function handler(req) {
   for (let i = 0; i < WHALES.length; i += 3) {
     rows.push(...await Promise.all(WHALES.slice(i, i + 3).map(async w => {
       const r = await assess(w.addr);
-      return { a: w.addr, name: w.name, chain: r.chain || w.chain, bal: r.bal, exposed: r.exposed, contract: !!r.contract, keyIn: !!r.keyIn, live: !!r.live,
+      return { a: w.addr, name: w.name, chain: r.chain || w.chain, bal: r.bal, exposed: r.exposed, contract: !!r.contract, keyIn: !!r.keyIn, live: !!r.live, pk: r.p2pk ? { h: r.p2pk.h, t: r.p2pk.t } : null,
         r: r.r ? { st: r.r.st, type: r.r.type } : null, err: r.err || (r.live ? null : r.fail || 'Lookup failed') };
     })));
   }

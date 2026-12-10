@@ -1,0 +1,113 @@
+{
+ "note": "Bitcoin keys exposed in pay-to-public-key (P2PK) outputs. Counts only: no addresses, keys or balances. Built by scripts/p2pk-timeline.mjs from data/p2pk.",
+ "license": "MIT",
+ "source": "https://github.com/meemimos/pqxposed/tree/main/data/p2pk",
+ "height": 979397,
+ "blockHash": "00000000000000000001d5e4c4085d0b981f25b3e521f171c8c8a30797053603",
+ "asOf": "2026-12",
+ "keys": 217549,
+ "outputs": 3580348,
+ "firstMonth": "2009-01",
+ "satoshiEra": {
+  "before": "2011-01",
+  "keys": 102813
+ },
+ "lastMonth": {
+  "m": "2026-11",
+  "n": 28,
+  "total": 217108
+ },
+ "byYear": [
+  {
+   "y": 2009,
+   "n": 32565,
+   "total": 32565
+  },
+  {
+   "y": 2010,
+   "n": 70248,
+   "total": 102813
+  },
+  {
+   "y": 2011,
+   "n": 58439,
+   "total": 161252
+  },
+  {
+   "y": 2012,
+   "n": 29631,
+   "total": 190883
+  },
+  {
+   "y": 2013,
+   "n": 11941,
+   "total": 202824
+  },
+  {
+   "y": 2014,
+   "n": 670,
+   "total": 203494
+  },
+  {
+   "y": 2015,
+   "n": 1215,
+   "total": 204709
+  },
+  {
+   "y": 2016,
+   "n": 3668,
+   "total": 208377
+  },
+  {
+   "y": 2017,
+   "n": 6741,
+   "total": 215118
+  },
+  {
+   "y": 2018,
+   "n": 1194,
+   "total": 216312
+  },
+  {
+   "y": 2019,
+   "n": 486,
+   "total": 216798
+  },
+  {
+   "y": 2020,
+   "n": 144,
+   "total": 216942
+  },
+  {
+   "y": 2021,
+   "n": 39,
+   "total": 216981
+  },
+  {
+   "y": 2022,
+   "n": 41,
+   "total": 217022
+  },
+  {
+   "y": 2023,
+   "n": 16,
+   "total": 217038
+  },
+  {
+   "y": 2024,
+   "n": 8,
+   "total": 217046
+  },
+  {
+   "y": 2025,
+   "n": 9,
+   "total": 217055
+  },
+  {
+   "y": 2026,
+   "n": 494,
+   "total": 217549
+  }
+ ],
+ "timeline": "/data/xposure/p2pk-timeline.json"
+}

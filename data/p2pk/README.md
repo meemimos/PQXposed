@@ -10,6 +10,12 @@ It lets the checker see that a `1...` address is exposed when the same key also 
 
 The page fetches one shard, only when someone checks a `1...` address. Nothing here is loaded at page load.
 
+## Public counts
+
+`data/xposure/p2pk-stats.json` holds counts only (no addresses, keys or balances): total keys, Satoshi-era keys
+(first seen before 2011), the last full month's new keys and a per-year breakdown. The monthly series is in
+`data/xposure/p2pk-timeline.json`. Both are served with CORS open, free to use under the MIT license.
+
 ## Build or refresh
 
 Needs a full, **unpruned** Bitcoin Core node with RPC enabled (`txindex` is not needed).
@@ -17,6 +23,8 @@ Needs a full, **unpruned** Bitcoin Core node with RPC enabled (`txindex` is not 
 ```sh
 node scripts/p2pk-dataset.mjs --rpc http://127.0.0.1:8332 --cookie ~/.bitcoin/.cookie --to <pinned height>
 node tests/p2pk-dataset.test.mjs   # integrity, pinned height and sha256, size budget
+node scripts/p2pk-timeline.mjs     # timeline + public counts (data/xposure/)
+node scripts/og-image.mjs          # social card stat (needs Chrome)
 ```
 
 Runs are incremental from the height in `manifest.json` (`--full` rebuilds from block 0) and output is deterministic,

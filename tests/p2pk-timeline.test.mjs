@@ -19,3 +19,16 @@ test('P2PK timeline totals add up to the manifest', () => {
     if (i) { assert.ok(p.m > a[i - 1].m); assert.equal(p.total, a[i - 1].total + p.n); }
   });
 });
+
+import { stats } from '../scripts/p2pk-timeline.mjs';
+const pub = JSON.parse(readFileSync('data/xposure/p2pk-stats.json', 'utf8'));
+test('public P2PK stats match the dataset and hold counts only', () => {
+  assert.deepEqual(pub, stats(timeline('data/p2pk'), man));
+  assert.equal(pub.keys, man.keys);
+  assert.ok(pub.satoshiEra.keys > 0 && pub.satoshiEra.keys < pub.keys);
+  assert.ok(pub.lastMonth.m < pub.asOf);
+  assert.equal(pub.byYear.at(-1).total, pub.keys);
+  // No hash160s, keys or addresses: nothing long and hex-like or base58-like beyond the block hash.
+  const text = JSON.stringify({ ...pub, blockHash: '' });
+  assert.doesNotMatch(text, /[0-9a-f]{40}|[13][1-9A-HJ-NP-Za-km-z]{25,34}/);
+});
