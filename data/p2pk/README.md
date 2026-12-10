@@ -34,7 +34,7 @@ that shows the manifest diff.
 The **P2PK known-keys dataset** GitHub Action does this with a hosted node (secret `BITCOIN_RPC_URL`). It runs on the
 1st of each month at 06:00 UTC (or on demand) and builds from the committed height + 1 up to the node's tip minus 6
 confirmations (`--tip --confirmations 6` prints that height), so no block is fetched twice. It then regenerates the
-timeline, sets `PINNED_HEIGHT`, runs the integrity check, pushes `p2pk/refresh-<height>` and opens a PR. Long builds run
+timeline, public counts and `og-image.png`, sets `PINNED_HEIGHT`, runs the integrity check, pushes `p2pk/refresh-<height>` and opens a PR. Long builds run
 in 5.5 h chunks with progress in the Actions cache. A push made by the Action doesn't start CI, so re-run the PR's checks
 afterwards. Opening the PR needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
 
