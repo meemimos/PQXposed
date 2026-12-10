@@ -47,6 +47,10 @@ try {
     await gen(core.url, part, '--to', String(TIP));
     assert.deepEqual(JSON.parse(readFileSync(join(part, 'manifest.json'))), JSON.parse(readFileSync(join(dir, 'manifest.json'))));
   });
+  await t('--tip prints the tip height minus the confirmations', async () => {
+    assert.equal((await gen(core.url, dir, '--tip')).stdout.trim(), String(TIP - 6));
+    assert.equal((await gen(core.url, dir, '--tip', '--confirmations', '0')).stdout.trim(), String(TIP));
+  });
   await t('incremental rebuild is byte-identical to a full build', async () => {
     const inc = mkdtempSync(join(tmpdir(), 'p2pk-inc-'));
     await gen(core.url, inc, '--to', '100');

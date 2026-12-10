@@ -19,6 +19,14 @@ fetch('https://api.github.com/repos/meemimos/pqxposed').then(r => r.ok ? r.json(
   if (j) document.querySelectorAll('[data-gh]').forEach(el => el.textContent = (j.stargazers_count ?? 0).toLocaleString('en'));
 }).catch(() => {});
 
+// Monthly P2PK stat on the feed page, from the public counts (no addresses).
+if ($('pkStat')) fetch('/data/xposure/p2pk-stats.json').then(r => r.ok ? r.json() : null).then(st => {
+  if (!st?.lastMonth) return;
+  const n = v => v.toLocaleString('en'), m = new Date(st.lastMonth.m + '-01T00:00:00Z').toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  $('pkStat').innerHTML = `p2pk<i>//</i><a href="/xposure#p2pk">+${n(st.lastMonth.n)} new exposed keys in ${m}</a><i>//</i>${n(st.keys)} since ${st.firstMonth.slice(0, 4)}`;
+  $('pkStat').hidden = false;
+}).catch(() => {});
+
 // Chain and tag filters, kept in the URL (?chain=BTC&tag=protocol) so views can be shared.
 const filters = $('filters');
 if (filters) {

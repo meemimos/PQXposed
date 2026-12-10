@@ -1,6 +1,7 @@
 import { classify } from './core.js';
 import * as api from './api.js';
 import { assess } from './assess.js';
+import { satoshiEra } from './p2pk.js';
 import { SNAPSHOT_PRICES, STATS, WHALES, QDAY_MARKS, PLAYBOOK } from './data.js';
 
 const $ = id => document.getElementById(id);
@@ -18,6 +19,9 @@ let price = { ...SNAPSHOT_PRICES };
 let whaleRows = [];
 let current = null;
 
+// "> p2pk // block 9,512 · Feb 2009 // satoshi-era": when the key first showed up in a P2PK output.
+const mon = t => new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const pkLine = p => `p2pk<i>//</i>block ${num(p.h)} · ${mon(p.t)}${satoshiEra(p.t) ? '<i>//</i><span class="hotc">satoshi-era</span>' : ''}`;
 const usdOf = res => (res.bal || 0) * price[res.chain];
 function tier(res) {
   if (res.exposed === false) return ['Quantum Ready', 'okc'];
@@ -86,6 +90,7 @@ function renderResult() {
     : hot && res.bal == null ? `Balance unknown until the explorers answer.` : hot ? `Same risk as Satoshi, just an empty wallet.` : `Unlike Satoshi's coins, your key isn't showing.`;
   $('out').innerHTML = `<span class="tag ${cls}">${esc(r.chain)} · ${esc(r.type)}${res.p2pk ? ' · P2PK output' : ''}</span>
   <div class="verdict ${cls}">${lbl(v, 'l')}</div><p>${line}</p>
+  ${res.p2pk ? `<p class="prompt still" aria-label="Key first public in a P2PK output at block ${num(res.p2pk.h)}, ${mon(res.p2pk.t)}${satoshiEra(res.p2pk.t) ? ', Satoshi era' : ''}">${pkLine(res.p2pk)}</p>` : ''}
   ${res.note ? `<p><b>${esc(res.note)}</b></p>` : ''}
   ${res.fail ? (res.busy
     ? `<div class="busy"><b>Block explorers are busy right now.</b> We're showing what the address format tells us. <button type="button" class="ghost" id="retry">Retry</button></div>`
@@ -141,6 +146,9 @@ function renderBip() {
 
 /* ---------- share badge ---------- */
 let showAddr = false;
+// Public P2PK counts (no addresses), fetched once, only when a badge is drawn.
+let pkStats = null;
+const loadPkStats = () => pkStats ??= fetch('/data/xposure/p2pk-stats.json').then(r => r.ok ? r.json() : null).catch(() => null);
 function drawBadge(cv) {
   const res = current, [t] = tier(res), x = cv.getContext('2d'), W = 1200, H = 630;
   const hot = res.exposed === true, pink = '#FF2D8A', ink = '#0A0B10';
@@ -158,6 +166,8 @@ function drawBadge(cv) {
   x.fillStyle = '#F5F6FA'; x.font = '600 38px Overpass, sans-serif';
   const s = current.since, d = s && s.t ? `${s.atLeast ? '' : ''}key public for ${num(days(s.t))} days` : hot ? 'public key on chain' : 'public key still hidden';
   x.fillText(hot ? `${money(usdOf(res))} at risk on Q-day · ${d}` : d, 70, 450);
+  const st = cv.pkStats;
+  if (st?.keys) { x.fillStyle = pink; x.font = '500 26px "Overpass Mono", monospace'; x.fillText(`> ${num(st.keys)} BTC keys exposed via P2PK since ${st.firstMonth.slice(0, 4)}`, 70, 510); }
   x.fillStyle = '#8A8FA8'; x.font = '500 28px Overpass, sans-serif'; x.fillText('Check yours: is your crypto exposed to quantum computers?', 70, 560);
 }
 function renderBadge() {
@@ -169,7 +179,7 @@ function renderBadge() {
   <div class="share-actions"><button type="button" id="dl" class="cta">Download PNG</button><a class="btn share-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(location.origin + location.pathname)}">Post on 𝕏</a></div>
   <p class="share-note">Your address stays hidden unless you switch it on.</p>`;
   const cv = $('cv');
-  Promise.all([document.fonts.ready, LOGO.decode().catch(() => {}), STAMP.decode().catch(() => {})]).then(() => drawBadge(cv));
+  Promise.all([document.fonts.ready, LOGO.decode().catch(() => {}), STAMP.decode().catch(() => {}), loadPkStats()]).then(([, , , st]) => { cv.pkStats = st; drawBadge(cv); });
   $('sa').onchange = e => { showAddr = e.target.checked; drawBadge(cv); };
   $('dl').onclick = () => { const l = document.createElement('a'); l.download = `pqxposed-${t.toLowerCase().replace(/\W+/g, '-')}.png`; l.href = cv.toDataURL('image/png'); l.click(); };
 }
@@ -292,7 +302,7 @@ function drawWhales() {
   const rows = all.slice().sort((p, o) => (key(p) > key(o) ? 1 : key(p) < key(o) ? -1 : 0) * lb.dir)
     .filter(w => (lb.chain === 'ALL' || w.chain === lb.chain) && (lb.status === 'ALL' || (lb.status === 'X' ? w.exposed && !w.err : w.exposed === false)) && (!q || w.name.toLowerCase().includes(q) || (w.a || '').toLowerCase().includes(q)));
   $('wb').innerHTML = rows.map((w, i) => `<tr><td><span class="rank ${lb.sort === 'risk' && lb.dir < 0 && lb.chain === 'ALL' && lb.status !== 'S' && !q ? 'r' + (i + 1) : ''}">${i + 1}</span></td>
-    <td><div class="who">${cg(w.chain)}<div><b>${esc(w.name)}</b>${w.a ? `<a class="mono" href="${esc(EXPLORER[w.chain](w.a))}" target="_blank" rel="noopener">${esc(short(w.a))}</a><button class="copy-a" data-a="${esc(w.a)}" aria-label="Copy address of ${esc(w.name)}">copy</button>` : '<span class="src">~22,000 outputs</span>'}</div></div></td>
+    <td><div class="who">${cg(w.chain)}<div><b>${esc(w.name)}</b>${w.a ? `<a class="mono" href="${esc(EXPLORER[w.chain](w.a))}" target="_blank" rel="noopener">${esc(short(w.a))}</a><button class="copy-a" data-a="${esc(w.a)}" aria-label="Copy address of ${esc(w.name)}">copy</button>` : '<span class="src">~22,000 outputs</span>'}${w.pk ? `<span class="prompt still lb-pk">${pkLine(w.pk)}</span>` : ''}</div></div></td>
     <td>${esc(w.chain)}</td><td>${pill(w)}</td><td class="r">${w.bal == null ? '–' : num(w.bal, 0) + ' ' + w.chain}</td>
     <td class="r ${w.exposed && !w.err ? 'hotc' : ''}"><b>${w.exposed && !w.err ? money(usdOf(w)) : '$0'}</b>${w.exposed && !w.err ? `<div class="share"><i style="width:${Math.max(2, usdOf(w) / top * 100)}%"></i></div>` : ''}</td></tr>`).join('')
     + (!rows.length ? '<tr><td colspan="6" class="src">No wallets match these filters.</td></tr>' : '')

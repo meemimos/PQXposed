@@ -5,6 +5,7 @@
 //   node scripts/pqintel.mjs collect         add candidate items (take "TODO") from the feed allowlist, then build
 //   node scripts/pqintel.mjs drafts OLD.json print ready-to-post X drafts for items not in OLD.json
 //   node scripts/pqintel.mjs cross [--from F] refresh data/intel/cyberxposed.json from the cyberXposed RSS
+//   node scripts/pqintel.mjs stat             print the monthly "new exposed keys" X draft (data/xposure/p2pk-stats.json)
 //
 // No dependencies. The site has no build step, so the generated files are committed.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
@@ -253,6 +254,7 @@ function renderIndex(items, cx = []) {
 <main id="main" tabindex="-1">
 <section class="band"><div class="wrap">
   <p class="prompt">pqintel<i>//</i>post-quantum news for crypto keys</p>
+  <p class="prompt still" id="pkStat" hidden></p>
   <h1 style="margin-top:14px">What's new in post-quantum crypto</h1>
   <p class="lead">Curated news and research on quantum risk to BTC, ETH and SOL keys, each with a short take. We link out and never copy articles. <a href="/intel/feed.xml">RSS</a></p>
   <div class="ifilters" id="filters">
@@ -523,6 +525,14 @@ export function drafts(oldItems, newItems) {
   });
 }
 
+// Monthly stat post: new P2PK keys in the last full month, from the public counts.
+const MONTH = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+export function statDraft(st) {
+  const lm = st.lastMonth, n = v => v.toLocaleString('en-US');
+  const text = `New Bitcoin keys exposed via P2PK in ${MONTH(lm.m)}: +${n(lm.n)}\n\n${n(st.keys)} keys in plain view on chain since ${st.firstMonth.slice(0, 4)}, ${n(st.satoshiEra.keys)} of them Satoshi-era.\n\nIs yours one?\n${SITE}/xposure`;
+  return { text, chars: xLength(text) };
+}
+
 /* ---------- CLI ---------- */
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, arg] = process.argv.slice(2);
@@ -549,8 +559,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const fence = '`'.repeat(Math.max(3, ...(x.text.match(/`+/g) || []).map(r => r.length + 1)));
       console.log(`### ${x.id} (${x.chars}/280)\n\n${fence}text\n${x.text}\n${fence}\n`);
     }
+  } else if (cmd === 'stat') {
+    const d = statDraft(JSON.parse(readFileSync(join(ROOT, 'data/xposure/p2pk-stats.json'), 'utf8')));
+    console.log(`## Monthly P2PK stat (${d.chars}/280)\n\n\`\`\`text\n${d.text}\n\`\`\`\n`);
   } else {
-    console.error('usage: node scripts/pqintel.mjs build [--check] | collect | cross [--from FILE] | drafts OLD.json');
+    console.error('usage: node scripts/pqintel.mjs build [--check] | collect | cross [--from FILE] | drafts OLD.json | stat');
     process.exit(2);
   }
 }
