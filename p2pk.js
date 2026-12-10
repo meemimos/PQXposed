@@ -14,6 +14,8 @@ export function h160(a) {
   const b = b58(a);
   return b && b.length === 25 && b[0] === 0 ? toHex(b.slice(1, 21)) : null;
 }
+// Satoshi's last public post was in December 2010: keys first seen before 2011 are Satoshi-era.
+export const satoshiEra = t => t < Date.UTC(2011, 0, 1);
 export const p2pkScript = k => (k.length / 2).toString(16).padStart(2, '0') + k + 'ac';
 // Esplora's /scripthash/:hash takes the plain sha256 of the script. No byte reversal
 // (that's the Electrum protocol's convention, and Esplora silently returns nothing for it).
