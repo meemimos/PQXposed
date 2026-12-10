@@ -12,7 +12,7 @@ export const P2PK_SPENT_NOTE = 'This key was paid in a pay-to-public-key (P2PK) 
 // fetch it). A legacy address that would otherwise read as Hidden is then reported as unknown.
 export async function assess(a, opts = {}) {
   const r = await classify(a);
-  if (!r || r.err) return { a, err: r ? r.err : 'Empty' };
+  if (!r || r.err) return { a, err: r ? r.err : 'Empty', ...(r && r.testnet ? { testnet: true } : {}) };
   const res = { a, r, chain: r.chain, bal: null, exposed: null, keyIn: r.st === 'hot', live: false, note: '' };
   try {
     if (r.chain === 'SOL') {

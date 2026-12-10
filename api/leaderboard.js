@@ -6,7 +6,7 @@ import { json } from './_util.js';
 import { setDataBase } from '../p2pk.js';
 export const config = { runtime: 'edge' };
 export default async function handler(req) {
-  setDataBase(new URL(req.url).origin); // known-keys shards are static files on this deployment
+  if (req?.url) setDataBase(new URL(req.url).origin); // known-keys shards are static files on this deployment
   const rows = [];
   for (let i = 0; i < WHALES.length; i += 3) {
     rows.push(...await Promise.all(WHALES.slice(i, i + 3).map(async w => {

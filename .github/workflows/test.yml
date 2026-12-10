@@ -1,22 +1,19 @@
-name: Tests
+name: P2PK tests
 on:
   pull_request:
   push: { branches: [main] }
 permissions: { contents: read }
 jobs:
-  unit:
+  p2pk-dataset:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # Offline only: no live Esplora calls in CI. Includes dataset integrity and the per-shard size budget.
-      - run: |
-          node tests/core.test.mjs
-          node tests/known-keys.test.mjs
-          node tests/p2pk.test.mjs
-          node tests/p2pk-dataset.test.mjs
+      # Unit tests run in ci.yml (npm test). This adds the P2PK dataset checks: generator, integrity,
+      # pinned height and sha256, per-shard size budget, and spot checks on known keys. Offline only.
+      - run: node tests/p2pk-dataset.test.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -50,7 +50,7 @@ $('mEthN').textContent = L.eth.n;
 const share = `${money(L.usd)} in BTC, ETH and SOL sits behind public keys already on chain. Is yours part of it?`;
 $('ogN').textContent = money(L.usd); $('ogD').textContent = fmtD(L.d);
 $('shareX').href = `https://x.com/intent/post?text=${encodeURIComponent(share)}&url=${encodeURIComponent('https://pqxposed.vercel.app/xposure')}`;
-$('copy').onclick = async () => { await navigator.clipboard.writeText('https://pqxposed.vercel.app/xposure'); $('copy').textContent = 'Copied'; };
+$('copy').onclick = async () => { await navigator.clipboard.writeText('https://pqxposed.vercel.app/xposure'); $('copy').textContent = 'Copied'; $('srStatus').textContent = 'Link copied'; };
 
 // Chart
 const series = unit => {
@@ -79,6 +79,9 @@ function draw(unit) {
     s += pts.map(p => `<circle cx="${X(p.d)}" cy="${Y(p[unit])}" r="${pts.length < 40 ? 4 : 0}" fill="${C[k]}"/>`).join('');
   }
   const svg = el; svg.innerHTML = s;
+  // The hover tooltip is mouse only, so the chart's accessible name carries the latest values.
+  const latest = S.filter(([, , pts]) => pts.length).map(([, n, pts]) => `${n} ${unit === 'pct' ? pts.at(-1).pct + '%' : money(pts.at(-1).usd)}`);
+  svg.setAttribute('aria-label', `Exposed ${unit === 'pct' ? 'share' : 'value'} per chain over time. Latest: ${latest.join(', ')}.`);
   svg.onmousemove = e => {
     const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
     const lines = S.map(([k, n, pts]) => { const p = pts.reduce((a, b) => Math.abs(X(b.d) - x) < Math.abs(X(a.d) - x) ? b : a, pts[0]); return p && `<span style="color:${C[k]}">${n} ${unit === 'pct' ? p.pct + '%' : money(p.usd)}</span> <span class="sm">${fmtD(p.d)}</span>`; }).filter(Boolean);

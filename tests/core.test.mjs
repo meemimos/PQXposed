@@ -67,6 +67,43 @@ const VECTORS = [
     st: 'safe',
   },
   {
+    name: 'BTC testnet P2WPKH (BIP-173 vector)',
+    input: 'tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx',
+    expectTestnet: true,
+  },
+  {
+    name: 'BTC testnet P2WSH (BIP-173 vector)',
+    input: 'tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7',
+    expectTestnet: true,
+  },
+  {
+    name: 'BTC testnet P2TR (BIP-350 vector)',
+    input: 'tb1pqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesf3hn0c',
+    expectTestnet: true,
+  },
+  {
+    name: 'BTC testnet P2PKH (version 0x6f, m...)',
+    input: 'mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn',
+    expectTestnet: true,
+  },
+  {
+    name: 'BTC testnet P2PKH (version 0x6f, n...)',
+    input: 'n4rZHAPGXCu8bYchjzJhK3V7VVreascJxe',
+    expectTestnet: true,
+  },
+  {
+    name: 'BTC testnet P2SH (version 0xc4, 2...)',
+    input: '2MzQwSSnBHWHqSAqtTVQ6v47XtaisrJa1Vc',
+    expectTestnet: true,
+  },
+  {
+    name: 'BTC P2WPKH upper case (BIP-173 vector, mainnet control)',
+    input: 'BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4',
+    chain: 'BTC',
+    type: 'Native SegWit (P2WPKH)',
+    st: 'cond',
+  },
+  {
     name: 'Invalid bech32 checksum',
     input: 'bc1ql49ydapnjafl5t2cp9zqpjwe6pdgmxy98859v3',
     expectErr: true,
@@ -91,7 +128,12 @@ for (const v of VECTORS) {
   let ok = false;
   let detail = '';
 
-  if (v.expectErr) {
+  if (v.expectTestnet) {
+    ok = Boolean(res && res.testnet === true && typeof res.err === 'string' && !res.chain && !res.type);
+    detail = ok
+      ? `testnet, err="${res.err}"`
+      : `expected testnet rejection, got ${JSON.stringify(res)}`;
+  } else if (v.expectErr) {
     ok = Boolean(res && typeof res.err === 'string' && res.err.length > 0 && !res.chain && !res.type);
     detail = ok
       ? `err="${res.err}"`

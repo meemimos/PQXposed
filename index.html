@@ -21,8 +21,9 @@
 <meta name="twitter:image" content="https://pqxposed.vercel.app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PQXposed","url":"https://pqxposed.vercel.app/","applicationCategory":"SecurityApplication","operatingSystem":"Any","description":"Free, open-source quantum exposure checker for Bitcoin, Ethereum and Solana addresses.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT"}</script>
 <!-- Vercel Web Analytics: cookieless, anonymous page views. Never receives addresses. -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/analytics.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/typing-init.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -34,7 +35,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="nav"><div class="pricebar" aria-label="Live prices"><div class="wrap pb-row" id="pricebar">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="pricebar" role="group" aria-label="Live prices"><div class="wrap pb-row" id="pricebar" tabindex="0">
   <span class="pb-live"><span class="dot"></span>Live</span>
   <span class="pb-i" data-c="BTC"><img class="cg" src="chains/btc.svg" alt="" width="26" height="26"><b>BTC</b><span class="pb-p">–</span><span class="pb-c">–</span></span>
   <span class="pb-i" data-c="ETH"><img class="cg" src="chains/eth.svg" alt="" width="26" height="26"><b>ETH</b><span class="pb-p">–</span><span class="pb-c">–</span></span>
@@ -42,13 +44,14 @@
   <span class="pb-src" id="pbSrc">CoinGecko</span>
 </div></div><div class="wrap nrow">
   <a class="logo" href="#top"><img class="logo-img" src="logo-white.png" alt="PQXposed" width="720" height="203"></a>
-  <div class="links"><a href="#check">Check</a><a href="#portfolio">Portfolio</a><a href="#whales">Leaderboard</a><a href="/xposure">Xposure</a><a href="#safe">Get safe</a><a href="#privacy">Privacy</a><a href="#open">Open source</a></div>
-  <a class="gh-btn" href="https://github.com/meemimos/pqxposed" target="_blank" rel="noopener" aria-label="Star PQXposed on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Star</span><b class="gh-count" data-gh="stars">–</b></a>
+  <div class="links"><a href="#check">Check</a><a href="#portfolio">Portfolio</a><a href="#whales">Leaderboard</a><a href="/xposure">Xposure</a><a href="/intel">PQIntel</a><a href="#safe">Get safe</a><a href="#privacy">Privacy</a><a href="#open">Open source</a></div>
+  <a class="gh-btn" href="https://github.com/meemimos/pqxposed" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Star</span><b class="gh-count" data-gh="stars">–</b><span class="sr">PQXposed on GitHub</span></a>
 </div></nav>
 
+<main id="main" tabindex="-1">
 <header class="hero" id="top"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="pill"><span class="dot"></span>Open source · runs in your browser · stores nothing</p>
+    <p class="prompt"><span class="ok">open-source</span><i>//</i>runs in your browser<i>//</i>stores nothing</p>
     <h1>Is your crypto already <span class="hl">Xposed</span> to quantum computers?</h1>
     <p class="hero-sub">See if your public key is on chain, and what is at risk on Q-day.</p>
     <form class="hero-search" id="hf">
@@ -57,7 +60,7 @@
       <button type="submit" class="cta">Scan address</button>
     </form>
     <div class="hero-ctas">
-      <a class="btn cta-alt" href="#portfolio">Scan portfolio <span aria-hidden="true">→</span></a>
+      <a class="btn cta-alt" href="#portfolio">Scan portfolio <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a class="btn cta-ghost" href="#open">Contribute on GitHub</a>
     </div>
     <ul class="chains-row" aria-label="Supported chains"><li><img class="cg" src="chains/btc.svg" alt="" width="26" height="26">Bitcoin</li><li><img class="cg" src="chains/eth.svg" alt="" width="26" height="26">Ethereum</li><li><img class="cg" src="chains/sol.svg" alt="" width="26" height="26">Solana</li></ul>
@@ -85,17 +88,17 @@
       <textarea id="addr" spellcheck="false" autocomplete="off" placeholder="Solana wallet, bc1…, 1…, 3…, or 0x…"></textarea>
       <div class="detect" id="detect" aria-live="polite"><span class="det-chip idle">Waiting for an address</span></div>
       <div class="keypath" id="keypath">
-        <div class="kp-node" data-k="priv"><span class="kp-ic">🔒</span><b>Private key</b><small>always secret</small></div>
+        <div class="kp-node" data-k="priv"><span class="kp-ic" aria-hidden="true">🔒</span><b>Private key</b><small>always secret</small></div>
         <div class="kp-link" data-k="l1"><span>Shor's algorithm</span></div>
-        <div class="kp-node" data-k="pub"><span class="kp-ic">🔑</span><b>Public key</b><small id="kpPub">?</small></div>
+        <div class="kp-node" data-k="pub"><span class="kp-ic" aria-hidden="true">🔑</span><b>Public key</b><small id="kpPub">?</small></div>
         <div class="kp-link" data-k="l2"><span id="kpHash">hash</span></div>
-        <div class="kp-node" data-k="addr"><span class="kp-ic">#</span><b>Address</b><small>public</small></div>
+        <div class="kp-node" data-k="addr"><span class="kp-ic" aria-hidden="true">#</span><b>Address</b><small>public</small></div>
       </div>
       <div class="row"><button type="submit" id="go" class="cta">Check exposure</button></div>
       <div class="row" id="ex"></div>
       <p class="hint">Runs in your browser. <a href="#privacy">We store nothing</a>.</p>
     </form>
-    <div class="panel" id="out" aria-live="polite"><div class="empty"><b>No address yet.</b><br>Paste one or try an example.</div></div>
+    <div class="panel" id="out" role="region" aria-label="Result" aria-live="polite"><div class="empty"><b>No address yet.</b><br>Paste one or try an example.</div></div>
   </div>
   <div class="tools" id="tools" hidden>
     <div class="panel" id="clock"></div>
@@ -104,15 +107,20 @@
   </div>
 </div></section>
 
+<section class="band" id="intel" hidden style="padding-top:0"><div class="wrap">
+  <div class="intel-head"><h2>Latest from PQIntel</h2><a href="/intel">See all <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  <div class="intel-list" id="intelList"></div>
+</div></section>
+
 <section class="band privacy" id="privacy"><div class="wrap">
   <p class="eyebrow">Zero storage</p>
   <h2 class="h-xl">We store nothing. No addresses, no cookies.</h2>
   <p class="lead">No database, no accounts, no cookies. Your browser asks the chain directly. Our relay only steps in when explorers are busy, and it keeps nothing.</p>
-  <div class="flow" aria-label="Where your address goes">
-    <div class="fl-node you"><span>💻</span><b>Your browser</b><small>runs every check</small></div>
+  <div class="flow" role="group" aria-label="Where your address goes">
+    <div class="fl-node you"><span aria-hidden="true">💻</span><b>Your browser</b><small>runs every check</small></div>
     <div class="fl-arrow ok"><span>address</span></div>
-    <div class="fl-node pub"><span>⛓</span><b>Public explorers</b><small id="flHosts">mempool.space, publicnode, blockscout</small></div>
-    <div class="fl-node gone"><span>🗄</span><b>PQXposed database</b><small>does not exist</small></div>
+    <div class="fl-node pub"><span aria-hidden="true">⛓</span><b>Public explorers</b><small id="flHosts">mempool.space, publicnode, blockscout</small></div>
+    <div class="fl-node gone"><span aria-hidden="true">🗄</span><b>PQXposed database</b><small>does not exist</small></div>
   </div>
   <div class="zeros">
     <div><b>0</b>addresses stored or logged</div>
@@ -144,9 +152,9 @@
         <div class="chips" id="chips"></div>
         <textarea id="multi" rows="3" spellcheck="false" placeholder="Paste addresses"></textarea>
       </div>
-      <div class="row"><button id="scan" class="cta">Scan portfolio</button><button type="button" class="ghost" id="pfSample">Try a sample</button><button type="button" class="ghost" id="pfClear">Clear</button></div>
-      <div class="prog" id="prog" hidden><div class="prog-bar" id="progBar"></div></div>
-      <p class="hint" id="scanMsg">Only public explorers see the addresses.</p>
+      <div class="row"><button type="button" id="scan" class="cta">Scan portfolio</button><button type="button" class="ghost" id="pfSample">Try a sample</button><button type="button" class="ghost" id="pfClear">Clear</button></div>
+      <div class="prog" id="prog" hidden aria-hidden="true"><div class="prog-bar" id="progBar"></div></div>
+      <p class="hint" id="scanMsg" role="status">Only public explorers see the addresses.</p>
     </div>
     <div class="panel pf-out" id="scanOut">
       <div class="pf-empty"><div class="score-ring" style="--p:0"><span>–</span></div><p><b>Your exposure score</b><br>Share of your value with its key on chain.</p></div>
@@ -161,10 +169,10 @@
   <div class="lb-sum" id="lbSum"></div>
   <div class="lb-bar">
     <input type="search" id="lbQ" placeholder="Search wallet or address" aria-label="Search the leaderboard">
-    <div class="seg" id="lbChain" role="group" aria-label="Chain"><button data-v="ALL" class="on">All</button><button data-v="BTC"><img class="cg" src="chains/btc.svg" alt="" width="26" height="26"> BTC</button><button data-v="ETH"><img class="cg" src="chains/eth.svg" alt="" width="26" height="26"> ETH</button><button data-v="SOL"><img class="cg" src="chains/sol.svg" alt="" width="26" height="26"> SOL</button></div>
-    <div class="seg" id="lbStatus" role="group" aria-label="Status"><button data-v="ALL" class="on">Any status</button><button data-v="X">Xposed</button><button data-v="S">Safe</button></div>
+    <div class="seg" id="lbChain" role="group" aria-label="Chain"><button type="button" data-v="ALL" class="on" aria-pressed="true">All</button><button type="button" data-v="BTC" aria-pressed="false"><img class="cg" src="chains/btc.svg" alt="" width="26" height="26"> BTC</button><button type="button" data-v="ETH" aria-pressed="false"><img class="cg" src="chains/eth.svg" alt="" width="26" height="26"> ETH</button><button type="button" data-v="SOL" aria-pressed="false"><img class="cg" src="chains/sol.svg" alt="" width="26" height="26"> SOL</button></div>
+    <div class="seg" id="lbStatus" role="group" aria-label="Status"><button type="button" data-v="ALL" class="on" aria-pressed="true">Any status</button><button type="button" data-v="X" aria-pressed="false">Xposed</button><button type="button" data-v="S" aria-pressed="false">Safe</button></div>
   </div>
-  <div class="scroll lb"><table id="wt"><thead><tr><th>#</th><th><button class="sort" data-s="name">Wallet</button></th><th>Chain</th><th>Status</th><th class="r"><button class="sort" data-s="bal">Balance</button></th><th class="r"><button class="sort on" data-s="risk">At risk ↓</button></th></tr></thead><tbody id="wb"></tbody></table></div>
+  <div class="scroll lb"><table id="wt"><caption class="sr">Biggest exposed wallets</caption><thead><tr><th scope="col">#</th><th scope="col" aria-sort="none"><button type="button" class="sort" data-s="name">Wallet</button></th><th scope="col">Chain</th><th scope="col">Status</th><th scope="col" class="r" aria-sort="none"><button type="button" class="sort" data-s="bal">Balance</button></th><th scope="col" class="r" aria-sort="descending"><button type="button" class="sort on" data-s="risk">At risk <span aria-hidden="true">↓</span></button></th></tr></thead><tbody id="wb"></tbody></table></div>
   <p class="hint lb-src" id="lbSrc">Balances read live from public chain APIs. Labels from public explorer tags. Satoshi's row is an estimate. Missing a wallet? <a href="https://github.com/meemimos/pqxposed/edit/main/data.js" target="_blank" rel="noopener">Add it in data.js</a>.</p>
 </div></section>
 
@@ -194,7 +202,7 @@
         <a class="btn cta-ghost" href="https://github.com/meemimos/pqxposed/issues/new" target="_blank" rel="noopener">Open an issue</a>
       </div>
       <div class="term"><div class="term-top"><i></i><i></i><i></i><span>run it locally</span><button type="button" class="copy" id="copyRun">Copy</button></div>
-<pre id="runCmd">git clone https://github.com/meemimos/pqxposed
+<pre id="runCmd" tabindex="0">git clone https://github.com/meemimos/pqxposed
 cd pqxposed && python3 -m http.server 8000</pre></div>
     </div>
     <div class="repo-card">
@@ -210,11 +218,12 @@ cd pqxposed && python3 -m http.server 8000</pre></div>
     </div>
   </div>
 </div></section>
+</main>
 
 <dialog class="modal" id="srcModal" aria-labelledby="srcTitle">
-  <div class="modal-head"><h3 id="srcTitle">Sources and methodology</h3><button type="button" class="modal-x" id="srcClose" aria-label="Close">×</button></div>
+  <div class="modal-head"><h3 id="srcTitle">Sources and methodology</h3><button type="button" class="modal-x" id="srcClose" aria-label="Close sources">×</button></div>
   <p>Exposure = address format (checked offline) + live chain data (has it ever spent?). Prices from CoinGecko.</p>
-  <h4>Sources</h4><ul id="sources"></ul>
+  <p>Every source we use, plus new post-quantum news, is in <a href="/intel"><b>PQIntel</b></a>. Start with the essential reads.</p>
 </dialog>
 
 <footer class="site-foot"><div class="wrap">
@@ -233,7 +242,8 @@ cd pqxposed && python3 -m http.server 8000</pre></div>
     </ul></nav>
     <nav aria-label="Resources"><h4>Resources</h4><ul>
       <li><a href="#how">How it works</a></li>
-      <li><a href="#sources" id="srcOpen">Sources and methodology</a></li>
+      <li><a href="/intel">PQIntel news and sources</a></li>
+      <li><a href="#sources" id="srcOpen" aria-haspopup="dialog">Methodology</a></li>
       <li><a href="https://github.com/meemimos/pqxposed" target="_blank" rel="noopener">Source code on GitHub</a></li>
       <li><a href="#open">Contribute</a></li>
       <li><a href="https://github.com/meemimos/pqxposed/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
@@ -248,6 +258,8 @@ cd pqxposed && python3 -m http.server 8000</pre></div>
   </div>
 </div></footer>
 
+<p id="srStatus" class="sr" role="status"></p>
 <script type="module" src="app.js"></script>
+<script type="module" src="/type.js"></script>
 </body>
 </html>
