@@ -90,8 +90,8 @@ function draw(unit) {
   };
   svg.onmouseleave = () => { $('tip').style.display = 'none'; };
 }
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+document.querySelectorAll('#unitSeg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#unitSeg button').forEach(x => x.setAttribute('aria-pressed', x === b));
   draw(b.dataset.u);
 });
 draw('pct');

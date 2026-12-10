@@ -15,6 +15,6 @@
 .xshare{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .xog{aspect-ratio:1200/630;border-radius:14px;background:radial-gradient(circle at 85% 20%,#3a0f2a,#0A0B10 60%);color:#F5F6FA;border:1px solid var(--line);padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between}
 .xog .n{font:800 clamp(36px,6vw,64px)/1 Overpass,sans-serif;color:#FF2D8A}
-#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:none;white-space:nowrap}
+#tip,.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:none;white-space:nowrap}
 @media(max-width:860px){.xh,.xshare{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
 @media(max-width:480px){.kpis{grid-template-columns:1fr}}

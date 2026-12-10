@@ -53,9 +53,10 @@ jobs:
         working-directory: target
         run: |
           mkdir -p data/p2pk && cp ../work/*.json data/p2pk/
+          node ../code/scripts/p2pk-timeline.mjs --in data/p2pk --out data/xposure/p2pk-timeline.json
           git config user.name "p2pk-dataset-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/p2pk
+          git add data/p2pk data/xposure/p2pk-timeline.json
           git diff --cached --quiet || (git commit -m "P2PK dataset to height $HEIGHT" && git push)
       - name: Continue with the next chunk
         if: steps.build.outcome == 'success' && fromJSON(env.HEIGHT) < inputs.to
