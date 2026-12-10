@@ -18,3 +18,5 @@
 #tip,.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:none;white-space:nowrap}
 @media(max-width:860px){.xh,.xshare{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
 @media(max-width:480px){.kpis{grid-template-columns:1fr}}
+.qd-kpis{margin-top:16px}
+.qd-key{margin-top:16px}.qd-key .bar div{min-width:3px}

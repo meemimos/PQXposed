@@ -74,6 +74,22 @@
   <div id="pkTip" class="tip"></div>
 </div></section>
 
+<section class="band" id="qday" style="padding-top:0"><div class="wrap panel" style="position:relative">
+  <p class="prompt">q-day-progress<i>//</i>estimates vs hardware<i>//</i><span id="qdUpd">–</span></p>
+  <h2 style="margin:0 0 4px;font-size:19px">How close is a quantum computer that can break a key?</h2>
+  <p class="sm" style="margin:0">Physical qubits estimated to break one 256-bit elliptic-curve key, against the largest superconducting chips built. Log scale.</p>
+  <div class="kpis qd-kpis">
+    <div class="kpi"><span>Qubits needed</span><b id="qdNeed">–</b><span id="qdNeedS">–</span></div>
+    <div class="kpi"><span>Largest chip</span><b id="qdChip">–</b><span id="qdChipS">–</span></div>
+    <div class="kpi"><span>Gap</span><b id="qdGap">–</b><span>more qubits needed</span></div>
+  </div>
+  <div class="lg" style="margin-top:14px"><span><i style="background:#FF2D8A"></i>Estimate (surface code)</span><span><i style="background:#8B7CFF"></i>Estimate (other codes)</span><span><i style="background:#22D3A6"></i>Largest chips</span></div>
+  <svg id="qdChart" viewBox="0 0 1180 300" style="width:100%;height:auto;display:block;margin-top:10px" role="img" aria-label="Qubit estimates against chip sizes"></svg>
+  <div id="qdTip" class="tip"></div>
+  <div class="qd-key"><div class="sm">Largest elliptic-curve key broken on quantum hardware: <b class="hotc" id="qdBits">–</b> of 256 bits</div><div class="bar" id="qdBar"></div><div class="sm" id="qdBy"></div></div>
+  <p class="sm" style="margin-top:10px">Estimates assume different hardware and run times, so they are not like for like. Bitcoin, Ethereum and Solana keys are 256 bits. <span id="qdSrc"></span></p>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>By chain</h2>
   <div class="cards">
@@ -104,6 +120,7 @@
   <ul>
     <li><b>Bitcoin:</b> Glassnode's published count of BTC whose public key is visible on chain (P2PK and Taproot outputs, plus addresses that have spent). Their data API is paid, so we add each new figure they publish. <span id="mBtc"></span></li>
     <li><b>P2PK keys:</b> every Bitcoin output paid straight to a public key, read block by block from a full node (<a href="https://github.com/meemimos/pqxposed/blob/main/scripts/p2pk-dataset.mjs">script</a>). Each key is counted once, from the first block it appeared in. Counts only: the BTC figure is Glassnode's.</li>
+    <li><b>Q-day progress:</b> published estimates of the physical qubits needed to break one 256-bit elliptic-curve key, the largest superconducting chips announced, and the largest elliptic-curve key broken on real quantum hardware. Curated by hand in <a href="/data/xposure/qday.json">qday.json</a>, one source per point.</li>
     <li><b>Ethereum:</b> the <span id="mEthN">250</span> largest accounts by balance (Blockscout). An account counts as exposed if it is a regular wallet that has sent at least one transaction. Contracts (staking deposit, bridges, WETH) have no private key, so the % is taken over wallet-held ETH only.</li>
     <li><b>Solana:</b> the largest circulating accounts (Solana RPC <code>getLargestAccounts</code>). An account counts as exposed if its address is on the Ed25519 curve, because then the address is the public key.</li>
     <li><b>USD</b> uses CoinGecko prices at snapshot time. The headline is a floor: ETH and SOL only cover the largest holders.</li>
@@ -147,6 +164,7 @@
 <p id="srStatus" class="sr" role="status"></p>
 <script type="module" src="xposure.js"></script>
 <script type="module" src="p2pk-chart.js"></script>
+<script type="module" src="qday.js"></script>
 <script type="module" src="/type.js"></script>
 </body>
 </html>

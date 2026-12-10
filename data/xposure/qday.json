@@ -1,0 +1,24 @@
+{
+  "updated": "2026-12-10",
+  "target": 256,
+  "keys": [
+    { "d": "2025-09-01", "bits": 6, "by": "Steve Tippeconnic, IBM 133-qubit machine", "src": "https://www.theblock.co/post/398792/researcher-breaks-15-bit-elliptic-curve-key-wins-1-bitcoin-bounty-project-eleven" },
+    { "d": "2026-04-24", "bits": 15, "by": "Giancarlo Lelli, Project Eleven Q-Day Prize", "src": "https://www.theblock.co/post/398792/researcher-breaks-15-bit-elliptic-curve-key-wins-1-bitcoin-bounty-project-eleven" }
+  ],
+  "estimates": [
+    { "d": "2022-01-25", "q": 13000000, "by": "Webber et al.", "note": "surface code, key in 1 day", "src": "https://decrypt.co/91255/researchers-suggest-quantum-computers-only-decade-cracking-bitcoin" },
+    { "d": "2026-03-31", "q": 500000, "by": "Google Quantum AI", "note": "surface code, key in minutes", "src": "https://quantumtimeline.org/milestones/2026-google-ecc-256-resource-estimate/" }
+  ],
+  "alt": [
+    { "d": "2026-09-08", "q": 19397, "by": "IonQ", "note": "qLDPC codes, about 26 days per key", "src": "https://thequantuminsider.com/2026/09/08/ionq-estimates-20000-qubit-machine-could-break-bitcoin-secp256k1-26-days/" }
+  ],
+  "chips": [
+    { "d": "2019-10-23", "q": 53, "by": "Google Sycamore" },
+    { "d": "2021-11-16", "q": 127, "by": "IBM Eagle" },
+    { "d": "2022-11-09", "q": 433, "by": "IBM Osprey" },
+    { "d": "2023-12-04", "q": 1121, "by": "IBM Condor" },
+    { "d": "2024-12-09", "q": 105, "by": "Google Willow" },
+    { "d": "2025-11-12", "q": 120, "by": "IBM Nighthawk" }
+  ],
+  "chipsSrc": "https://en.wikipedia.org/wiki/Superconducting_quantum_computing"
+}
