@@ -68,6 +68,7 @@ try {
     assert.match(txt, /P2PK output/);
     assert.match(txt, /pay-to-public-key \(P2PK\) output/);
     assert.match(txt, /P2PK outputs 50\.00005777 BTC/);
+    assert.match(txt, /p2pk\/\/block 1 · Jan 2009\/\/satoshi-era/);
     await p.waitForFunction(() => /Jan 2009/.test(document.getElementById('timer')?.textContent || ''));
     assert.equal(seen.filter(u => u.includes('/data/p2pk/')).length, 1, 'exactly one shard fetched');
     await p.close();

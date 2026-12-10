@@ -361,6 +361,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .prompt{font:500 14px/1.5 "Overpass Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);margin:0 0 18px;max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6ch}
 .prompt::before{content:">";color:var(--hot);font-weight:700}
 .prompt::after{content:"";display:inline-block;width:.6em;height:1em;align-self:center;background:var(--hot);animation:cur 1.05s steps(1) infinite}
+.prompt.still::after{display:none}.prompt.still{margin:6px 0 10px;font-size:13px}
+.lb-pk{margin:2px 0 0}
 .prompt i{font-style:normal;color:var(--hot);opacity:.7}.prompt .ok{color:var(--ok)}
 .hero .prompt{color:#B9BDD0}
 @keyframes cur{50%{opacity:0}}
