@@ -147,7 +147,8 @@ function card(it, { link = true, compact = false } = {}) {
 </article>`;
 }
 
-const CX_LOGO = '<span class="cx-brand">cyber<b>X</b>posed</span>';
+// cyberXposed's official logo (its assets/logo-720.png), self-hosted.
+const CX_LOGO = '<img class="cx-logo" src="/cyberxposed-logo.png" alt="cyberXposed" width="720" height="141" loading="lazy">';
 function cxCard(p) {
   return `<article class="icard icompact cx" aria-label="From cyberXposed, our sister site">
   <div class="imeta">${CX_LOGO}<time datetime="${esc(p.date)}">${fmtD(p.date)}</time></div>
