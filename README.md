@@ -24,6 +24,7 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 - **Key scanner** that detects the chain and address type as you type
 - **Portfolio scan**: up to 20 addresses, one exposure score, CSV export
 - **Blockchain Xposure** (`/xposure`): daily index of BTC, ETH and SOL value behind exposed keys, with open data in `data/xposure/`
+- **PQ readiness** (`/readiness`): sourced scoreboard of which chains, custodians and wallets have shipped post-quantum protection, with open data in `data/readiness/`
 - **PQIntel** (`/intel`): curated post-quantum news with a short take on each item, per-item permalinks and an [RSS feed](https://pqxposed.vercel.app/intel/feed.xml)
 - **Live leaderboard** of the biggest exposed exchange and whale wallets, with filters
 - **Q-day clock**, **BIP-361 freeze simulator** and **share badges**

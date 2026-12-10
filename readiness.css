@@ -1,0 +1,17 @@
+.rd-sum{display:flex;flex-wrap:wrap;gap:0 .8ch;margin-top:18px;font:500 15px/1.6 "Overpass Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.rd-sum b{font-size:22px;margin-right:.4ch}.rd-sum i{font-style:normal;color:var(--hot);opacity:.7}
+.rd-tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:34px;border:0;border-radius:0;background:transparent;color:var(--mute);font-size:14px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rd-list{display:grid;gap:14px}
+.rd-row{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
+.rd-row h3{margin:0 0 6px;font-size:20px}.rd-row p{margin:0 0 6px;max-width:none}
+.rd-kind{font:500 13px "Overpass Mono",ui-monospace,monospace;color:var(--mute)}
+.rd-st{font:700 14px/1.6 "Overpass Mono",ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em}
+.rd-gap{color:var(--mute)}.rd-gap span{font-family:"Overpass Mono",ui-monospace,monospace;color:var(--hot)}
+.rd-src{font-size:13px;color:var(--mute)}
+.rd-live{color:var(--ok)}.rd-partial{color:var(--mid)}.rd-building{color:#8B7CFF}.rd-plan{color:var(--mute)}.rd-none{color:var(--hot)}
+.rd-key{list-style:none;padding:0}.rd-key li{margin:0 0 6px}.rd-key .rd-st{display:inline-block;min-width:110px}
+.sm{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.rd-row{grid-template-columns:1fr;gap:4px}}

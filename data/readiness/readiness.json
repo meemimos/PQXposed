@@ -1,0 +1,107 @@
+{
+  "updated": "2026-12-10",
+  "statuses": {
+    "live": "Post-quantum signatures protect user funds on mainnet today.",
+    "partial": "Real, shipped work, but it leaves most users or funds exposed.",
+    "building": "Specs, code or devnets exist. Nothing protects funds on mainnet yet.",
+    "plan": "A published plan or roadmap, with no code users can run.",
+    "none": "No post-quantum plan announced."
+  },
+  "entries": [
+    {
+      "id": "algorand", "name": "Algorand", "kind": "chain", "status": "live",
+      "what": "Native Falcon-1024 accounts on mainnet since Aug 2026. Falcon-signed state proofs since 2022.",
+      "gap": "Consensus still uses classical crypto. Existing accounts must opt in.",
+      "checked": "2026-12-10",
+      "src": [
+        { "t": "Algorand: post-quantum", "url": "https://algorand.co/technology/post-quantum" },
+        { "t": "Algorand: Falcon transactions brief", "url": "https://algorand.co/blog/technical-brief-quantum-resistant-transactions-on-algorand-with-falcon-signatures" }
+      ]
+    },
+    {
+      "id": "qrl", "name": "QRL", "kind": "chain", "status": "live",
+      "what": "Mainnet has signed every transaction with hash-based XMSS since 2018.",
+      "gap": "Small chain. QRL 2.0 (ML-DSA, smart contracts) is still on testnet.",
+      "checked": "2026-12-10",
+      "src": [
+        { "t": "QRL roadmap", "url": "https://theqrl.org/roadmap" },
+        { "t": "QRL 2.0 Testnet V2", "url": "https://www.theqrl.org/press/qrl-launches-testnet-v2-for-its-postquantum-evmfriendly-blockchain/" }
+      ]
+    },
+    {
+      "id": "solana", "name": "Solana", "kind": "chain", "status": "partial", "chain": "SOL",
+      "what": "Opt-in Winternitz vault (hash-based one-time signatures) is live.",
+      "gap": "Every regular wallet address is its public key. Falcon work has no date.",
+      "checked": "2026-12-10",
+      "src": [{ "t": "Solana: quantum readiness", "url": "https://solana.com/news/quantum-readiness" }]
+    },
+    {
+      "id": "bitcoin", "name": "Bitcoin", "kind": "chain", "status": "building", "chain": "BTC",
+      "what": "BIP-360 (P2MR output type) and BIP-361 (legacy signature sunset) are drafts.",
+      "gap": "Nothing activated. P2MR only hides keys; post-quantum signatures need another BIP.",
+      "checked": "2026-12-10",
+      "src": [
+        { "t": "BIP-360", "url": "https://bips.xyz/360" },
+        { "t": "BIP-361 (Cointelegraph)", "url": "https://cointelegraph.com/news/bitcoin-devs-and-researchers-propose-freezing-quantum-vulnerable-coins-bip-361" }
+      ]
+    },
+    {
+      "id": "ethereum", "name": "Ethereum", "kind": "chain", "status": "building", "chain": "ETH",
+      "what": "EF post-quantum team runs weekly PQ devnets with 10+ clients. EIP-8141 would let accounts pick their signature scheme.",
+      "gap": "No migration path for existing wallets yet. Core targets are around 2029.",
+      "checked": "2026-12-10",
+      "src": [
+        { "t": "pq.ethereum.org", "url": "https://pq.ethereum.org/" },
+        { "t": "ethereum.org: quantum resistance", "url": "https://ethereum.org/roadmap/future-proofing/quantum-resistance/" }
+      ]
+    },
+    {
+      "id": "aptos", "name": "Aptos", "kind": "chain", "status": "building",
+      "what": "AIP-137 adds optional SLH-DSA account signatures.",
+      "gap": "Needs governance approval. Ed25519 stays the default.",
+      "checked": "2026-12-10",
+      "src": [{ "t": "Cointelegraph", "url": "https://cointelegraph.com/news/aptos-introduces-post-quantum-signatures-proposal" }]
+    },
+    {
+      "id": "cardano", "name": "Cardano", "kind": "chain", "status": "plan",
+      "what": "Phased plan: a post-quantum proof chain with Mithril, plus a proposal for PQ signature checks in Plutus.",
+      "gap": "No activation date. Wallet signatures are unchanged.",
+      "checked": "2026-12-10",
+      "src": [{ "t": "Pluang", "url": "https://pluang.com/en/news-feed/usulan-cardano-verifikasi-tanda-tangan-post-kuantum-plutus" }]
+    },
+    {
+      "id": "coinbase", "name": "Coinbase", "kind": "custody", "status": "partial", "chain": "BTC",
+      "what": "Moves custodied BTC off reused addresses from Jan 19, 2027, so keys stay hidden.",
+      "gap": "Key hygiene, not post-quantum crypto. Coins are exposed again on every spend.",
+      "checked": "2026-12-10",
+      "src": [
+        { "t": "Crypto Briefing", "url": "https://cryptobriefing.com/coinbase-aims-for-quantum-resistant-bitcoin-storage-by-january-2027/" },
+        { "t": "PQIntel", "url": "/intel/2026-12-10-coinbase-quantum-resistant-bitcoin-by-jan-2027" }
+      ]
+    },
+    {
+      "id": "trezor", "name": "Trezor Safe 7", "kind": "wallet", "status": "partial",
+      "what": "SLH-DSA protects firmware updates, boot and device checks.",
+      "gap": "Still signs your transactions with elliptic curves. Coins stay exposed until chains upgrade.",
+      "checked": "2026-12-10",
+      "src": [{ "t": "Trezor", "url": "https://trezor.io/blog/security/what-quantum-ready-crypto-security-means-and-why-it-matters" }]
+    },
+    {
+      "id": "ledger", "name": "Ledger", "kind": "wallet", "status": "none",
+      "what": "No post-quantum product announced. Its Donjon team found PQ schemes hard to fit on secure elements.",
+      "gap": "Signs with elliptic curves only.",
+      "checked": "2026-12-10",
+      "src": [{ "t": "Yellow review", "url": "https://yellow.com/research/ledger-or-trezor-best-cold-wallet" }]
+    },
+    {
+      "id": "chainlink", "name": "Chainlink", "kind": "infra", "status": "plan",
+      "what": "Published a post-quantum security roadmap for DeFi.",
+      "gap": "Roadmap only. DeFi users still sign with elliptic-curve keys.",
+      "checked": "2026-12-10",
+      "src": [
+        { "t": "Chainlink", "url": "https://chain.link/blog/post-quantum-security" },
+        { "t": "PQIntel", "url": "/intel/2026-12-07-chainlink-pq-roadmap" }
+      ]
+    }
+  ]
+}
