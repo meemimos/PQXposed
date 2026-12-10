@@ -4,12 +4,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { normalise, hashesOf, sha256 } from '../scripts/p2pk-lib.mjs';
 
-// Per-shard size budget (bytes, uncompressed JSON). Provisional until the first full build reports
-// its real maxShardBytes; then pin this to roughly 1.25x that figure.
-export const SHARD_BUDGET = 1_500_000;
+// Per-shard size budget (bytes, uncompressed JSON).
+export const SHARD_BUDGET = 432_000; // ~1.25x the first full build's maxShardBytes (345,202 at height 979,397)
 // The height the committed data/p2pk/ must be built to. Set it with the first full build and on each refresh,
 // so a half-built chunk (from --max-seconds) can't pass.
-export const PINNED_HEIGHT = null;
+export const PINNED_HEIGHT = 979397;
 
 export function checkDataset(dir, expectHeight) {
   const man = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));

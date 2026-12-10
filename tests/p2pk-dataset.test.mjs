@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startFakeCore } from './fixtures/fake-core-rpc.mjs';
-import { TIP } from './fixtures/p2pk-blocks.mjs';
+import { TIP, KEYS, TIME } from './fixtures/p2pk-blocks.mjs';
 import { checkDataset, PINNED_HEIGHT } from './p2pk-integrity.mjs';
 import { normalise, hashesOf } from '../scripts/p2pk-lib.mjs';
 
@@ -69,5 +69,20 @@ await t('committed data/p2pk dataset exists and passes integrity checks', () => 
   assert.ok(existsSync('data/p2pk/manifest.json'), 'data/p2pk is not built yet: run scripts/p2pk-dataset.mjs against a full node');
   assert.ok(Number.isInteger(PINNED_HEIGHT), 'set PINNED_HEIGHT in tests/p2pk-integrity.mjs to the build height');
   checkDataset('data/p2pk', PINNED_HEIGHT);
+});
+// Spot checks on the real data: known keys are present under both hash160s with the right first height.
+await t('real dataset has genesis, block 1, block 9 and the block 170 (Hal) key at their first heights', () => {
+  const look = h => JSON.parse(readFileSync(`data/p2pk/${h.slice(0, 2)}.json`))[h];
+  for (const [name, h] of [['genesis', 0], ['b1', 1], ['b2', 2], ['b9', 9], ['hal', 170]]) {
+    for (const h160 of hashesOf(normalise(KEYS[name]))) {
+      const e = look(h160);
+      assert.ok(e, `${name} ${h160} present`);
+      assert.ok(e[0].includes(KEYS[name]), `${name} key matches`);
+      assert.equal(e[1], h, `${name} first seen at ${h}`);
+      assert.equal(e[2], TIME[h], `${name} block time`);
+    }
+  }
+  assert.equal(look('119b098e2e980a229e139a9ed01a469e518e6f26')[1], 1);
+  assert.equal(look('f4d294debc9799f1b6e0d15cd696b207ce6df0f9')[1], 1);
 });
 console.log(`\nSummary: ${n} passed.`);
