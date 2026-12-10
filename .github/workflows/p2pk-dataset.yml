@@ -1,71 +1,126 @@
 name: P2PK known-keys dataset
-# Builds data/p2pk/ from a Bitcoin Core RPC endpoint (your own node, or a hosted full node such as
-# Chainstack's free plan). Long builds run in chunks: each job works for up to 5.5 h, keeps its progress
-# in the Actions cache, and dispatches the next chunk. Only the finished dataset is committed, to
-# TARGET_BRANCH below, for review.
+# Extends data/p2pk/ from a Bitcoin Core RPC endpoint (your own node, or a hosted full node such as
+# Chainstack's free plan). Monthly, it builds from the committed height + 1 up to the node's tip minus
+# CONFIRMATIONS, so no block is fetched twice and a shallow reorg can't land in the data. It then updates
+# the pinned height and the timeline, checks the result, pushes branch p2pk/refresh-<height> and opens a
+# PR for review. Long builds run in chunks: each job works for up to 5.5 h, keeps its progress in the
+# Actions cache, and dispatches the next chunk with the same height and branch.
 #
-# Safety: the generator always runs from this workflow's own ref (the default branch). The target
-# branch is only read as data (its data/p2pk/*.json), so no branch code runs with the RPC secret.
-# Needs repo secret BITCOIN_RPC_URL (full, unpruned mainnet node; the URL may include the API key).
+# Safety: the generator and checks always run from this workflow's own ref (the default branch). The
+# target branch is only read as data, so no branch code runs with the RPC secret.
+# Needs repo secret BITCOIN_RPC_URL (full, unpruned mainnet node; the URL may include the API key), and
+# Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" for the PR.
 on:
+  schedule: [{ cron: '0 6 1 * *' }] # 06:00 UTC on the 1st of each month
   workflow_dispatch:
     inputs:
-      to: { description: 'Pinned block height to build up to', required: true, type: number }
-permissions: { contents: write, actions: write }
+      to: { description: 'Block height to build up to (blank: tip minus confirmations)', required: false, type: string }
+      branch: { description: 'Branch to commit to (blank: p2pk/refresh-<height>, made from main)', required: false, type: string }
+permissions: { contents: write, actions: write, pull-requests: write, issues: write }
 concurrency: p2pk-dataset
 env:
-  TARGET_BRANCH: claude/project-thread-elw0kp-p2pk # change for each refresh
+  CONFIRMATIONS: 6
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - name: Check input
-        env: { TO: '${{ inputs.to }}' }
-        run: '[[ "$TO" =~ ^[0-9]+$ ]] || { echo "to must be a block height"; exit 1; }'
       - uses: actions/checkout@v4
         with: { path: code, persist-credentials: false }
-      - uses: actions/checkout@v4
-        with: { ref: '${{ env.TARGET_BRANCH }}', path: target }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Pick height and branch
+        env:
+          BITCOIN_RPC_URL: ${{ secrets.BITCOIN_RPC_URL }}
+          IN_TO: ${{ inputs.to }}
+          IN_BRANCH: ${{ inputs.branch }}
+        run: |
+          TO="$IN_TO"
+          [ -n "$TO" ] || TO=$(node code/scripts/p2pk-dataset.mjs --tip --confirmations "$CONFIRMATIONS")
+          [[ "$TO" =~ ^[0-9]+$ ]] || { echo "to must be a block height, got '$TO'"; exit 1; }
+          BRANCH="${IN_BRANCH:-p2pk/refresh-$TO}"
+          [[ "$BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "bad branch name"; exit 1; }
+          PINNED=$(node -p "require('./code/data/p2pk/manifest.json').height")
+          echo "TO=$TO" >> "$GITHUB_ENV"; echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          if [ "$TO" -le "$PINNED" ]; then echo "Nothing to do: main is at $PINNED, target $TO."; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+          echo "Building $((PINNED + 1))..$TO onto $BRANCH"
+      - name: Check out the target branch (or main, for a new refresh)
+        if: env.SKIP != '1'
+        run: |
+          git ls-remote --exit-code --heads "https://x-access-token:$GH_TOKEN@github.com/$REPO" "$BRANCH" >/dev/null && REF="$BRANCH" || REF="$DEFAULT"
+          git clone --quiet --depth 1 --branch "$REF" "https://x-access-token:$GH_TOKEN@github.com/$REPO" target
+          git -C target checkout -B "$BRANCH"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
       - name: Restore progress
+        if: env.SKIP != '1'
         uses: actions/cache/restore@v4
-        with: { path: work, key: 'p2pk-${{ inputs.to }}-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'p2pk-${{ inputs.to }}-' }
+        with: { path: work, key: 'p2pk-${{ env.TO }}-${{ github.run_id }}-${{ github.run_attempt }}', restore-keys: 'p2pk-${{ env.TO }}-' }
       - name: Start from the committed dataset (incremental refresh)
+        if: env.SKIP != '1'
         run: |
           mkdir -p work
           if [ ! -f work/manifest.json ] && [ -f target/data/p2pk/manifest.json ]; then cp target/data/p2pk/*.json work/; fi
       - name: Build (up to 5.5 h of work)
         id: build
+        if: env.SKIP != '1'
         continue-on-error: true
         run: node code/scripts/p2pk-dataset.mjs --out work --to "$TO" --max-seconds 19800 --concurrency 4
         env:
           BITCOIN_RPC_URL: ${{ secrets.BITCOIN_RPC_URL }}
-          TO: ${{ inputs.to }}
       - name: Save progress
+        if: env.SKIP != '1'
         uses: actions/cache/save@v4
-        with: { path: work, key: 'p2pk-${{ inputs.to }}-${{ github.run_id }}-${{ github.run_attempt }}' }
+        with: { path: work, key: 'p2pk-${{ env.TO }}-${{ github.run_id }}-${{ github.run_attempt }}' }
       - name: Check height
+        if: env.SKIP != '1'
         run: echo "HEIGHT=$(node -p "require('./work/manifest.json').height" 2>/dev/null || echo -1)" >> "$GITHUB_ENV"
-      - name: Commit the finished dataset
-        if: fromJSON(env.HEIGHT) == inputs.to
+      - name: Commit the finished dataset, pin and timeline
+        id: commit
+        if: env.SKIP != '1' && env.HEIGHT == env.TO
         working-directory: target
         run: |
           mkdir -p data/p2pk && cp ../work/*.json data/p2pk/
           node ../code/scripts/p2pk-timeline.mjs --in data/p2pk --out data/xposure/p2pk-timeline.json
+          sed -i -E "s/^export const PINNED_HEIGHT = [0-9]+;/export const PINNED_HEIGHT = $TO;/" tests/p2pk-integrity.mjs
+          grep -q "PINNED_HEIGHT = $TO;" tests/p2pk-integrity.mjs
+          # Integrity (pinned height, sha256, size budget, every key) with main's checker, on this data.
+          node --input-type=module -e "import { checkDataset } from '$GITHUB_WORKSPACE/code/tests/p2pk-integrity.mjs'; checkDataset('data/p2pk', $TO); console.log('integrity ok')"
           git config user.name "p2pk-dataset-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/p2pk data/xposure/p2pk-timeline.json
-          git diff --cached --quiet || (git commit -m "P2PK dataset to height $HEIGHT" && git push)
+          git add data/p2pk data/xposure/p2pk-timeline.json tests/p2pk-integrity.mjs
+          git diff --cached --quiet || git commit -m "P2PK dataset to height $TO"
+          git push origin "$BRANCH"
+      - name: Open the pull request
+        if: steps.commit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          OLD=$(node -p "require('./code/data/p2pk/manifest.json').height")
+          KEYS_OLD=$(node -p "require('./code/data/p2pk/manifest.json').keys")
+          KEYS_NEW=$(node -p "require('./work/manifest.json').keys")
+          if [ "$(gh api "repos/$REPO/pulls?head=$OWNER:$BRANCH&state=open" --jq length)" != "0" ]; then echo "PR already open"; exit 0; fi
+          BODY="Monthly P2PK dataset refresh: blocks $((OLD + 1)) to $TO (node tip minus $CONFIRMATIONS confirmations).
+
+          - Keys: $KEYS_OLD → $KEYS_NEW
+          - Updated: \`data/p2pk/\`, \`data/xposure/p2pk-timeline.json\`, \`PINNED_HEIGHT\` in \`tests/p2pk-integrity.mjs\`
+          - Integrity check passed in the build. A push by the Action doesn't start CI: re-run the checks, and spot-check \`manifest.blockHash\` against a second source before merging."
+          N=$(gh api "repos/$REPO/pulls" -f title="P2PK dataset to height $TO" -f head="$BRANCH" -f base="$DEFAULT" -f body="$BODY" --jq .number)
+          gh api -X PATCH "repos/$REPO/pulls/$N" -f title="PQX$N - Extend P2PK dataset to height $TO" >/dev/null
+          gh api "repos/$REPO/issues/$N/assignees" -f "assignees[]=$OWNER" >/dev/null || true
+          echo "Opened https://github.com/$REPO/pull/$N"
       - name: Continue with the next chunk
-        if: steps.build.outcome == 'success' && fromJSON(env.HEIGHT) < inputs.to
-        run: gh workflow run p2pk-dataset.yml --repo "$REPO" --ref "$REF" -f to="$TO"
+        if: env.SKIP != '1' && steps.build.outcome == 'success' && fromJSON(env.HEIGHT) < fromJSON(env.TO)
+        run: gh workflow run p2pk-dataset.yml --repo "$REPO" --ref "$REF" -f to="$TO" -f branch="$BRANCH"
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           REF: ${{ github.ref_name }}
-          TO: ${{ inputs.to }}
       - name: Fail if the node errored (rerun to resume from the saved progress)
-        if: steps.build.outcome != 'success'
+        if: env.SKIP != '1' && steps.build.outcome != 'success'
         run: exit 1
