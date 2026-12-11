@@ -2,6 +2,7 @@ import { classify } from './core.js';
 import * as api from './api.js';
 import { assess } from './assess.js';
 import { satoshiEra } from './p2pk.js';
+import { shareLabel, ringFill } from './portfolio.js';
 import { SNAPSHOT_PRICES, STATS, WHALES, QDAY_MARKS, PLAYBOOK } from './data.js';
 
 const $ = id => document.getElementById(id);
@@ -261,20 +262,21 @@ function drawScan() {
   const ok = pfRows.filter(r => !r.err);
   const exp = ok.filter(r => r.exposed).reduce((s, r) => s + usdOf(r), 0);
   const safe = ok.filter(r => r.exposed === false).reduce((s, r) => s + usdOf(r), 0);
-  const total = exp + safe, pct = total ? Math.round(exp / total * 100) : (ok.some(r => r.exposed) ? 100 : 0);
-  const by = ['BTC', 'ETH', 'SOL'].map(c => { const rs = ok.filter(r => r.chain === c); return { c, x: rs.filter(r => r.exposed).reduce((s, r) => s + usdOf(r), 0), s: rs.filter(r => r.exposed === false).reduce((s, r) => s + usdOf(r), 0), n: rs.length }; }).filter(b => b.n);
+  const total = exp + safe, anyX = ok.some(r => r.exposed);
+  const pct = total ? shareLabel(exp, total) : anyX ? '100%' : '0%', fill = total ? ringFill(exp, safe) : anyX ? 100 : 0;
+  const by = ['BTC', 'ETH', 'SOL'].map(c => { const rs = ok.filter(r => r.chain === c); return { c, x: rs.filter(r => r.exposed).reduce((s, r) => s + usdOf(r), 0), s: rs.filter(r => r.exposed === false).reduce((s, r) => s + usdOf(r), 0), n: rs.length, known: rs.some(r => r.bal != null) }; }).filter(b => b.n);
   const max = Math.max(1, ...by.map(b => b.x + b.s));
   const n = { all: pfRows.length, x: ok.filter(r => r.exposed).length, s: ok.filter(r => r.exposed === false).length, e: pfRows.filter(r => r.err || r.exposed == null).length };
   const shown = pfRows.filter(r => pfTab === 'all' || (pfTab === 'x' ? !r.err && r.exposed : pfTab === 's' ? !r.err && r.exposed === false : r.err || r.exposed == null));
-  $('scanOut').innerHTML = `<div class="pf-top"><div class="score-ring" style="--p:${pct}" role="img" aria-label="${pct}% exposed"><span>${pct}%</span></div>
-    <div class="kpis"><div class="hot"><b>${money(exp)}</b>Xposed</div><div><b>${money(safe)}</b>hidden or keyless</div><div><b>${money(total)}</b>total scanned</div></div></div>
-  ${by.length ? `<div class="bychain">${by.map(b => `<div class="bc-row"><span>${cg(b.c)} ${b.n} addr</span><div class="bc-track" style="width:${Math.max(4, (b.x + b.s) / max * 100)}%"><div class="bc-x" style="flex:${b.x || 0}"></div><div class="bc-s" style="flex:${b.s || 0}"></div></div><span class="r">${money(b.x)}</span></div>`).join('')}
+  $('scanOut').innerHTML = `<div class="pf-top"><div class="score-ring${pct.length > 4 ? ' long' : ''}" style="--p:${fill}" role="img" aria-label="${pct} of value exposed"><span>${pct}</span></div>
+    <div class="kpis"><div class="hot"><b>${money(exp)}</b>Xposed${total ? ` (${shareLabel(exp, total)})` : ''}</div><div><b>${money(safe)}</b>hidden or keyless${total ? ` (${shareLabel(safe, total)})` : ''}</div><div><b>${money(total)}</b>total scanned</div></div></div>
+  ${by.length ? `<div class="bychain">${by.map(b => `<div class="bc-row"><span>${cg(b.c)} ${b.n} addr</span>${b.x + b.s ? `<div class="bc-track" style="width:${Math.max(4, (b.x + b.s) / max * 100)}%"><div class="bc-x" style="flex:${b.x}${b.x ? ';min-width:4px' : ''}"></div><div class="bc-s" style="flex:${b.s}"></div></div>` : `<small class="bc-none">${b.known ? 'no balance' : 'balance unknown'}</small>`}<span class="r"><b class="${b.x ? 'hotc' : ''}">${money(b.x)}</b>${b.s ? `<small>of ${money(b.x + b.s)}</small>` : ''}</span></div>`).join('')}
     <div class="legend-dots"><span><i style="background:var(--hot)"></i>Xposed value</span><span><i style="background:var(--ok)"></i>Hidden or keyless</span></div></div>` : ''}
   <div class="tabs"><div class="seg" id="pfTabs" role="group" aria-label="Filter results">${[['all', 'All'], ['x', 'Xposed'], ['s', 'Safe'], ['e', 'Unknown']].map(([k, t]) => `<button type="button" data-v="${k}" class="${pfTab === k ? 'on' : ''}" aria-pressed="${pfTab === k}">${t} ${n[k]}</button>`).join('')}</div>
     <button type="button" class="ghost" id="pfCsv">Export CSV</button>${pfRows.some(r => r.busy || (!r.err && r.exposed == null)) ? '<button type="button" class="ghost" id="pfRetry">Retry failed lookups</button>' : ''}</div>
   <div class="res-list">${shown.map(r => r.err
     ? `<div class="res"><span aria-hidden="true">⚠</span><div><span class="mono">${esc(short(r.a))}</span><small class="err">${esc(r.err)}</small></div></div>`
-    : `<div class="res">${cg(r.chain)}<div><a class="mono" href="${esc(EXPLORER[r.chain](r.a))}" target="_blank" rel="noopener">${esc(short(r.a))}</a><small>${esc(r.r.type)}</small></div>${pill(r)}<div class="amt ${r.exposed ? 'hotc' : ''}">${r.exposed ? money(usdOf(r)) : '$0'}<small>${r.bal == null ? '–' : num(r.bal, 4) + ' ' + r.chain}</small></div></div>`).join('')}</div>`;
+    : `<div class="res">${cg(r.chain)}<div><a class="mono" href="${esc(EXPLORER[r.chain](r.a))}" target="_blank" rel="noopener">${esc(short(r.a))}</a><small>${esc(r.r.type)}</small></div>${pill(r)}<div class="amt ${r.exposed ? 'hotc' : ''}">${r.exposed ? (r.bal == null ? '–' : money(usdOf(r))) : '$0'}<small>${r.bal == null ? '–' : num(r.bal, 4) + ' ' + r.chain}</small></div></div>`).join('')}</div>`;
   if ($('pfRetry')) $('pfRetry').onclick = async () => {
     $('pfRetry').disabled = true;
     for (let i = 0; i < pfRows.length; i++) if (pfRows[i].busy || (!pfRows[i].err && pfRows[i].exposed == null)) { pfRows[i] = await assess(pfRows[i].a); await sleep(400); }
