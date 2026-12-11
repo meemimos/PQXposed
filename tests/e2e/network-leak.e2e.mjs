@@ -19,6 +19,7 @@ export const XPUB = {
   warn: '#xpubWarn',     // role=alert, shown for rejected input (xprv, bad checksum)
   msg: '#xpubMsg',       // status line
   out: 'ol#xpubOut',     // list of previewed addresses
+  type: '#xpubType',     // Address type select, used only if it is on the page
 };
 // Hosts a TYPED address may be sent to. Derived addresses get no such allowance: see the xpub tests.
 const LOOKUP_HOSTS = ['mempool.space', 'blockstream.info', 'ethereum-rpc.publicnode.com', 'eth.llamarpc.com', 'cloudflare-eth.com', 'eth.blockscout.com', 'solana-rpc.publicnode.com', 'api.mainnet-beta.solana.com'];
@@ -85,13 +86,18 @@ for (const [flow, run] of Object.entries(FLOWS)) {
 
 /* ---------- xpub input: the Architect's feature ---------- */
 
+// type: value for the Address type select (#xpubType), undefined leaves it on Auto.
+// shows: the script formats the preview must list, as keys of the fixture rows. A plain xpub on Auto
+// previews all three single-signature formats, so the test proves each of them was derived and checked.
 const XPUB_CASES = [
-  ['BIP-84 zpub', BIP84, BIP84.zpub],
-  ['BIP-84 xpub (same key)', BIP84, BIP84.xpub],
-  ['BIP-84 ypub (same key)', BIP84, BIP84.ypub],
-  ['BIP-86 xpub', BIP86, BIP86.xpub],
+  ['BIP-84 zpub', BIP84, BIP84.zpub, undefined, ['p2wpkh']],
+  ['BIP-84 ypub (same key)', BIP84, BIP84.ypub, undefined, ['p2sh']],
+  ['BIP-84 xpub (same key)', BIP84, BIP84.xpub, undefined, ['p2pkh', 'p2sh', 'p2wpkh']],
+  ['BIP-84 xpub, Address type set to all three', BIP84, BIP84.xpub, 'all', ['p2pkh', 'p2sh', 'p2wpkh']],
+  ['BIP-84 zpub, Address type set to legacy', BIP84, BIP84.zpub, 'p2pkh', ['p2pkh']],
+  ['BIP-86 xpub', BIP86, BIP86.xpub, undefined, ['p2pkh', 'p2sh', 'p2wpkh']],
 ];
-for (const [name, fixture, key] of XPUB_CASES) {
+for (const [name, fixture, key, type, shows] of XPUB_CASES) {
   test(`xpub input (${name}): neither the key nor any derived address leaves the page`, { timeout: 90000 }, async t => {
     const s = await session({ mode: 'strict', secrets: asSecrets(secretsOf(fixture)) });
     try {
@@ -101,11 +107,18 @@ for (const [name, fixture, key] of XPUB_CASES) {
         return;
       }
       await s.page.fill(XPUB.input, key);
+      if (type !== undefined && await s.page.locator(XPUB.type).count()) await s.page.selectOption(XPUB.type, type);
       if (await s.page.locator(XPUB.go).count()) await s.page.click(XPUB.go); else await s.page.press(XPUB.input, 'Enter');
       await settle(s.page);
       // not vacuous: the key was accepted and addresses were previewed, so derivation really ran
       assert.equal(await s.page.locator(XPUB.warn).isVisible().catch(() => false), false, 'the fixture key was rejected');
-      assert.ok(await s.page.locator(`${XPUB.out} > li`).count() > 0, `${XPUB.out} is empty, nothing was derived`);
+      const shown = await s.page.locator(`${XPUB.out} > li`).allTextContents();
+      assert.ok(shown.length > 0, `${XPUB.out} is empty, nothing was derived`);
+      // every format the preview is expected to list really appears, with the fixture addresses
+      for (const fmt of shows) {
+        const want = [...fixture.receive, ...fixture.change].map(r => r[fmt]).filter(Boolean);
+        assert.ok(want.length && want.some(a => shown.some(text => text.includes(a))), `${XPUB.out} lists no ${fmt} address from the fixture`);
+      }
       await expectClean(s, `${name}: key or derived address leaked`);
     } finally { await s.context.close(); }
   });

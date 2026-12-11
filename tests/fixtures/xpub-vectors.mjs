@@ -5,7 +5,8 @@
 //          the BIP-84 test vectors. xpub and ypub are the same key with other version bytes,
 //          and the p2pkh and p2sh lists are the same child keys in the other script formats,
 //          so a leak in any encoding of the key is caught.
-//   bip86: m/86'/0'/0' account key. receive[0].p2tr matches the BIP-86 test vector.
+//   bip86: m/86'/0'/0' account key. receive[0].p2tr matches the BIP-86 test vector. The p2pkh, p2sh
+//          and p2wpkh lists are the same child keys in the single-signature formats, which a plain xpub also previews.
 // Values are generated with a reference library, not by the code under test.
 export const BIP84 = {
   "zpub": "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs",
@@ -71,36 +72,66 @@ export const BIP86 = {
   "xpub": "xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ",
   "receive": [
     {
-      "p2tr": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr"
+      "p2tr": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+      "p2pkh": "1NsJS4DAHLcegD63trZurmkLm23TRAujXd",
+      "p2sh": "39oRj36VbCJdky8wsPCT5FMQNRUUekuoUr",
+      "p2wpkh": "bc1qalwlmdxd2ggue4290ekzxl9tetg56neexr6amw"
     },
     {
-      "p2tr": "bc1p4qhjn9zdvkux4e44uhx8tc55attvtyu358kutcqkudyccelu0was9fqzwh"
+      "p2tr": "bc1p4qhjn9zdvkux4e44uhx8tc55attvtyu358kutcqkudyccelu0was9fqzwh",
+      "p2pkh": "14BsRPbmx8geebmp9RxyzHbvR3cYe6CY6T",
+      "p2sh": "35W64X84EWyx2rnyRwH4nTFGszpRKyqDsy",
+      "p2wpkh": "bc1qytm2qwnmv7lys5w6gpfxfzydwpwey5dy4zw9v6"
     },
     {
-      "p2tr": "bc1p0d0rhyynq0awa9m8cqrcr8f5nxqx3aw29w4ru5u9my3h0sfygnzs9khxz8"
+      "p2tr": "bc1p0d0rhyynq0awa9m8cqrcr8f5nxqx3aw29w4ru5u9my3h0sfygnzs9khxz8",
+      "p2pkh": "1Dxa7UaxBsJ6DCxt4ELrXab5ZtsY2DXTZi",
+      "p2sh": "3G3K6gso31bGeQ7SrxVMJ7PwMRVQSUzQm6",
+      "p2wpkh": "bc1q3cjqwz6gvaq7u3cwuueeg370cpratsyg8qpke2"
     },
     {
-      "p2tr": "bc1py0vryk8aqusz65yzuudypggvswzkcpwtau8q0sjm0stctwup0xlqkkxler"
+      "p2tr": "bc1py0vryk8aqusz65yzuudypggvswzkcpwtau8q0sjm0stctwup0xlqkkxler",
+      "p2pkh": "1KSpaBeexuTVVy4kNQqwS1u7rsvpDfyyTv",
+      "p2sh": "3A63qxdbidEuHhoZVtn6tpmVG8DuUqG3jW",
+      "p2wpkh": "bc1qef29l455d8erlyng8vum68wwxq0uv9dy9hx292"
     },
     {
-      "p2tr": "bc1pjpp8nwqvhkx6kdna6vpujdqglvz2304twfd308ve5ppyxpmcjufs7k6xyr"
+      "p2tr": "bc1pjpp8nwqvhkx6kdna6vpujdqglvz2304twfd308ve5ppyxpmcjufs7k6xyr",
+      "p2pkh": "1FEPM895j95ny2y1MSPXdj3PxoS1XwmEiB",
+      "p2sh": "386HVHXTJx7BQKpvYuynW7Ax7WqjH8PeLW",
+      "p2wpkh": "bc1qnsva9gg4mhqz75ljzjlls27t6a6xvahzj3u3wh"
     }
   ],
   "change": [
     {
-      "p2tr": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+      "p2tr": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7",
+      "p2pkh": "1MB494PTr8HLyDdVB265D4PV6tzAQVnGft",
+      "p2sh": "31iWotSmU4Z3icXcid7eqc1RR6R76wC2PN",
+      "p2wpkh": "bc1qm4y5h28kytu6uftd94vtcjppffk5sx0hgat2c5"
     },
     {
-      "p2tr": "bc1ptdg60grjk9t3qqcqczp4tlyy3z47yrx9nhlrjsmw36q5a72lhdrs9f00nj"
+      "p2tr": "bc1ptdg60grjk9t3qqcqczp4tlyy3z47yrx9nhlrjsmw36q5a72lhdrs9f00nj",
+      "p2pkh": "1J5sA9z2E7c9RVact4LxXWsAsAV4Ng7Q6K",
+      "p2sh": "3B3ewQRiBwJchbLBZEurQkNdv3tMJJTMHU",
+      "p2wpkh": "bc1qhdj6hlgvmajvvj94frph396hp7246mmlnjs74h"
     },
     {
-      "p2tr": "bc1pgcwgsu8naxp7xlp5p7ufzs7emtfza2las7r2e7krzjhe5qj5xz2q88kmk5"
+      "p2tr": "bc1pgcwgsu8naxp7xlp5p7ufzs7emtfza2las7r2e7krzjhe5qj5xz2q88kmk5",
+      "p2pkh": "1QApPPv8gT3mA98vKFExPdsdFQ6ueVZjry",
+      "p2sh": "3Fy6Tnjb2T8MVq1ZsvnrFJhwwCPWirWZBm",
+      "p2wpkh": "bc1qlcnrznlsd4fjlrpwz84hecdwwdmljs8hmuflfr"
     },
     {
-      "p2tr": "bc1pmfz8mvmmqhlw58hmfa6h6au0ulglhjhzzj2628kn95eqtc20rp6s28077a"
+      "p2tr": "bc1pmfz8mvmmqhlw58hmfa6h6au0ulglhjhzzj2628kn95eqtc20rp6s28077a",
+      "p2pkh": "1GRXuMHRWczQUQjAyANANhEuceFUyVsDgQ",
+      "p2sh": "3MisKBDvL28xhauN3hbJavWPG7rsSesCJ1",
+      "p2wpkh": "bc1q4yk65ll6nkeh9q95z3n0lh6cpg05cjdkxpkfwn"
     },
     {
-      "p2tr": "bc1p7j0q2qrex3pm4hat5lwyjez8tf3jwq0rxdexxted37ddzhck492qas3wav"
+      "p2tr": "bc1p7j0q2qrex3pm4hat5lwyjez8tf3jwq0rxdexxted37ddzhck492qas3wav",
+      "p2pkh": "1XHaDFVfimSSUvHtJcE2yuRSxh1GNXSZJ",
+      "p2sh": "38wDwRNZj9YQWUHEt9VvE4R2sgYKc1qutj",
+      "p2wpkh": "bc1qqka9q8kpkfgwgj334dg7fahgu05pdp2qjk5d8a"
     }
   ]
 };
