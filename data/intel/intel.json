@@ -274,5 +274,324 @@
       "Customers need do nothing. Bitcoin itself still needs a protocol upgrade to be quantum safe."
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-06-in-place-account-migration-leaves-ecdsa-authority-alive",
+    "title": "In-place account migration leaves ECDSA authority alive in tokens, Seaport and Safe: a behavioral census",
+    "url": "https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358",
+    "source": "Ethereum Research",
+    "date": "2026-12-06",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-making-bitcoin-and-elliptic-curve-assets-quantum-safe",
+    "title": "Making Bitcoin and Elliptic-Curve Assets Quantum-Safe: A Comprehensive Migration Roadmap",
+    "url": "https://delvingbitcoin.org/t/making-bitcoin-and-elliptic-curve-assets-quantum-safe-a-comprehensive-migration-roadmap/3266",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-06",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-discussion-a-pre-announced-opt-in-chain-split",
+    "title": "[Discussion] A pre-announced, opt-in chain split as the endgame for quantum-vulnerable legacy outputs",
+    "url": "https://delvingbitcoin.org/t/discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs/3265",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-06",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-05-a-standalone-slh-dsa-verifier-and-a-dormant",
+    "title": "A standalone SLH-DSA verifier and a dormant post-quantum reserve for Ethereum accounts",
+    "url": "https://ethresear.ch/t/a-standalone-slh-dsa-verifier-and-a-dormant-post-quantum-reserve-for-ethereum-accounts/26347",
+    "source": "Ethereum Research",
+    "date": "2026-12-05",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-back-of-the-clanker-math-attacking-eec-takes",
+    "title": "Back of the Clanker Math: Attacking EEC takes how long and costs how much?",
+    "url": "https://delvingbitcoin.org/t/back-of-the-clanker-math-attacking-eec-takes-how-long-and-costs-how-much/3508",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-10",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-distributed-validator-middlewares-and-post-quantum-signatures",
+    "title": "Distributed validator middlewares and post-quantum signatures",
+    "url": "https://ethresear.ch/t/distributed-validator-middlewares-and-post-quantum-signatures/26391",
+    "source": "Ethereum Research",
+    "date": "2026-12-10",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-identifying-nodes-with-post-quantum-keys",
+    "title": "Identifying nodes with post-quantum keys",
+    "url": "https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386",
+    "source": "Ethereum Research",
+    "date": "2026-12-09",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-07-pqop-preserving-historical-bitcoin-ownership-through-confidential-pre",
+    "title": "PQOP: Preserving Historical Bitcoin Ownership Through Confidential Pre-Quantum Commitments",
+    "url": "https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-07",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-post-quantum-succession-for-outputs-that-cannot-migrate",
+    "title": "Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff",
+    "url": "https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-06",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-binding-a-one-time-stealth-address-to-a",
+    "title": "Binding a one-time stealth address to a pre-registered PQ commitment: two constructions, and what an SLH-DSA backup path costs on a 7702 delegate",
+    "url": "https://ethresear.ch/t/binding-a-one-time-stealth-address-to-a-pre-registered-pq-commitment-two-constructions-and-what-an-slh-dsa-backup-path-costs-on-a-7702-delegate/26353",
+    "source": "Ethereum Research",
+    "date": "2026-12-06",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-05-state-of-stealth-payment-readiness-across-22-ethereum",
+    "title": "State of stealth payment readiness across 22 Ethereum wallets",
+    "url": "https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345",
+    "source": "Ethereum Research",
+    "date": "2026-12-05",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-04-post-quantum-stealth-payments-after-glamsterdam-measured-erc",
+    "title": "Post-quantum stealth payments after Glamsterdam: measured ERC-8441 costs and a one-slot registry commitment",
+    "url": "https://ethresear.ch/t/post-quantum-stealth-payments-after-glamsterdam-measured-erc-8441-costs-and-a-one-slot-registry-commitment/26337",
+    "source": "Ethereum Research",
+    "date": "2026-12-04",
+    "added": "2026-12-11",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-a-two-phases-approach-to-the-potential-cryptography",
+    "title": "A two phases approach to the potential cryptography upgrade",
+    "url": "https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-10",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-07-design-for-a-bitcoin-cryptography-upgrade",
+    "title": "Design for a Bitcoin cryptography upgrade",
+    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-07",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-03-separating-identity-from-algorithm-ace-gf-and-cryptographic",
+    "title": "Separating identity from algorithm: ACE-GF and cryptographic agility for the post-quantum era",
+    "url": "https://ethresear.ch/t/separating-identity-from-algorithm-ace-gf-and-cryptographic-agility-for-the-post-quantum-era/26330",
+    "source": "Ethereum Research",
+    "date": "2026-12-03",
+    "added": "2026-12-11",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
