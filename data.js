@@ -50,6 +50,48 @@ export const PLAYBOOK = {
   ],
 };
 
+// Advice for the exposure state of one checked address. adviceFor() puts the steps
+// that fit this address first, then the chain's general playbook.
+export const ADVICE = {
+  taproot: 'Taproot (bc1p) shows your key. Send these funds to a fresh bc1q address, not another bc1p.',
+  reusedSpent: 'This address has spent, so its key is on chain. Move the funds to a fresh address and never reuse it.',
+  ethSent: 'This account has sent, so its key is on chain. Move the funds to a new account that has never sent.',
+  hidden: 'Your key is still hidden and stays safe until you spend. When you do, spend everything at once.',
+  emptyExposed: 'This address is empty but its key is on chain. Don\'t receive funds here again.',
+};
+// State name used by assess.js for an exposed Taproot output; same advice as the address-type check.
+ADVICE.taproot_exposed = ADVICE.taproot;
+const TAPROOT_STATES = new Set(['taproot', 'taproot_exposed']);
+
+// Exposure states (keys of ADVICE) for a result from assess(). Most specific first.
+export function adviceState(res) {
+  if (!res || res.err) return [];
+  if (!res.r) return TAPROOT_STATES.has(res.state) && res.bal !== 0 ? ['taproot'] : [];
+  const t = res.r.type || '', btc = res.chain === 'BTC', out = [];
+  const empty = res.exposed === true && res.bal === 0;
+  // Solana wallets are exposed by format, empty or not, so the empty-address line adds nothing there.
+  if (empty && res.chain !== 'SOL') out.push('emptyExposed');
+  // An empty or never-used Taproot address has nothing to send, so it only gets the empty-address line.
+  if ((btc && t.startsWith('Taproot')) || TAPROOT_STATES.has(res.state) || TAPROOT_STATES.has(res.r.st)) { if (res.bal !== 0) out.push('taproot'); }
+  else if (!empty && btc && res.spent === true && /\((P2PKH|P2WPKH|P2SH|P2WSH)\)/.test(t)) out.push('reusedSpent');
+  else if (!empty && res.chain === 'ETH' && res.exposed === true && !res.contract) out.push('ethSent');
+  if (res.exposed === false && res.r.st === 'cond' && !res.contract) out.push('hidden');
+  return out;
+}
+
+// Fallback playbook: a state-specific entry (PLAYBOOK[r.st], e.g. taproot_exposed) wins over the chain's.
+const playbookFor = res => {
+  const has = k => typeof k === 'string' && Object.hasOwn(PLAYBOOK, k);
+  const st = res && res.r ? res.r.st : undefined, state = res && res.state;
+  const chain = res && res.r ? res.r.chain : res && (res.chain || (TAPROOT_STATES.has(state) ? 'BTC' : undefined));
+  return (has(st) && PLAYBOOK[st]) || (has(state) && PLAYBOOK[state]) || (has(chain) && PLAYBOOK[chain]) || [];
+};
+
+export function adviceFor(res) {
+  const steps = adviceState(res).map(k => ADVICE[k]);
+  return { tailored: steps.length, steps: [...steps, ...playbookFor(res)] };
+}
+
 // Hashed addresses whose public key is public anyway (e.g. published in an early P2PK output).
 // `since` is when the key became public (ms since epoch), used as the "exposed since" date.
 export const KNOWN_KEYS = {

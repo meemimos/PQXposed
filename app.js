@@ -3,10 +3,12 @@ import * as api from './api.js';
 import { assess } from './assess.js';
 import { satoshiEra } from './p2pk.js';
 import { shareLabel, ringFill } from './portfolio.js';
-import { SNAPSHOT_PRICES, STATS, WHALES, QDAY_MARKS, PLAYBOOK } from './data.js';
+import { SNAPSHOT_PRICES, STATS, WHALES, QDAY_MARKS, PLAYBOOK, adviceFor } from './data.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Advice that fits this address is shown first and in bold, then the chain's general steps.
+const adviceStepsHtml = res => { const a = adviceFor(res); return a.steps.map((s, i) => `<li>${i < a.tailored ? `<b>${esc(s)}</b>` : esc(s)}</li>`).join(''); };
 const num = (n, d = 0) => n.toLocaleString('en-US', { maximumFractionDigits: d });
 const money = n => n >= 1e9 ? `$${num(n / 1e9, 1)}B` : n >= 1e6 ? `$${num(n / 1e6, 1)}M` : `$${num(n, n < 100 ? 2 : 0)}`;
 const short = a => a.length > 14 ? `${a.slice(0, 6)}…${a.slice(-4)}` : a;
@@ -102,7 +104,7 @@ function renderResult() {
   <div class="figs"><div><b>${res.bal == null ? '–' : num(res.bal, 4) + ' ' + r.chain}</b>balance now</div><div class="${hot ? 'hot' : ''}"><b>${hot ? money(u) : '$0'}</b>at risk on Q-day</div><div class="${hot ? 'hot' : ''}" id="timer"><b>–</b>key exposed for</div></div>
   <p>${esc(vs)}</p>
   <details class="more"><summary>Why</summary><p>${esc(r.why)}</p></details>
-  <details class="more"><summary>How to get safe</summary><ol class="steps">${PLAYBOOK[r.chain].map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>
+  <details class="more"><summary>How to get safe</summary><ol class="steps">${adviceStepsHtml(res)}</ol></details>
   <p class="src">${res.live ? `Live from ${esc(api.SOURCES[r.chain])}` : 'Offline check'} · <a href="${esc(EXPLORER[r.chain](res.a))}" target="_blank" rel="noopener">View in explorer</a></p>`;
 }
 function renderTimer() {
