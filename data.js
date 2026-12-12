@@ -48,6 +48,15 @@ export const PLAYBOOK = {
     'Keep savings in a Winternitz vault (hash-based keys).',
     'Watch Anza\'s Falcon signature plan. No dates yet.',
   ],
+  // Taproot (bc1p) gets its own steps: unlike other Bitcoin types, spending is not what exposes it.
+  taproot: [
+    'This is a Taproot (bc1p) address. It holds a tweaked public key, not a hash.',
+    'The key is on chain from the moment coins arrive, even if you never spend.',
+    'Not spending or not reusing it doesn\'t hide the key.',
+    'Keep only small balances here. Don\'t use it for savings.',
+    'Move savings to a fresh bc1q address that has never sent, and never reuse it.',
+    'Move to a quantum-resistant type such as BIP-360 once your wallet supports it.',
+  ],
 };
 
 // Hashed addresses whose public key is public anyway (e.g. published in an early P2PK output).
