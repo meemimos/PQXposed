@@ -33,6 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wallet.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -160,6 +161,22 @@
       <div class="pf-empty"><div class="score-ring" style="--p:0"><span>–</span></div><p><b>Your exposure score</b><br>Share of your value with its key on chain.</p></div>
     </div>
   </div>
+  <div class="panel xw">
+    <label for="xpub">Whole wallet from one public key <span class="hint">xpub, ypub or zpub</span></label>
+    <div class="row"><input type="text" id="xpub" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xpub…, ypub… or zpub…" aria-describedby="xpubMsg"><button type="button" id="xpubGo" class="ghost">Show addresses</button></div>
+    <div class="row"><label for="xpubType" class="hint">Address type</label><select id="xpubType" aria-describedby="xpubMsg">
+      <option value="">Auto (from the key prefix; every type for xpub)</option>
+      <option value="p2pkh">Legacy P2PKH (1…)</option>
+      <option value="p2sh-p2wpkh">Wrapped SegWit P2SH-P2WPKH (3…)</option>
+      <option value="p2wpkh">Native SegWit P2WPKH (bc1q…)</option>
+      <option value="p2tr">Taproot P2TR, BIP-86 (bc1p…)</option>
+      <option value="all">Show all types</option>
+    </select></div>
+    <p class="xw-warn" id="xpubWarn" role="alert" hidden></p>
+    <p class="xw-warn" id="xpubDepth" role="alert" hidden></p>
+    <p class="hint" id="xpubMsg" role="status">Addresses are derived in your browser. The key is never sent or stored. Never paste recovery words or a private key.</p>
+    <ol class="xw-list" id="xpubOut" hidden aria-label="Derived addresses"></ol>
+  </div>
 </div></section>
 
 <section class="band" id="whales"><div class="wrap">
@@ -261,6 +278,7 @@ cd pqxposed && python3 -m http.server 8000</pre></div>
 
 <p id="srStatus" class="sr" role="status"></p>
 <script type="module" src="app.js"></script>
+<script type="module" src="wallet.js"></script>
 <script type="module" src="/type.js"></script>
 </body>
 </html>
