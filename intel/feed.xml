@@ -8,6 +8,76 @@
 <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Deriving SHRINCS keys from a BIP39 seed phrase</title>
+<link>https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-deriving-shrincs-keys-from-a-bip39-seed-phrase</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>QSAVE No burn, Quantum Migration Proposal, Quantum Secure Asset Verification &amp; Escrow (QSAVE)</title>
+<link>https://delvingbitcoin.org/t/qsave-no-burn-quantum-migration-proposal-quantum-secure-asset-verification-escrow-qsave/3607</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-qsave-no-burn-quantum-migration-proposal-quantum-secure</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose</title>
+<link>https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-shinobi-bitcoin-s-post-quantum-tripwire-design-coercive</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Testing hashed heir keys (pkh()) and fresh heir-index rotation in an offline inheritance prototype (regtest)</title>
+<link>https://delvingbitcoin.org/t/testing-hashed-heir-keys-pkh-and-fresh-heir-index-rotation-in-an-offline-inheritance-prototype-regtest/3589</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-testing-hashed-heir-keys-pkh-and-fresh-heir</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>The Squeezing Effect of Post-Quantum Signatures on Bitcoin Block Capacity</title>
+<link>https://delvingbitcoin.org/t/the-squeezing-effect-of-post-quantum-signatures-on-bitcoin-block-capacity/3574</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-the-squeezing-effect-of-post-quantum-signatures-on</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Why Bitcoin needs to move off secp256k1 quickly</title>
+<link>https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-why-bitcoin-needs-to-move-off-secp256k1-quickly</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>[BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer</title>
+<link>https://delvingbitcoin.org/t/bip-draft-pay-to-script-tree-p2st-outputs-consensus-layer/3552</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-bip-draft-pay-to-script-tree-p2st-outputs</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
 <title>Draft BIP: SegWit v3 512-bit Curve Upgrade — &quot;The Big Beautiful Curve&quot; (Finney-512)</title>
 <link>https://delvingbitcoin.org/t/draft-bip-segwit-v3-512-bit-curve-upgrade-the-big-beautiful-curve-finney-512/3557</link>
 <guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-draft-bip-segwit-v3-512-bit-curve-upgrade</guid>
@@ -48,6 +118,36 @@
 <category>protocol</category>
 </item>
 <item>
+<title>Tripwire work factor and two-phase opt-in-then-mandatory tripwire</title>
+<link>https://delvingbitcoin.org/t/tripwire-work-factor-and-two-phase-opt-in-then-mandatory-tripwire/3571</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-tripwire-work-factor-and-two-phase-opt-in</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Coinbase sets January deadline for Bitcoin quantum security upgrades</title>
+<link>https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-coinbase-sets-january-deadline-for-bitcoin-quantum-security</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Ethereum weighs greater power for large validators to counter quantum threats</title>
+<link>https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-ethereum-weighs-greater-power-for-large-validators-to</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 10 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
 <title>Hybrid Post Quantum Onion Routing for Lightning Network</title>
 <link>https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473</link>
 <guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-hybrid-post-quantum-onion-routing-for-lightning-network</guid>
@@ -76,6 +176,16 @@
 <description>TODO (Ethereum Research, 10 Dec 2026)</description>
 <category>ETH</category>
 <category>research</category>
+</item>
+<item>
+<title>The Bitcoin Senator&apos;s Final Crypto Bill Takes On the Quantum Fork Threat</title>
+<link>https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-the-bitcoin-senator-s-final-crypto-bill-takes</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
 </item>
 <item>
 <title>The need for an expectation of ECC disabling in new output types</title>
@@ -108,6 +218,16 @@
 <category>protocol</category>
 </item>
 <item>
+<title>Post-quantum soundness of leanVM: a 58-bit bound in a two-oracle QROM, and what is still open</title>
+<link>https://ethresear.ch/t/post-quantum-soundness-of-leanvm-a-58-bit-bound-in-a-two-oracle-qrom-and-what-is-still-open/26382</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-post-quantum-soundness-of-leanvm-a-58-bit</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 9 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
 <title>Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research</title>
 <link>https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454</link>
 <guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-reducing-the-stateless-shrincs-signature-size-constructions-trade</guid>
@@ -116,6 +236,36 @@
 <description>TODO (Delving Bitcoin, 9 Dec 2026)</description>
 <category>BTC</category>
 <category>protocol</category>
+</item>
+<item>
+<title>Simply Modernized Bitcoin Cryptography</title>
+<link>https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-simply-modernized-bitcoin-cryptography</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 9 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate</title>
+<link>https://arxiv.org/abs/2612.13109v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-08-towards-post-quantum-blockchain-migration-benchmarking-ml-dsa</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 8 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC</title>
+<link>https://arxiv.org/abs/2612.10400v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-07-pqc-migration-end-to-end-performance-profiling-of</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 7 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
 </item>
 <item>
 <title>A plausible, much faster path towards PQ-EL key rotation exists. And here&apos;s what it&apos;ll cost us</title>

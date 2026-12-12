@@ -908,5 +908,320 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-12-why-bitcoin-needs-to-move-off-secp256k1-quickly",
+    "title": "Why Bitcoin needs to move off secp256k1 quickly",
+    "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-12",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-12-qsave-no-burn-quantum-migration-proposal-quantum-secure",
+    "title": "QSAVE No burn, Quantum Migration Proposal, Quantum Secure Asset Verification & Escrow (QSAVE)",
+    "url": "https://delvingbitcoin.org/t/qsave-no-burn-quantum-migration-proposal-quantum-secure-asset-verification-escrow-qsave/3607",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-12",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-12-the-squeezing-effect-of-post-quantum-signatures-on",
+    "title": "The Squeezing Effect of Post-Quantum Signatures on Bitcoin Block Capacity",
+    "url": "https://delvingbitcoin.org/t/the-squeezing-effect-of-post-quantum-signatures-on-bitcoin-block-capacity/3574",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-12",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-12-testing-hashed-heir-keys-pkh-and-fresh-heir",
+    "title": "Testing hashed heir keys (pkh()) and fresh heir-index rotation in an offline inheritance prototype (regtest)",
+    "url": "https://delvingbitcoin.org/t/testing-hashed-heir-keys-pkh-and-fresh-heir-index-rotation-in-an-offline-inheritance-prototype-regtest/3589",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-12",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-12-shinobi-bitcoin-s-post-quantum-tripwire-design-coercive",
+    "title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose",
+    "url": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-12",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-bip-draft-pay-to-script-tree-p2st-outputs",
+    "title": "[BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer",
+    "url": "https://delvingbitcoin.org/t/bip-draft-pay-to-script-tree-p2st-outputs-consensus-layer/3552",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-simply-modernized-bitcoin-cryptography",
+    "title": "Simply Modernized Bitcoin Cryptography",
+    "url": "https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-09",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-08-towards-post-quantum-blockchain-migration-benchmarking-ml-dsa",
+    "title": "Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate",
+    "url": "https://arxiv.org/abs/2612.13109v1",
+    "source": "arXiv",
+    "date": "2026-12-08",
+    "added": "2026-12-12",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-07-pqc-migration-end-to-end-performance-profiling-of",
+    "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
+    "url": "https://arxiv.org/abs/2612.10400v1",
+    "source": "arXiv",
+    "date": "2026-12-07",
+    "added": "2026-12-12",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-12-deriving-shrincs-keys-from-a-bip39-seed-phrase",
+    "title": "Deriving SHRINCS keys from a BIP39 seed phrase",
+    "url": "https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-12",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-tripwire-work-factor-and-two-phase-opt-in",
+    "title": "Tripwire work factor and two-phase opt-in-then-mandatory tripwire",
+    "url": "https://delvingbitcoin.org/t/tripwire-work-factor-and-two-phase-opt-in-then-mandatory-tripwire/3571",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-coinbase-sets-january-deadline-for-bitcoin-quantum-security",
+    "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
+    "url": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-ethereum-weighs-greater-power-for-large-validators-to",
+    "title": "Ethereum weighs greater power for large validators to counter quantum threats",
+    "url": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-the-bitcoin-senator-s-final-crypto-bill-takes",
+    "title": "The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat",
+    "url": "https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat",
+    "source": "Decrypt",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-post-quantum-soundness-of-leanvm-a-58-bit",
+    "title": "Post-quantum soundness of leanVM: a 58-bit bound in a two-oracle QROM, and what is still open",
+    "url": "https://ethresear.ch/t/post-quantum-soundness-of-leanvm-a-58-bit-bound-in-a-two-oracle-qrom-and-what-is-still-open/26382",
+    "source": "Ethereum Research",
+    "date": "2026-12-09",
+    "added": "2026-12-12",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
