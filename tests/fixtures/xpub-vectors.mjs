@@ -7,6 +7,9 @@
 //          so a leak in any encoding of the key is caught.
 //   bip86: m/86'/0'/0' account key. receive[0].p2tr matches the BIP-86 test vector. The p2pkh, p2sh
 //          and p2wpkh lists are the same child keys in the single-signature formats, which a plain xpub also previews.
+//          All ten bip86 p2tr values (receive and change, indexes 0 to 4) were re-checked against
+//          bip_utils Bip86 on the same mnemonic. They are watched by the leak check even while the
+//          xpub wallet scan (#41) does not preview P2TR, so they need not appear on the page.
 // Values are generated with a reference library, not by the code under test.
 export const BIP84 = {
   "zpub": "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs",

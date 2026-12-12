@@ -113,6 +113,12 @@ const XPUB_CASES = [
   ['BIP-84 xpub, Address type set to all three', BIP84, BIP84.xpub, 'all', ['p2pkh', 'p2sh', 'p2wpkh']],
   ['BIP-84 zpub, Address type set to legacy', BIP84, BIP84.zpub, 'p2pkh', ['p2pkh']],
   ['BIP-86 xpub', BIP86, BIP86.xpub, undefined, ['p2pkh', 'p2sh', 'p2wpkh']],
+  // P2TR (BIP-86) case: the bc1p derived addresses are watched (secretsOf includes every p2tr value), but
+  // they are not required to appear, because the current xpub wallet scan (#41) does not preview P2TR.
+  // Once it does, any bc1p address it shows is checked like the others. No script format is required
+  // to be listed for this case, so it passes whether the preview shows P2TR or not. Address type is set to Taproot
+  // only if the select offers that option.
+  ['BIP-86 xpub, P2TR derived addresses watched', BIP86, BIP86.xpub, 'p2tr', []],
 ];
 for (const [name, fixture, key, type, shows] of XPUB_CASES) {
   test(`xpub input (${name}): neither the key nor any derived address leaves the page`, { timeout: 90000 }, async t => {
@@ -121,7 +127,8 @@ for (const [name, fixture, key, type, shows] of XPUB_CASES) {
       await s.page.goto(site.origin + '/');
       if (!(await xpubCaseRuns(s.page, t))) return;
       await s.page.fill(XPUB.input, key);
-      if (type !== undefined && await s.page.locator(XPUB.type).count()) await s.page.selectOption(XPUB.type, type);
+      if (type !== undefined && await s.page.locator(XPUB.type).count()
+        && await s.page.locator(XPUB.type + ' option[value="' + type + '"]').count()) await s.page.selectOption(XPUB.type, type);
       if (await s.page.locator(XPUB.go).count()) await s.page.click(XPUB.go); else await s.page.press(XPUB.input, 'Enter');
       await settle(s.page);
       // not vacuous: the key was accepted and addresses were previewed, so derivation really ran
@@ -133,6 +140,9 @@ for (const [name, fixture, key, type, shows] of XPUB_CASES) {
         const want = [...fixture.receive, ...fixture.change].map(r => r[fmt]).filter(Boolean);
         assert.ok(want.length && want.some(a => shown.some(text => text.includes(a))), `${XPUB.out} lists no ${fmt} address from the fixture`);
       }
+      // the watched list must include the P2TR (bc1p) derived addresses whenever the fixture has them
+      const p2tr = [...fixture.receive, ...fixture.change].map(r => r.p2tr).filter(Boolean);
+      assert.ok(p2tr.every(a => secretsOf(fixture).includes(a)), 'a P2TR derived address is missing from the watched list');
       await expectClean(s, `${name}: key or derived address leaked`);
     } finally { await s.context.close(); }
   });

@@ -20,6 +20,27 @@ test('fixtures: xpub, ypub, zpub and all derived addresses are present', () => {
   assert.equal(secretsOf(BIP84).length, 3 + 30);
 });
 
+// P2TR (BIP-86) derived addresses. The xpub wallet scan (#41) does not preview bc1p addresses yet, but
+// they are already in the watched list, so a leak of one is caught once P2TR derivation lands there.
+test('fixtures: every BIP-86 P2TR derived address (bc1p) is watched', () => {
+  const watched = secretsOf(BIP86);
+  const p2tr = [...BIP86.receive, ...BIP86.change].map(r => r.p2tr);
+  assert.equal(p2tr.length, 10);
+  for (const a of p2tr) {
+    assert.match(a, /^bc1p[02-9ac-hj-np-z]{58}$/);
+    assert.ok(watched.includes(a), a + ' is not watched');
+  }
+});
+
+test('strict mode flags a leaked P2TR derived address (bc1p) in the path, query, body and fragment analytics', () => {
+  const taproot = { mode: 'strict', secrets: secretsOf(BIP86).map(value => ({ value, label: value.slice(0, 8) })), siteOrigin: SITE };
+  const a = BIP86.receive[1].p2tr, b = BIP86.change[0].p2tr;
+  assert.ok(inspectRequest(req('https://mempool.space/api/address/' + a), taproot).some(h => h.where === 'url-path'));
+  assert.ok(inspectRequest(req('https://t.example/c?addr=' + b), taproot).some(h => h.where === 'url-query'));
+  assert.ok(inspectRequest(req('https://t.example/c', { method: 'POST', body: Buffer.from(JSON.stringify({ o: SITE + '/#' + a })) }), taproot).some(h => h.where === 'body'));
+  assert.equal(inspectPageUrl(SITE + '/?a=' + a, taproot.secrets)[0].where, 'page-search');
+});
+
 test('strict mode finds a secret in the url path, query, host, body, any header and the referer', () => {
   const x = BIP84.xpub, a = BIP84.receive[1].p2wpkh;
   const cases = [
