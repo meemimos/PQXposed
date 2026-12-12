@@ -12,7 +12,11 @@ import { startSite, mockOutsideWorld, attachMonitor, describe } from './leak-lib
 import { BIP84, BIP86, secretsOf } from '../fixtures/xpub-vectors.mjs';
 import { BTC_P2WPKH, BTC_P2SH, ETH_EOA, SOL_WALLET } from '../_mock.mjs';
 
-// ---- Hook for the xpub feature. The check skips cleanly while XPUB.input is not on the page. ----
+// ---- Hook for the xpub wallet scan (#41). ----
+// Skip rule: an xpub case skips only when neither the xpub input (XPUB.input) nor any other part of the
+// xpub UI (the rest of XPUB) is on the page. If the input is there, the case runs and any failure fails
+// CI. If some other part of the xpub UI is there but the input is missing, the case fails too, so a
+// renamed or removed input cannot turn the check into a silent skip.
 export const XPUB = {
   input: '#xpub',        // text input / textarea the extended public key is pasted into
   go: '#xpubGo',         // button that runs the derivation (Enter in the input is used if it is missing)
@@ -84,7 +88,20 @@ for (const [flow, run] of Object.entries(FLOWS)) {
   }
 }
 
-/* ---------- xpub input: the Architect's feature ---------- */
+/* ---------- xpub input: the xpub wallet scan (#41) ---------- */
+
+// Applies the skip rule above. Returns true when the case must run; skips the test only when no part of
+// the xpub UI is on the page; fails when part of it is there but the input is not.
+async function xpubCaseRuns(page, t) {
+  if (await page.locator(XPUB.input).count()) return true;
+  const others = [];
+  for (const [name, sel] of Object.entries(XPUB)) {
+    if (name !== 'input' && await page.locator(sel).count()) others.push(sel);
+  }
+  assert.deepEqual(others, [], XPUB.input + ' is missing, but other parts of the xpub UI are on the page (' + others.join(', ') + '). Update XPUB at the top of this file so the xpub cases run.');
+  t.skip('xpub input is not on this page yet (no ' + XPUB.input + ' and no other xpub UI). The xpub cases run once the xpub wallet scan (#41) is in.');
+  return false;
+}
 
 // type: value for the Address type select (#xpubType), undefined leaves it on Auto.
 // shows: the script formats the preview must list, as keys of the fixture rows. A plain xpub on Auto
@@ -102,10 +119,7 @@ for (const [name, fixture, key, type, shows] of XPUB_CASES) {
     const s = await session({ mode: 'strict', secrets: asSecrets(secretsOf(fixture)) });
     try {
       await s.page.goto(site.origin + '/');
-      if (!(await s.page.locator(XPUB.input).count())) {
-        t.skip(`xpub input is not on this page yet (no ${XPUB.input}). Wire the selectors in XPUB at the top of this file once the feature lands.`);
-        return;
-      }
+      if (!(await xpubCaseRuns(s.page, t))) return;
       await s.page.fill(XPUB.input, key);
       if (type !== undefined && await s.page.locator(XPUB.type).count()) await s.page.selectOption(XPUB.type, type);
       if (await s.page.locator(XPUB.go).count()) await s.page.click(XPUB.go); else await s.page.press(XPUB.input, 'Enter');
@@ -130,7 +144,7 @@ test('xpub input: a private key is rejected without any request carrying it', { 
   const s = await session({ mode: 'strict', secrets: asSecrets([xprv]) });
   try {
     await s.page.goto(site.origin + '/');
-    if (!(await s.page.locator(XPUB.input).count())) { t.skip(`xpub input is not on this page yet (no ${XPUB.input}).`); return; }
+    if (!(await xpubCaseRuns(s.page, t))) return;
     await s.page.fill(XPUB.input, xprv);
     if (await s.page.locator(XPUB.go).count()) await s.page.click(XPUB.go); else await s.page.press(XPUB.input, 'Enter');
     await settle(s.page);

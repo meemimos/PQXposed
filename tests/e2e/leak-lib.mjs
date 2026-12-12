@@ -104,9 +104,11 @@ export const describe = h => `${h.kind} ${h.where}: ${h.label}` + (h.host ? ` ->
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain' };
 
-// Stand-in for /_vercel/insights/script.js, which only exists on Vercel. Mirrors what the real script does
-// on page load: POST the full location.href (query AND fragment) to /_vercel/insights/view.
-// va('beforeSend') is honoured the way the real one is, so a page can strip the fragment.
+// Stand-in for /_vercel/insights/script.js, which only exists on Vercel. It is a hand-written copy, not
+// Vercel's script: it imitates what the real script is expected to do on page load, POST the full
+// location.href (query AND fragment) to /_vercel/insights/view, and honour va('beforeSend') so a page
+// can strip the fragment. A pass here shows the page behaves with this stand-in. It does not prove
+// what Vercel's real script sends; Vercel can change that script without notice.
 const ANALYTICS_DOUBLE = `(() => {
   let before = null;
   const q = window.vaq || [];
