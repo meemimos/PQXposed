@@ -77,11 +77,12 @@ try {
     shardStatus = 503;
     const { p } = await page();
     await scan(p, ADDR.b2);
-    await p.waitForSelector('#out .unk', { timeout: 15000 });
+    await p.waitForSelector('#out .vbar--na:not(.vbar--busy)', { timeout: 15000 });
     const txt = await p.textContent('#out');
-    assert.match(txt, /Couldn't check this address right now\./);
-    assert.doesNotMatch(txt, /Hidden for now/);
-    assert.equal(await p.getAttribute('#out .unk', 'role'), 'status');
+    assert.match(txt, /Can't tell yet:/);
+    assert.match(txt, /we couldn't reach the data we need/i);
+    assert.doesNotMatch(txt, /Hidden for now|Safe for now/);
+    assert.equal(await p.getAttribute('#out .vbar--na', 'role'), 'status');
     assert.ok(await p.isVisible('#retry'));
     assert.match(await p.textContent('#out details'), /Known-keys lookup failed/);
     shardStatus = 200;

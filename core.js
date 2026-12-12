@@ -32,4 +32,46 @@ async function classify(raw){
     return{chain:'SOL',type:'Program-derived address (off curve)',st:'safe',why:'This address is not a point on the Ed25519 curve, so no private key exists for it. It is controlled by a program. Its funds are only as safe as the authority keys of that program, which are usually normal exposed wallets.'}}}
   return{err:'Not a recognised Solana, Bitcoin or Ethereum address.'}}
 
-export{classify,onCurve,b58,bech};
+// ---- Share links: https://pqxposed.vercel.app/#btc:<address> (also #eth:0x..., #sol:...) ----
+// The address lives in the URL fragment, so it never reaches our server. Pure and offline, like classify().
+const SHARE_CHAIN={btc:'BTC',eth:'ETH',sol:'SOL'};
+const B58C='[1-9A-HJ-NP-Za-km-z]';
+// True for anything that looks like a secret: seed phrase, WIF key, xprv, 32-byte hex key, Solana secret key.
+// Deliberately broad: a false alarm costs one click, a missed secret costs someone their coins.
+function looksSecret(s){
+  const t=String(s??'').trim();if(!t)return false;
+  const words=t.split(/[\s,;+_./-]+/).filter(Boolean);
+  if(words.length>=12&&words.every(w=>/^[a-z]{2,10}$/i.test(w)))return true;
+  if(/^(0x)?[0-9a-f]{64}$/i.test(t))return true;
+  if(new RegExp(`^(?:[59]${B58C}{50}|[KLc]${B58C}{51})$`).test(t))return true;
+  if(new RegExp(`^[xyztuv]prv${B58C}{100,115}$`).test(t))return true;
+  if(new RegExp(`^${B58C}{86,88}$`).test(t))return true;
+  if(new RegExp(`^6P${B58C}{56}$`).test(t))return true; // BIP38 encrypted private key, 58 chars
+  if(new RegExp(`^S(?:${B58C}{21}|${B58C}{29})$`).test(t))return true; // mini private key, 22 or 30 chars (Solana addresses are 32 to 44)
+  // A run of 3 or more lowercase words joined by spaces, +, %20 or / is seed-phrase shaped. Addresses never contain spaces or slashes.
+  if(/(?:^|[^a-z])[a-z]+(?:(?:\s+|\+|%20|\/)[a-z]+){2,}(?![a-z])/.test(t))return true;
+  if(/^\[\s*\d{1,3}(?:\s*,\s*\d{1,3}){31,}\s*\]$/.test(t))return true;
+  return false;
+}
+const shareHash=(chain,a)=>`#${String(chain).toLowerCase()}:${a}`;
+// -> {kind:'none'} not a share link (leave existing anchors like #how alone)
+//    {kind:'secret'} looks like a private key or seed phrase: never look it up, never echo it
+//    {kind:'invalid',reason,err?} link is a share link but the address is not valid for that chain
+//    {kind:'ok',chain,a,r} safe to run check(a)
+async function parseShareHash(hash){
+  let h=String(hash??'');if(h[0]==='#')h=h.slice(1);
+  if(!h)return{kind:'none'};
+  let v;try{v=decodeURIComponent(h.replace(/\+/g,'%20'))}catch{return looksSecret(h)?{kind:'secret'}:{kind:'invalid',reason:'malformed'}}
+  const m=/^(btc|eth|sol):([\s\S]*)$/i.exec(v);
+  if(!m)return looksSecret(v)?{kind:'secret'}:{kind:'none'};
+  const want=SHARE_CHAIN[m[1].toLowerCase()],a=m[2].trim();
+  if(looksSecret(a))return{kind:'secret'};
+  if(!a)return{kind:'invalid',reason:'empty'};
+  if(a.length>140||/\s/.test(a))return{kind:'invalid',reason:'format'};
+  const r=await classify(a);
+  if(!r||r.err)return{kind:'invalid',reason:r&&r.testnet?'testnet':'address',err:r?r.err:'Empty'};
+  if(r.chain!==want)return{kind:'invalid',reason:'chain'};
+  return{kind:'ok',chain:r.chain,a,r};
+}
+
+export{classify,onCurve,b58,bech,looksSecret,parseShareHash,shareHash};
