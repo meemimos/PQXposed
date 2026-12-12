@@ -5,8 +5,312 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Draft BIP: SegWit v3 512-bit Curve Upgrade — &quot;The Big Beautiful Curve&quot; (Finney-512)</title>
+<link>https://delvingbitcoin.org/t/draft-bip-segwit-v3-512-bit-curve-upgrade-the-big-beautiful-curve-finney-512/3557</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-draft-bip-segwit-v3-512-bit-curve-upgrade</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and tripwires</title>
+<link>https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-hashcover-and-beyond-a-three-tier-path-with</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Hashcover: safeguard ECC break with mimimal change</title>
+<link>https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-hashcover-safeguard-ecc-break-with-mimimal-change</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Some thoughts on Tripwire</title>
+<link>https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-some-thoughts-on-tripwire</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Hybrid Post Quantum Onion Routing for Lightning Network</title>
+<link>https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-hybrid-post-quantum-onion-routing-for-lightning-network</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Sequential Unwrapped Permutation Combiners vs. Salted XOR for Post-Quantum Hash Signatures: Lean 4 Proofs and ARMv8 Hardware Benchmarks</title>
+<link>https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-sequential-unwrapped-permutation-combiners-vs-salted-xor-for</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 10 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>SHA3-384 vs. SHAKE256-384 and 40B vs. 48B for 100-Year Ethereum State Trees: Sponge Cliffs, EVM Spill, and Benchmarks</title>
+<link>https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-sha3-384-vs-shake256-384-and-40b-vs</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 10 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>The need for an expectation of ECC disabling in new output types</title>
+<link>https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-the-need-for-an-expectation-of-ecc-disabling</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Why users won’t migrate from secp256k1</title>
+<link>https://delvingbitcoin.org/t/why-users-won-t-migrate-from-secp256k1/3514</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-why-users-won-t-migrate-from-secp256k1</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Empirical Block-Space &amp; Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)</title>
+<link>https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-empirical-block-space-latency-benchmarks-for-post-quantum</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 9 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research</title>
+<link>https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-reducing-the-stateless-shrincs-signature-size-constructions-trade</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 9 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>A plausible, much faster path towards PQ-EL key rotation exists. And here&apos;s what it&apos;ll cost us</title>
+<link>https://ethresear.ch/t/a-plausible-much-faster-path-towards-pq-el-key-rotation-exists-and-heres-what-itll-cost-us/26356</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-a-plausible-much-faster-path-towards-pq-el</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 6 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Separate leaf types for ECC and PQC scripts</title>
+<link>https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-separate-leaf-types-for-ecc-and-pqc-scripts</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 6 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Quantum Recoverability, Formally Verified in Lean</title>
+<link>https://ethresear.ch/t/quantum-recoverability-formally-verified-in-lean/26324</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-02-quantum-recoverability-formally-verified-in-lean</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 2 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Securing Enterprise Email Against Quantum Threats: A Ten-Layer Hybrid Architecture and Its Operational Costs</title>
+<link>https://arxiv.org/abs/2611.39511v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-11-29-securing-enterprise-email-against-quantum-threats-a-ten</guid>
+<pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 29 Nov 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>A two phases approach to the potential cryptography upgrade</title>
+<link>https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-a-two-phases-approach-to-the-potential-cryptography</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Back of the Clanker Math: Attacking EEC takes how long and costs how much?</title>
+<link>https://delvingbitcoin.org/t/back-of-the-clanker-math-attacking-eec-takes-how-long-and-costs-how-much/3508</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-back-of-the-clanker-math-attacking-eec-takes</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Distributed validator middlewares and post-quantum signatures</title>
+<link>https://ethresear.ch/t/distributed-validator-middlewares-and-post-quantum-signatures/26391</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-distributed-validator-middlewares-and-post-quantum-signatures</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 10 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Identifying nodes with post-quantum keys</title>
+<link>https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-identifying-nodes-with-post-quantum-keys</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 9 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Design for a Bitcoin cryptography upgrade</title>
+<link>https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-07-design-for-a-bitcoin-cryptography-upgrade</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 7 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>PQOP: Preserving Historical Bitcoin Ownership Through Confidential Pre-Quantum Commitments</title>
+<link>https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-07-pqop-preserving-historical-bitcoin-ownership-through-confidential-pre</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 7 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Binding a one-time stealth address to a pre-registered PQ commitment: two constructions, and what an SLH-DSA backup path costs on a 7702 delegate</title>
+<link>https://ethresear.ch/t/binding-a-one-time-stealth-address-to-a-pre-registered-pq-commitment-two-constructions-and-what-an-slh-dsa-backup-path-costs-on-a-7702-delegate/26353</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-binding-a-one-time-stealth-address-to-a</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 6 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>[Discussion] A pre-announced, opt-in chain split as the endgame for quantum-vulnerable legacy outputs</title>
+<link>https://delvingbitcoin.org/t/discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs/3265</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-discussion-a-pre-announced-opt-in-chain-split</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 6 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>In-place account migration leaves ECDSA authority alive in tokens, Seaport and Safe: a behavioral census</title>
+<link>https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-in-place-account-migration-leaves-ecdsa-authority-alive</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 6 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Making Bitcoin and Elliptic-Curve Assets Quantum-Safe: A Comprehensive Migration Roadmap</title>
+<link>https://delvingbitcoin.org/t/making-bitcoin-and-elliptic-curve-assets-quantum-safe-a-comprehensive-migration-roadmap/3266</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-making-bitcoin-and-elliptic-curve-assets-quantum-safe</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 6 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>SOL</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff</title>
+<link>https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-post-quantum-succession-for-outputs-that-cannot-migrate</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 6 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>A standalone SLH-DSA verifier and a dormant post-quantum reserve for Ethereum accounts</title>
+<link>https://ethresear.ch/t/a-standalone-slh-dsa-verifier-and-a-dormant-post-quantum-reserve-for-ethereum-accounts/26347</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-05-a-standalone-slh-dsa-verifier-and-a-dormant</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 5 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
+<item>
+<title>State of stealth payment readiness across 22 Ethereum wallets</title>
+<link>https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-05-state-of-stealth-payment-readiness-across-22-ethereum</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 5 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Post-quantum stealth payments after Glamsterdam: measured ERC-8441 costs and a one-slot registry commitment</title>
+<link>https://ethresear.ch/t/post-quantum-stealth-payments-after-glamsterdam-measured-erc-8441-costs-and-a-one-slot-registry-commitment/26337</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-04-post-quantum-stealth-payments-after-glamsterdam-measured-erc</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 4 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Separating identity from algorithm: ACE-GF and cryptographic agility for the post-quantum era</title>
+<link>https://ethresear.ch/t/separating-identity-from-algorithm-ace-gf-and-cryptographic-agility-for-the-post-quantum-era/26330</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-03-separating-identity-from-algorithm-ace-gf-and-cryptographic</guid>
+<pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 3 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>research</category>
+</item>
 <item>
 <title>Coinbase plans to protect all Bitcoin it holds from quantum attacks by January 2027</title>
 <link>https://cryptobriefing.com/coinbase-aims-for-quantum-resistant-bitcoin-storage-by-january-2027/</link>
