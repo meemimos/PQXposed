@@ -593,5 +593,320 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-11-29-securing-enterprise-email-against-quantum-threats-a-ten",
+    "title": "Securing Enterprise Email Against Quantum Threats: A Ten-Layer Hybrid Architecture and Its Operational Costs",
+    "url": "https://arxiv.org/abs/2611.39511v1",
+    "source": "arXiv",
+    "date": "2026-11-29",
+    "added": "2026-12-12",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-hashcover-and-beyond-a-three-tier-path-with",
+    "title": "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and tripwires",
+    "url": "https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-hashcover-safeguard-ecc-break-with-mimimal-change",
+    "title": "Hashcover: safeguard ECC break with mimimal change",
+    "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-draft-bip-segwit-v3-512-bit-curve-upgrade",
+    "title": "Draft BIP: SegWit v3 512-bit Curve Upgrade — \"The Big Beautiful Curve\" (Finney-512)",
+    "url": "https://delvingbitcoin.org/t/draft-bip-segwit-v3-512-bit-curve-upgrade-the-big-beautiful-curve-finney-512/3557",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-some-thoughts-on-tripwire",
+    "title": "Some thoughts on Tripwire",
+    "url": "https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-why-users-won-t-migrate-from-secp256k1",
+    "title": "Why users won’t migrate from secp256k1",
+    "url": "https://delvingbitcoin.org/t/why-users-won-t-migrate-from-secp256k1/3514",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-the-need-for-an-expectation-of-ecc-disabling",
+    "title": "The need for an expectation of ECC disabling in new output types",
+    "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-hybrid-post-quantum-onion-routing-for-lightning-network",
+    "title": "Hybrid Post Quantum Onion Routing for Lightning Network",
+    "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-reducing-the-stateless-shrincs-signature-size-constructions-trade",
+    "title": "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research",
+    "url": "https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-09",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-empirical-block-space-latency-benchmarks-for-post-quantum",
+    "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
+    "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-09",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-separate-leaf-types-for-ecc-and-pqc-scripts",
+    "title": "Separate leaf types for ECC and PQC scripts",
+    "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-06",
+    "added": "2026-12-12",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-a-plausible-much-faster-path-towards-pq-el",
+    "title": "A plausible, much faster path towards PQ-EL key rotation exists. And here's what it'll cost us",
+    "url": "https://ethresear.ch/t/a-plausible-much-faster-path-towards-pq-el-key-rotation-exists-and-heres-what-itll-cost-us/26356",
+    "source": "Ethereum Research",
+    "date": "2026-12-06",
+    "added": "2026-12-12",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-sha3-384-vs-shake256-384-and-40b-vs",
+    "title": "SHA3-384 vs. SHAKE256-384 and 40B vs. 48B for 100-Year Ethereum State Trees: Sponge Cliffs, EVM Spill, and Benchmarks",
+    "url": "https://ethresear.ch/t/sha3-384-vs-shake256-384-and-40b-vs-48b-for-100-year-ethereum-state-trees-sponge-cliffs-evm-spill-and-benchmarks/26397",
+    "source": "Ethereum Research",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-02-quantum-recoverability-formally-verified-in-lean",
+    "title": "Quantum Recoverability, Formally Verified in Lean",
+    "url": "https://ethresear.ch/t/quantum-recoverability-formally-verified-in-lean/26324",
+    "source": "Ethereum Research",
+    "date": "2026-12-02",
+    "added": "2026-12-12",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-sequential-unwrapped-permutation-combiners-vs-salted-xor-for",
+    "title": "Sequential Unwrapped Permutation Combiners vs. Salted XOR for Post-Quantum Hash Signatures: Lean 4 Proofs and ARMv8 Hardware Benchmarks",
+    "url": "https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389",
+    "source": "Ethereum Research",
+    "date": "2026-12-10",
+    "added": "2026-12-12",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
