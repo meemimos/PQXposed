@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-13",
   "statuses": {
     "live": "Post-quantum signatures protect user funds on mainnet today.",
     "partial": "Real, shipped work, but it leaves most users or funds exposed.",
@@ -30,17 +30,23 @@
     },
     {
       "id": "solana", "name": "Solana", "kind": "chain", "status": "partial", "chain": "SOL",
-      "what": "Opt-in Winternitz vault (hash-based one-time signatures) is live.",
-      "gap": "Every regular wallet address is its public key. Falcon work has no date.",
-      "checked": "2026-12-10",
-      "src": [{ "t": "Solana: quantum readiness", "url": "https://solana.com/news/quantum-readiness" }]
+      "what": "Opt-in Winternitz vault (hash-based one-time signatures) is live. Recovery-key registry (Falcon-512, ML-DSA-44, SLH-DSA) targeted for 31 Mar 2027.",
+      "gap": "Every regular wallet address is its public key, and stays exposed until holders register a recovery key. PQ consensus targeted for end of 2027.",
+      "checked": "2026-12-13",
+      "src": [
+        { "t": "Solana: going post-quantum (3 Dec 2026)", "url": "https://solana.com/news/solana-is-going-post-quantum" },
+        { "t": "Anza: Solana's post-quantum path", "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era" },
+        { "t": "Solana: quantum readiness", "url": "https://solana.com/news/quantum-readiness" }
+      ]
     },
     {
       "id": "bitcoin", "name": "Bitcoin", "kind": "chain", "status": "building", "chain": "BTC",
-      "what": "BIP-360 (P2MR output type) and BIP-361 (legacy signature sunset) are drafts.",
-      "gap": "Nothing activated. P2MR only hides keys; post-quantum signatures need another BIP.",
-      "checked": "2026-12-10",
+      "what": "BIP-360 (P2MR) and BIP-361 (legacy sunset) are drafts. Nine core developers made PQ signatures top priority, with draft BIPs due by end of Jan 2027.",
+      "gap": "Nothing activated or scheduled. A SHRINCS hash-based signature design (8 Dec) has no BIP or code yet. P2MR alone only hides keys.",
+      "checked": "2026-12-13",
       "src": [
+        { "t": "Joint statement on PQ signatures (3 Dec 2026)", "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" },
+        { "t": "Design for a Bitcoin cryptography upgrade (8 Dec 2026)", "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" },
         { "t": "BIP-360", "url": "https://bips.xyz/360" },
         { "t": "BIP-361 (Cointelegraph)", "url": "https://cointelegraph.com/news/bitcoin-devs-and-researchers-propose-freezing-quantum-vulnerable-coins-bip-361" }
       ]
