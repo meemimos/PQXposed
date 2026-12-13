@@ -5,8 +5,160 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>SLH-DSA-SHA2-128s on EVM: Conformance Negative Vectors and a Reproducible Differential Benchmark (Pure Solidity, Circle Arc, and Draft EIP-8538</title>
+<link>https://ethresear.ch/t/slh-dsa-sha2-128s-on-evm-conformance-negative-vectors-and-a-reproducible-differential-benchmark-pure-solidity-circle-arc-and-draft-eip-8538/26423</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-13-slh-dsa-sha2-128s-on-evm-conformance-negative</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 13 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
+<item>
+<title>What Are Hash-Based Signatures? Crypto&apos;s Back-to-Basics Quantum Fix</title>
+<link>https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-13-what-are-hash-based-signatures-crypto-s-back</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 13 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>What survives an elliptic-curve break? Ownership, recovery, and migration of existing coins</title>
+<link>https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-13-what-survives-an-elliptic-curve-break-ownership-recovery</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 13 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>What the realized order reveals: ordering leakage in encrypted mempools</title>
+<link>https://ethresear.ch/t/what-the-realized-order-reveals-ordering-leakage-in-encrypted-mempools/26419</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-13-what-the-realized-order-reveals-ordering-leakage-in</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 13 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)</title>
+<link>https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-12-evidence-graded-settlement-handling-quantum-vulnerable-coins-without</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 12 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Morning Minute: Crypto’s Race to Post-Quantum Accelerates</title>
+<link>https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-morning-minute-crypto-s-race-to-post-quantum</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 11 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January</title>
+<link>https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-coinbase-aims-to-make-all-its-stored-bitcoin</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Covenants can smooth a PQ migration, but cannot make it cheap</title>
+<link>https://delvingbitcoin.org/t/covenants-can-smooth-a-pq-migration-but-cannot-make-it-cheap/3489</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-covenants-can-smooth-a-pq-migration-but-cannot</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>G3B: The Geth GigaGas Builder</title>
+<link>https://ethresear.ch/t/g3b-the-geth-gigagas-builder/26395</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-g3b-the-geth-gigagas-builder</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 10 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps</title>
+<link>https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-coinbase-ripple-and-a16z-among-83-crypto-firms</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 9 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Ethereum Foundation Enters &apos;War Mode&apos; Against Quantum Threat, Eyes Early 2027 Upgrade</title>
+<link>https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-ethereum-foundation-enters-war-mode-against-quantum-threat</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 9 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Google Says 13 Quantum Computers Could Crack a Bitcoin Key in 21 Seconds—But There&apos;s a Big If</title>
+<link>https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-google-says-13-quantum-computers-could-crack-a</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 9 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Solana Recruits Coinbase, Mastercard and Stripe for a 60-Member Quantum Defense Squad</title>
+<link>https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-09-solana-recruits-coinbase-mastercard-and-stripe-for-a</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 9 Dec 2026)</description>
+<category>SOL</category>
+<category>industry</category>
+</item>
+<item>
+<title>PQAI #2: Cryptographic War Mode</title>
+<link>https://blog.ethereum.org/en/2026/12/08/pqai-2</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-08-pqai-2-cryptographic-war-mode</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Foundation Blog, 8 Dec 2026)</description>
+<category>ETH</category>
+<category>protocol</category>
+</item>
+<item>
+<title>bip360: add spend-path test vectors</title>
+<link>https://github.com/bitcoin/bips/commit/acd33b48908c6f9795e17de026acc1dd1690c4d4</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-03-bip360-add-spend-path-test-vectors</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 3 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
 <item>
 <title>Deriving SHRINCS keys from a BIP39 seed phrase</title>
 <link>https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583</link>

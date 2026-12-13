@@ -1223,5 +1223,322 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-13-what-survives-an-elliptic-curve-break-ownership-recovery",
+    "title": "What survives an elliptic-curve break? Ownership, recovery, and migration of existing coins",
+    "url": "https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-13",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-12-evidence-graded-settlement-handling-quantum-vulnerable-coins-without",
+    "title": "Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)",
+    "url": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-12",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-13-slh-dsa-sha2-128s-on-evm-conformance-negative",
+    "title": "SLH-DSA-SHA2-128s on EVM: Conformance Negative Vectors and a Reproducible Differential Benchmark (Pure Solidity, Circle Arc, and Draft EIP-8538",
+    "url": "https://ethresear.ch/t/slh-dsa-sha2-128s-on-evm-conformance-negative-vectors-and-a-reproducible-differential-benchmark-pure-solidity-circle-arc-and-draft-eip-8538/26423",
+    "source": "Ethereum Research",
+    "date": "2026-12-13",
+    "added": "2026-12-13",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-13-what-the-realized-order-reveals-ordering-leakage-in",
+    "title": "What the realized order reveals: ordering leakage in encrypted mempools",
+    "url": "https://ethresear.ch/t/what-the-realized-order-reveals-ordering-leakage-in-encrypted-mempools/26419",
+    "source": "Ethereum Research",
+    "date": "2026-12-13",
+    "added": "2026-12-13",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-ethereum-foundation-enters-war-mode-against-quantum-threat",
+    "title": "Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade",
+    "url": "https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade",
+    "source": "Decrypt",
+    "date": "2026-12-09",
+    "added": "2026-12-13",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-08-pqai-2-cryptographic-war-mode",
+    "title": "PQAI #2: Cryptographic War Mode",
+    "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+    "source": "Ethereum Foundation Blog",
+    "date": "2026-12-08",
+    "added": "2026-12-13",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-03-bip360-add-spend-path-test-vectors",
+    "title": "bip360: add spend-path test vectors",
+    "url": "https://github.com/bitcoin/bips/commit/acd33b48908c6f9795e17de026acc1dd1690c4d4",
+    "source": "bitcoin/bips",
+    "date": "2026-12-03",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-morning-minute-crypto-s-race-to-post-quantum",
+    "title": "Morning Minute: Crypto’s Race to Post-Quantum Accelerates",
+    "url": "https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates",
+    "source": "Decrypt",
+    "date": "2026-12-11",
+    "added": "2026-12-13",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-covenants-can-smooth-a-pq-migration-but-cannot",
+    "title": "Covenants can smooth a PQ migration, but cannot make it cheap",
+    "url": "https://delvingbitcoin.org/t/covenants-can-smooth-a-pq-migration-but-cannot-make-it-cheap/3489",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-10",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-g3b-the-geth-gigagas-builder",
+    "title": "G3B: The Geth GigaGas Builder",
+    "url": "https://ethresear.ch/t/g3b-the-geth-gigagas-builder/26395",
+    "source": "Ethereum Research",
+    "date": "2026-12-10",
+    "added": "2026-12-13",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-coinbase-aims-to-make-all-its-stored-bitcoin",
+    "title": "Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January",
+    "url": "https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january",
+    "source": "Decrypt",
+    "date": "2026-12-10",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-solana-recruits-coinbase-mastercard-and-stripe-for-a",
+    "title": "Solana Recruits Coinbase, Mastercard and Stripe for a 60-Member Quantum Defense Squad",
+    "url": "https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad",
+    "source": "Decrypt",
+    "date": "2026-12-09",
+    "added": "2026-12-13",
+    "chains": [
+      "SOL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-coinbase-ripple-and-a16z-among-83-crypto-firms",
+    "title": "Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps",
+    "url": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps",
+    "source": "Decrypt",
+    "date": "2026-12-09",
+    "added": "2026-12-13",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-09-google-says-13-quantum-computers-could-crack-a",
+    "title": "Google Says 13 Quantum Computers Could Crack a Bitcoin Key in 21 Seconds—But There's a Big If",
+    "url": "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds",
+    "source": "Decrypt",
+    "date": "2026-12-09",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-13-what-are-hash-based-signatures-crypto-s-back",
+    "title": "What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix",
+    "url": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix",
+    "source": "Decrypt",
+    "date": "2026-12-13",
+    "added": "2026-12-13",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
