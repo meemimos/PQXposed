@@ -1,0 +1,10 @@
+/* Whole-wallet preview (wallet.js) */
+.xw{margin-top:24px}
+.xw .row input{flex:1 1 280px;width:auto}
+.xw-warn{margin-top:10px;padding:10px 12px;border:2px solid var(--hot);border-radius:10px;font-weight:700;color:var(--ink)}
+.xw-list{margin:12px 0 0;padding-left:0;list-style:none;display:grid;gap:4px}
+.xw-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.xw-path{font-size:12px;color:var(--mute);min-width:110px}
+.xw select{flex:1 1 280px;width:auto}
+.xw-tag{font-size:11px;font-weight:800;color:var(--ink);min-width:96px}
+.xw .row label{margin:0}
