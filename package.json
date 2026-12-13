@@ -8,6 +8,6 @@
     "test": "node --test \"tests/!(p2pk-dataset).test.mjs\"",
     "test:p2pk": "node tests/p2pk-dataset.test.mjs",
     "intel": "node scripts/pqintel.mjs build",
-    "test:e2e": "node tests/e2e/p2pk.e2e.mjs"
+    "test:e2e": "node tests/e2e/p2pk.e2e.mjs && node tests/e2e/share.e2e.mjs"
   }
 }

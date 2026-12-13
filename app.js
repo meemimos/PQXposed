@@ -1,4 +1,5 @@
-import { classify } from './core.js';
+import { classify, parseShareHash, shareHash } from './core.js';
+import { verdictCopy, verdictSub, buildSummary } from './verdict.js';
 import * as api from './api.js';
 import { assess } from './assess.js';
 import { satoshiEra } from './p2pk.js';
@@ -44,15 +45,77 @@ async function exposedSince(res) {
   return api.ethFirstSend(res.a);
 }
 
+/* ---------- verdict banner and share block (one-line answer first) ---------- */
+const svg = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  bad: svg('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>'),
+  ok: svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>'),
+  nokey: svg('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3"/><path d="m16 7 3 3"/><path d="M3 3l18 18"/>'),
+  na: svg('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'),
+  busy: svg('<path d="M21 12a9 9 0 1 1-6.2-8.6"/>'),
+  eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  copy: svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  link: svg('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
+  check: svg('<path d="M20 6 9 17l-5-5"/>'),
+};
+const BAR = { bad: ['', 'bad'], ok: ['vbar--ok', 'ok'], nokey: ['vbar--ok', 'nokey'], na: ['vbar--na', 'na'] };
+function vsubHtml(res) {
+  const usd = usdOf(res), t = esc(verdictSub(res, { usd, since: res.since, mon, money }));
+  const m = esc(money(usd));
+  return res.exposed === true && usd > 0 ? t.split(m).join(`<b>${m}</b>`) : t;
+}
+function verdictBar(res) {
+  const v = verdictCopy(res), [mod, icon] = BAR[v.tone];
+  return `<div class="${mod ? 'vbar ' + mod : 'vbar'}" role="group" aria-label="Verdict">${ICON[icon]}<p class="vline"><span class="vlead">${esc(v.lead)}</span> ${esc(v.rest)}</p><p class="vsub" id="vsub">${vsubHtml(res)}</p></div>`;
+}
+let shareMsg = null; // { kind: 'sum' | 'link' | 'fail', text } until it times out
+let shareT;
+function shareBlock(res) {
+  const m = shareMsg, done = k => m && m.kind === k;
+  const btn = (id, ic, label, k, cls) => `<button type="button" id="${id}" class="${(cls + (done(k) ? ' done' : '')).trim()}">${done(k) ? ICON.check + 'Copied' : ic + label}</button>`;
+  return `<div class="vshare" role="group" aria-labelledby="vsh"><p class="eyebrow" id="vsh">Share this result</p>
+  <p class="vwarn">${ICON.eye}<span>Anyone with this link can see this address.</span></p>
+  <div class="share-actions">${btn('copySum', ICON.copy, 'Copy summary', 'sum', '')}${btn('copyLink', ICON.link, 'Copy link', 'link', 'ghost')}</div>
+  ${m && m.kind !== 'fail' ? `<p class="vstatus">${ICON.check}<span>${esc(m.text)}</span></p>` : ''}
+  ${m && m.kind === 'fail' ? `<p class="vstatus vstatus--warn">${ICON.bad}<span>${esc(m.text)}</span></p><label class="sr" for="vfall">Summary to copy</label><textarea id="vfall" class="vfall" readonly rows="6">${esc(m.copy)}</textarea>` : ''}</div>`;
+}
+const shareLink = res => location.origin + location.pathname + shareHash(res.chain, res.a);
+const summaryOfCurrent = () => buildSummary(current, shareLink(current), { usd: usdOf(current), since: current.since, mon, money });
+// Clipboard API first (needs a secure context), then the old execCommand route, then a visible text box.
+async function copyText(text) {
+  if (navigator.clipboard?.writeText && isSecureContext) { try { await navigator.clipboard.writeText(text); return true; } catch {} }
+  const prev = document.activeElement, t = document.createElement('textarea');
+  t.value = text; t.readOnly = true; t.className = 'sr'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  t.remove(); prev?.focus?.();
+  return ok;
+}
+function setShareMsg(msg) {
+  shareMsg = msg; clearTimeout(shareT);
+  renderResult();
+  if (msg.kind === 'fail') { $('vfall')?.select(); return; }
+  announce(msg.text);
+  shareT = setTimeout(() => { shareMsg = null; if (current) renderResult(); }, 3000);
+}
+$('out').addEventListener('click', async e => {
+  const b = e.target.closest('#copySum, #copyLink'); if (!b || !current) return;
+  const sum = b.id === 'copySum', text = sum ? summaryOfCurrent() : shareLink(current);
+  if (await copyText(text)) setShareMsg({ kind: sum ? 'sum' : 'link', text: sum ? 'Summary copied. Paste it anywhere.' : 'Link copied. Paste it anywhere.' });
+  else setShareMsg({ kind: 'fail', text: "Couldn't copy automatically. The text is selected below: press Ctrl+C (Cmd+C on Mac).", copy: text });
+});
+
 /* ---------- main result ---------- */
-async function check(a) {
+async function check(a, fromLink = false) {
   a = a.trim();
   if (!a) return;
   $('go').disabled = true;
-  $('out').innerHTML = '<div class="empty">Reading the chain…</div>';
+  shareMsg = null;
+  $('out').setAttribute('aria-busy', 'true');
+  $('out').innerHTML = `<div class="vbar vbar--na vbar--busy" role="status">${ICON.busy}<p class="vline"><span class="vlead">Checking:</span> reading the chain…</p><p class="vsub">${fromLink ? 'Opened from a shared link. ' : ''}Looking up ${esc(short(a))}.</p></div>`;
   let res = await assess(a);
   if (res.exposed == null && res.fail) { await sleep(1500); res = await assess(a); } // one automatic retry
   $('go').disabled = false;
+  $('out').removeAttribute('aria-busy');
   if (res.err) { $('out').innerHTML = `<div class="verdict midc" style="font-size:30px">${res.testnet ? 'Testnet address' : "Can't read that"}</div><p>${esc(res.err)}</p>`; $('tools').hidden = true; return; }
   // An unknown result is never stored, so the price and leaderboard refreshes can't redraw it as a normal (safe-looking) result.
   if (res.exposed == null) { current = null; renderUnknown(res); $('retry').onclick = () => check(a); $('tools').hidden = true; return; }
@@ -60,6 +123,8 @@ async function check(a) {
   renderResult();
   if ($('retry')) $('retry').onclick = () => check(a);
   $('tools').hidden = false;
+  // On a narrow screen the form sits above the result, so bring the verdict into view.
+  if (matchMedia('(max-width:900px)').matches) $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   renderClock(); renderBip(); renderBadge();
   res.since = 'loading'; renderTimer();
   try { res.since = await exposedSince(res); } catch { res.since = 'fail'; }
@@ -77,20 +142,31 @@ function verdictOf(res) {
 // Third state: a check failed, so we can't say either way. Never shown as Hidden.
 function renderUnknown(res) {
   $('out').innerHTML = `<span class="tag unkc">${esc(res.r.chain)} · ${esc(res.r.type)}</span>
-  <div class="unk" role="status"><span class="unk-q" aria-hidden="true">?</span><span>Couldn't verify</span></div>
-  <h3>Couldn't check this address right now.</h3>
-  <p>We couldn't reach the data we need, so we can't say either way. This isn't a sign anything is wrong.</p>
+  <div class="vbar vbar--na" role="status">${ICON.na}<p class="vline"><span class="vlead">Can't tell yet:</span> block explorers are busy right now.</p><p class="vsub">This isn't a sign anything is wrong. We couldn't reach the data we need, so we can't say either way.</p></div>
   <p><button type="button" class="ghost" id="retry">Try again</button></p>
   <details class="more"><summary>What failed</summary><p>${esc(res.what || res.fail)}</p></details>`;
 }
 function renderResult() {
+  // A lookup is running and #out shows the loading banner: a price refresh must not paint the previous result over it.
+  if ($('out').hasAttribute('aria-busy')) return;
+  // The page redraws this panel on every price refresh (every 60 s), so keep keyboard focus and open <details> across redraws.
+  // Focus is remembered by id, or by position for the id-less "Why" and "How to get safe" summaries.
+  const out = $('out'), at = document.activeElement, inOut = out.contains(at);
+  const keepId = inOut ? at.id : '', keepSummary = inOut && at.matches('details > summary') ? [...out.querySelectorAll('details > summary')].indexOf(at) : -1;
+  const open = [...out.querySelectorAll('details')].map(d => d.open);
+  drawResult(); renderTimer();
+  out.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; });
+  if (keepId) $(keepId)?.focus();
+  else if (keepSummary >= 0) out.querySelectorAll('details > summary')[keepSummary]?.focus();
+}
+function drawResult() {
   const res = current, { r } = res, [v, cls, line] = verdictOf(res), u = usdOf(res);
   const hot = res.exposed === true;
   const sat = STATS.satoshi * price.BTC;
   const rank = u > 0 ? whaleRows.filter(w => w.exposed && usdOf(w) > u).length + 2 : null; // +1 for Satoshi row
   const vs = hot && u > 0 ? `Satoshi has ${num(sat / u)}× more at risk.${whaleRows.length ? ` You'd rank #${rank} on our leaderboard.` : ''}`
     : hot && res.bal == null ? `Balance unknown until the explorers answer.` : hot ? `Same risk as Satoshi, just an empty wallet.` : `Unlike Satoshi's coins, your key isn't showing.`;
-  $('out').innerHTML = `<span class="tag ${cls}">${esc(r.chain)} · ${esc(r.type)}${res.p2pk ? ' · P2PK output' : ''}</span>
+  $('out').innerHTML = `${verdictBar(res)}${shareBlock(res)}<span class="tag ${cls}">${esc(r.chain)} · ${esc(r.type)}${res.p2pk ? ' · P2PK output' : ''}</span>
   <div class="verdict ${cls}">${lbl(v, 'l')}</div><p>${line}</p>
   ${res.p2pk ? `<p class="prompt still" aria-label="Key first public in a P2PK output at block ${num(res.p2pk.h)}, ${mon(res.p2pk.t)}${satoshiEra(res.p2pk.t) ? ', Satoshi era' : ''}">${pkLine(res.p2pk)}</p>` : ''}
   ${res.note ? `<p><b>${esc(res.note)}</b></p>` : ''}
@@ -115,6 +191,7 @@ function renderTimer() {
   else if (s && s.atLeast) { big = 'Years'; sub = 'too much history to date it'; }
   else if (current.r.type.startsWith('Raw')) { big = 'Since mined'; sub = 'P2PK puts the key in the output'; }
   el.innerHTML = `<b>${esc(big)}</b>${esc(sub)}`;
+  if ($('vsub')) $('vsub').innerHTML = vsubHtml(current);
 }
 
 /* ---------- Q-day clock ---------- */
@@ -458,6 +535,22 @@ $('srcOpen').onclick = openSources;
 $('srcClose').onclick = () => srcModal.close();
 srcModal.onclick = e => { if (e.target === srcModal) srcModal.close(); };
 if (location.hash === '#sources') openSources();
+
+/* ---------- share links: #btc:<address> ---------- */
+async function openFromHash() {
+  const p = await parseShareHash(location.hash);
+  if (p.kind === 'none') return;
+  if (p.kind === 'ok') { $('addr').value = p.a; detect(p.a); check(p.a, true); return; }
+  current = null; $('tools').hidden = true;
+  history.replaceState(null, '', location.pathname + location.search); // drop the fragment from the address bar and history entry
+  $('addr').value = ''; detect('');
+  $('check').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  $('out').innerHTML = p.kind === 'secret'
+    ? `<div class="vbar vbar--warn" role="alert">${ICON.bad}<p class="vline"><span class="vlead">Not run:</span> this link looks like a private key or seed phrase.</p><p class="vsub">We didn't check it and we cleared it from the address bar. Never paste a private key or seed phrase into a website. PQXposed only needs a public address.</p></div><p><button type="button" id="enter">Enter a public address</button></p>`
+    : `<div class="vbar vbar--na" role="alert">${ICON.na}<p class="vline"><span class="vlead">Not run:</span> that link's address isn't valid.</p><p class="vsub">${p.reason === 'testnet' ? 'It is a Bitcoin testnet address. PQXposed only checks mainnet addresses.' : p.reason === 'chain' ? "The chain in the link doesn't match the address." : 'The address in the link is not a valid Bitcoin, Ethereum or Solana address.'} Paste the address yourself to check it.</p></div><p><button type="button" id="enter">Enter a public address</button></p>`;
+  $('enter').onclick = () => $('addr').focus();
+}
+openFromHash(); addEventListener('hashchange', openFromHash);
 
 /* open the collapsed "How each chain leaks a key" when linked to */
 const openHow = () => { if (location.hash === '#how') { const d = document.querySelector('#how details'); if (d) d.open = true; } };

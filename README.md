@@ -28,6 +28,8 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 - **PQIntel** (`/intel`): curated post-quantum news with a short take on each item, per-item permalinks and an [RSS feed](https://pqxposed.vercel.app/intel/feed.xml)
 - **Live leaderboard** of the biggest exposed exchange and whale wallets, with filters
 - **Q-day clock**, **BIP-361 freeze simulator** and **share badges**
+- **Verdict first**: every result opens with a one-line answer ("Not safe:", "Safe for now:", "No private key:" or "Can't tell yet:"), decided by the same table as below
+- **Share link**: `/#btc:<address>` (also `#eth:` and `#sol:`) re-runs the check for whoever opens it. "Copy summary" copies a short plain-text verdict instead
 - **Get-safe playbook** per chain
 - **Live BTC, ETH, SOL prices** with 24h change
 
@@ -42,6 +44,8 @@ A large enough quantum computer running Shor's algorithm turns a public key into
 | Ethereum account | After the first sent transaction |
 | Ethereum contract | No private key |
 
+The verdict banner at the top of a result uses this same table; it adds no exposure rules of its own.
+
 A `1...` address also counts as exposed when the same key sits in a P2PK output on chain (Satoshi-era coins). That uses the known-keys dataset in [`data/p2pk/`](data/p2pk/README.md). If any lookup fails, the result is "Couldn't verify", never Hidden.
 
 ## Privacy
@@ -54,6 +58,7 @@ Static site plus a few stateless edge functions. No database, no accounts, no co
 - The relay only answers this site (same origin, `pqxposed.vercel.app` or localhost; add more with a comma-separated `ALLOWED_ORIGINS`, `*` wildcards allowed), forwards only the exact calls the page makes, caps the body at 2 KB and applies a best-effort per-IP rate limit. The IP is held in memory for one minute for that limit and never logged.
 - Prices (`/api/prices`, 60 s) and the leaderboard (`/api/leaderboard`, 15 min) are edge-cached. They contain public data only.
 - Anonymous page-view counts use [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy), which is cookieless and never sees an address.
+- Share links keep the address in the URL fragment (`#btc:<address>`), which browsers never send to any server. Analytics strips the fragment from every event. Anyone you send a link to can read the address, and the person who opens it looks it up on the public explorers just as if they had typed it. A fragment that looks like a private key or seed phrase is never looked up or shown, and it is cleared from the address bar.
 - PQXposed never asks you to connect a wallet or sign anything.
 
 ## Run locally
