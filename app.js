@@ -102,7 +102,7 @@ function renderResult() {
   <div class="figs"><div><b>${res.bal == null ? '–' : num(res.bal, 4) + ' ' + r.chain}</b>balance now</div><div class="${hot ? 'hot' : ''}"><b>${hot ? money(u) : '$0'}</b>at risk on Q-day</div><div class="${hot ? 'hot' : ''}" id="timer"><b>–</b>key exposed for</div></div>
   <p>${esc(vs)}</p>
   <details class="more"><summary>Why</summary><p>${esc(r.why)}</p></details>
-  <details class="more"><summary>How to get safe</summary><ol class="steps">${PLAYBOOK[r.chain].map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>
+  <details class="more"><summary>How to get safe</summary><ol class="steps">${(PLAYBOOK[r.kind] || PLAYBOOK[r.chain]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>
   <p class="src">${res.live ? `Live from ${esc(api.SOURCES[r.chain])}` : 'Offline check'} · <a href="${esc(EXPLORER[r.chain](res.a))}" target="_blank" rel="noopener">View in explorer</a></p>`;
 }
 function renderTimer() {
@@ -207,7 +207,7 @@ async function detect(v) {
   if (!r || r.err) { d.innerHTML = `<span class="det-chip bad">${esc(r ? r.err : '')}</span>`; return; }
   kp.classList.add(r.st);
   $('kpPub').textContent = KP[r.st][0]; $('kpHash').textContent = KP[r.st][1];
-  const msg = r.st === 'hot' ? 'key exposed by format alone' : r.st === 'safe' ? 'no private key' : 'needs a live check';
+  const msg = r.kind === 'taproot' ? 'Taproot: key is in the address' : r.st === 'hot' ? 'key exposed by format alone' : r.st === 'safe' ? 'no private key' : 'needs a live check';
   d.innerHTML = `<span class="det-chip">${cg(r.chain)} ${esc(r.type)} · <span class="${r.st === 'hot' ? 'hotc' : r.st === 'safe' ? 'okc' : 'midc'}">${msg}</span></span>`;
 }
 $('addr').addEventListener('input', e => { clearTimeout(detT); detT = setTimeout(() => detect(e.target.value), 120); });

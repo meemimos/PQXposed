@@ -93,7 +93,7 @@ if ($('qf')) {
       const bal = res.bal == null ? '' : `<p>Balance: <b>${esc(res.bal.toLocaleString('en', { maximumFractionDigits: 4 }))} ${esc(res.chain)}</b></p>`;
       out.innerHTML = `<div class="icheck-r"><span class="tag ${v[1]}">${esc(res.chain)} · ${esc(res.r.type)}</span>
         <p class="icheck-v ${v[1]}">${v[0] === 'Xposed' ? '<img class="stamp stamp-m" src="/xposed-stamp.png" alt="Xposed">' : esc(v[0])}</p><p>${esc(v[2])}</p>${res.note ? `<p><b>${esc(res.note)}</b></p>` : ''}${bal}
-        <h3>${res.exposed === true ? 'What to do next' : 'Stay safe'}</h3><ol class="steps">${PLAYBOOK[res.chain].map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        <h3>${res.exposed === true ? 'What to do next' : 'Stay safe'}</h3><ol class="steps">${(PLAYBOOK[res.r.kind] || PLAYBOOK[res.chain]).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
         <p class="hint"><a href="/#check" class="hotc"><b>Full report with Q-day clock and share badge <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></b></a> · <a href="/#safe">All playbooks</a></p></div>`;
     } catch (err) { out.innerHTML = `<p class="err">Check failed: ${esc(err.message)}</p>`; }
     finally { $('qgo').disabled = false; }
