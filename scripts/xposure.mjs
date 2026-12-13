@@ -87,10 +87,20 @@ const r0 = x => Math.round(x), r1 = x => Math.round(x * 10) / 10;
 const today = new Date().toISOString().slice(0, 10);
 const gn = JSON.parse(await readFile(new URL('btc-glassnode.json', DIR), 'utf8')).points.filter(p => p.d <= today).at(-1);
 
-// SOL is optional: if no RPC answers getLargestAccounts, keep the last good SOL figures (marked stale).
+// Each source is optional: if prices, ETH or SOL fail (timeout, RPC error), keep the last good figures
+// (ETH and SOL marked stale) so one slow chain never stops the whole daily run.
 const prevRows = JSON.parse(await readFile(new URL('history.json', DIR), 'utf8'));
-const lastSol = prevRows.map(h => h.sol).filter(x => x && !x.stale).at(-1) || null;
-const [px, e, s] = await Promise.all([prices(), eth(), sol().catch(err => { console.warn('SOL skipped:', err.message); return lastSol && { ...lastSol, stale: true }; })]);
+const lastGood = k => prevRows.map(h => h[k]).filter(x => x && !x.stale).at(-1) || null;
+const fallback = (name, last) => err => {
+  console.warn(`::warning::${name} skipped: ${err.message}`);
+  return last && { ...last, stale: true };
+};
+const [px, e, s] = await Promise.all([
+  prices().catch(err => { console.warn(`::warning::Prices skipped: ${err.message}`); return prevRows.at(-1)?.px; }),
+  eth().catch(fallback('ETH', lastGood('eth'))),
+  sol().catch(fallback('SOL', lastGood('sol'))),
+]);
+if (!px || !e) throw new Error('No prices or ETH figures, and no earlier ones to fall back on');
 const row = {
   d: today, m: 1, px,
   btc: { exp: gn.btc, pct: gn.pct, asOf: gn.d, src: gn.src },

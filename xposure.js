@@ -37,7 +37,7 @@ $('usd').textContent = money(L.usd);
 const prev = hist.find(h => h.d >= new Date(Date.parse(L.d) - 30 * 864e5).toISOString().slice(0, 10));
 if (prev && prev !== L) { const d = (L.usd - prev.usd) / prev.usd * 100; $('chg').innerHTML = `<b class="hotc">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}% in 30 days</b>`; }
 $('kBtc').textContent = `${amt(L.btc.exp)} BTC`; $('kBtcS').textContent = `${L.btc.pct}% of supply · Glassnode`;
-$('kEth').textContent = `${amt(L.eth.exp)} ETH`; $('kEthS').textContent = `${L.eth.pct}% of wallet ETH, top ${L.eth.n}`;
+$('kEth').textContent = `${amt(L.eth.exp)} ETH`; $('kEthS').textContent = `${L.eth.pct}% of wallet ETH, top ${L.eth.n}${L.eth.stale ? ' · not refreshed today' : ''}`;
 if (L.sol) { $('kSol').textContent = `${amt(L.sol.exp)} SOL`; $('kSolS').textContent = `${L.sol.pct}% of top ${L.sol.n}${L.sol.stale ? ' · not refreshed today' : ''}`; } else { $('kSol').textContent = '~100%'; $('kSolS').textContent = 'by design · measurement coming soon'; }
 
 const g = gn.points.filter(p => p.d <= L.d).at(-1);
@@ -60,7 +60,7 @@ const series = unit => {
   const btcPts = [...gn.points.filter(p => p.d < hist[0].d).map(p => ({ d: p.d, pct: p.pct, usd: null })), ...hist.map(h => ({ d: h.d, pct: h.btc.pct, usd: h.btc.exp * h.px.BTC }))];
   return [
     ['btc', 'BTC', btcPts],
-    ['eth', 'ETH', hist.map(h => ({ d: h.d, pct: h.eth.pct, usd: h.eth.exp * h.px.ETH }))],
+    ['eth', 'ETH', hist.filter(h => h.eth && !h.eth.stale).map(h => ({ d: h.d, pct: h.eth.pct, usd: h.eth.exp * h.px.ETH }))],
     ['p2pk', 'BTC P2PK', (pv?.points || []).map(p => ({ d: p.d, pct: p.pct, usd: (hist.find(h => h.d === p.d) || L).px.BTC * p.btc }))],
     ['sol', 'SOL', hist.filter(h => h.sol && !h.sol.stale).map(h => ({ d: h.d, pct: h.sol.pct, usd: h.sol.exp * h.px.SOL }))],
   ].map(([k, n, pts]) => [k, n, pts.filter(p => p[unit] != null)]);
