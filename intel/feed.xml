@@ -5,8 +5,161 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Bitcoin has bounced from its lows, but history suggests the recovery could take months</title>
+<link>https://www.coindesk.com/markets/2026/12/10/bitcoin-has-bounced-from-its-lows-but-history-suggests-the-recovery-could-take-months</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-bitcoin-has-bounced-from-its-lows-but-history</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week</title>
+<link>https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-bitcoin-holders-moved-30b-out-of-quantum-vulnerable</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Bitcoin&apos;s &apos;SHRINCS&apos; quantum plan could actually shrink wallet security, one crypto CEO warns</title>
+<link>https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-bitcoin-s-shrincs-quantum-plan-could-actually-shrink</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Golditree: A modular, non-coercive soft-fork proposal for hardening Bitcoin cryptography (6 Draft BIPs + BIP-54)</title>
+<link>https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-golditree-a-modular-non-coercive-soft-fork-proposal</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Hiding PQC delegation in EC private keys</title>
+<link>https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-hiding-pqc-delegation-in-ec-private-keys</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>OP_ROTATEKEYVERIFY: Making address reuse safe against slow quantum/ai attacks</title>
+<link>https://delvingbitcoin.org/t/op-rotatekeyverify-making-address-reuse-safe-against-slow-quantum-ai-attacks/3686</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-op-rotatekeyverify-making-address-reuse-safe-against-slow</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>P2QOP: a gated Schnorr leaf and a hash-based one-time key in one output</title>
+<link>https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-p2qop-a-gated-schnorr-leaf-and-a-hash</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Peter Schiff Debates Bitcoin’s Post-Quantum Future</title>
+<link>https://bitcoinmagazine.com/videos/peter-schiff-debates-bitcoins-post-quantum-future</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-peter-schiff-debates-bitcoin-s-post-quantum-future</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Recovering PSBT approval state after wallet or coordinator loss</title>
+<link>https://delvingbitcoin.org/t/recovering-psbt-approval-state-after-wallet-or-coordinator-loss/3676</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-recovering-psbt-approval-state-after-wallet-or-coordinator</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 14 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Transparent hash-based STARK aggregation for post-quantum ERC-4337 smart accounts on today&apos;s EVM (zero-dependency Rust prover + Solidity verifier)</title>
+<link>https://ethresear.ch/t/transparent-hash-based-stark-aggregation-for-post-quantum-erc-4337-smart-accounts-on-todays-evm-zero-dependency-rust-prover-solidity-verifier/26431</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-transparent-hash-based-stark-aggregation-for-post-quantum</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 14 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
+<item>
+<title>Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin</title>
+<link>https://arxiv.org/abs/2612.17500v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-beyond-cryptographic-vulnerability-the-economic-limits-of-quantum</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 10 Dec 2026)</description>
+<category>BTC</category>
+<category>research</category>
+</item>
+<item>
+<title>Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness</title>
+<link>https://arxiv.org/abs/2612.17780v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-localizing-post-quantum-tls-authentication-overhead-in-tls</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 10 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>A security warning about the BN254 curve</title>
+<link>https://blog.ethereum.org/en/2026/12/06/bn254-security-warning</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-06-a-security-warning-about-the-bn254-curve</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Foundation Blog, 6 Dec 2026)</description>
+<category>ETH</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Short Signature-Free Transactions in Byzantine Consensus</title>
+<link>https://arxiv.org/abs/2612.07696v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-04-short-signature-free-transactions-in-byzantine-consensus</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 4 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>Exposure of Virtual Asset Service Providers to Quantum Cryptanalysis: A Comparative Analysis with the Banking System and Public Blockchains in Brazil and the Un</title>
+<link>https://arxiv.org/abs/2612.02245v2</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-01-exposure-of-virtual-asset-service-providers-to-quantum</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 1 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
 <item>
 <title>SLH-DSA-SHA2-128s on EVM: Conformance Negative Vectors and a Reproducible Differential Benchmark (Pure Solidity, Circle Arc, and Draft EIP-8538</title>
 <link>https://ethresear.ch/t/slh-dsa-sha2-128s-on-evm-conformance-negative-vectors-and-a-reproducible-differential-benchmark-pure-solidity-circle-arc-and-draft-eip-8538/26423</link>

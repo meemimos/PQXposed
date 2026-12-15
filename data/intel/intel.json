@@ -1540,5 +1540,323 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-14-golditree-a-modular-non-coercive-soft-fork-proposal",
+    "title": "Golditree: A modular, non-coercive soft-fork proposal for hardening Bitcoin cryptography (6 Draft BIPs + BIP-54)",
+    "url": "https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-p2qop-a-gated-schnorr-leaf-and-a-hash",
+    "title": "P2QOP: a gated Schnorr leaf and a hash-based one-time key in one output",
+    "url": "https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-op-rotatekeyverify-making-address-reuse-safe-against-slow",
+    "title": "OP_ROTATEKEYVERIFY: Making address reuse safe against slow quantum/ai attacks",
+    "url": "https://delvingbitcoin.org/t/op-rotatekeyverify-making-address-reuse-safe-against-slow-quantum-ai-attacks/3686",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-beyond-cryptographic-vulnerability-the-economic-limits-of-quantum",
+    "title": "Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin",
+    "url": "https://arxiv.org/abs/2612.17500v1",
+    "source": "arXiv",
+    "date": "2026-12-10",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-transparent-hash-based-stark-aggregation-for-post-quantum",
+    "title": "Transparent hash-based STARK aggregation for post-quantum ERC-4337 smart accounts on today's EVM (zero-dependency Rust prover + Solidity verifier)",
+    "url": "https://ethresear.ch/t/transparent-hash-based-stark-aggregation-for-post-quantum-erc-4337-smart-accounts-on-todays-evm-zero-dependency-rust-prover-solidity-verifier/26431",
+    "source": "Ethereum Research",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-localizing-post-quantum-tls-authentication-overhead-in-tls",
+    "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
+    "url": "https://arxiv.org/abs/2612.17780v1",
+    "source": "arXiv",
+    "date": "2026-12-10",
+    "added": "2026-12-15",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-recovering-psbt-approval-state-after-wallet-or-coordinator",
+    "title": "Recovering PSBT approval state after wallet or coordinator loss",
+    "url": "https://delvingbitcoin.org/t/recovering-psbt-approval-state-after-wallet-or-coordinator-loss/3676",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-hiding-pqc-delegation-in-ec-private-keys",
+    "title": "Hiding PQC delegation in EC private keys",
+    "url": "https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-peter-schiff-debates-bitcoin-s-post-quantum-future",
+    "title": "Peter Schiff Debates Bitcoin’s Post-Quantum Future",
+    "url": "https://bitcoinmagazine.com/videos/peter-schiff-debates-bitcoins-post-quantum-future",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-04-short-signature-free-transactions-in-byzantine-consensus",
+    "title": "Short Signature-Free Transactions in Byzantine Consensus",
+    "url": "https://arxiv.org/abs/2612.07696v1",
+    "source": "arXiv",
+    "date": "2026-12-04",
+    "added": "2026-12-15",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-bitcoin-s-shrincs-quantum-plan-could-actually-shrink",
+    "title": "Bitcoin's 'SHRINCS' quantum plan could actually shrink wallet security, one crypto CEO warns",
+    "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns",
+    "source": "CoinDesk",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-01-exposure-of-virtual-asset-service-providers-to-quantum",
+    "title": "Exposure of Virtual Asset Service Providers to Quantum Cryptanalysis: A Comparative Analysis with the Banking System and Public Blockchains in Brazil and the Un",
+    "url": "https://arxiv.org/abs/2612.02245v2",
+    "source": "arXiv",
+    "date": "2026-12-01",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-bitcoin-has-bounced-from-its-lows-but-history",
+    "title": "Bitcoin has bounced from its lows, but history suggests the recovery could take months",
+    "url": "https://www.coindesk.com/markets/2026/12/10/bitcoin-has-bounced-from-its-lows-but-history-suggests-the-recovery-could-take-months",
+    "source": "CoinDesk",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-bitcoin-holders-moved-30b-out-of-quantum-vulnerable",
+    "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
+    "url": "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-14",
+    "added": "2026-12-15",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-06-a-security-warning-about-the-bn254-curve",
+    "title": "A security warning about the BN254 curve",
+    "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+    "source": "Ethereum Foundation Blog",
+    "date": "2026-12-06",
+    "added": "2026-12-15",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
