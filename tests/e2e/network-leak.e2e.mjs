@@ -195,9 +195,9 @@ for (const [name, [code, where]] of Object.entries(CANARIES)) {
   });
 }
 
-test('monitor canary: a secret in the page fragment is fine for the page but is caught when analytics reports the URL', { timeout: 30000 }, async () => {
+test('a secret in the page fragment never reaches analytics: va(\'beforeSend\') strips it', { timeout: 30000 }, async () => {
   // The real Vercel script POSTs location.href, fragment included, to /_vercel/insights/view.
-  // A share link that keeps an address in the fragment must strip it with va('beforeSend').
+  // analytics.js (PQX45) strips the fragment with va('beforeSend'), which the stand-in honours.
   const secret = BIP84.receive[0].p2wpkh;
   const s = await session({ mode: 'strict', secrets: asSecrets([secret]) });
   try {
@@ -206,6 +206,6 @@ test('monitor canary: a secret in the page fragment is fine for the page but is 
     await s.monitor.checkPage(s.page, site.origin);
     await s.monitor.done();
     assert.deepEqual(s.monitor.findings.filter(h => h.kind === 'page-url'), []);
-    assert.ok(s.monitor.findings.some(h => h.kind === 'request' && h.path === '/_vercel/insights/view' && h.where === 'body'), 'analytics body was not flagged');
+    assert.deepEqual(s.monitor.findings.filter(h => h.kind === 'request'), [], 'analytics sent the fragment');
   } finally { await s.context.close(); }
 });
