@@ -1858,5 +1858,320 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-15-quality-assurance-in-bitcoin-s-post-quantum-efforts",
+    "title": "Quality Assurance in Bitcoin's Post-Quantum Efforts",
+    "url": "https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-tripwire-vault-an-application-layer-opt-in-mechanism",
+    "title": "Tripwire Vault - An application-layer, opt-in mechanism for disabling ECC spending paths",
+    "url": "https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-who-authorized-the-key-that-signed-this-transaction",
+    "title": "Who authorized the key that signed this transaction?",
+    "url": "https://ethresear.ch/t/who-authorized-the-key-that-signed-this-transaction/26439",
+    "source": "Ethereum Research",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-avxmike-accelerating-mike-with-avx-512-on-x86",
+    "title": "AVXMIKE: Accelerating MIKE with AVX-512 on x86 Processors",
+    "url": "https://arxiv.org/abs/2612.21485v1",
+    "source": "arXiv",
+    "date": "2026-12-14",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-benchmarking-hybrid-signatures-resource-costs-security-applicability-a",
+    "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
+    "url": "https://arxiv.org/abs/2612.21855v1",
+    "source": "arXiv",
+    "date": "2026-12-14",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data",
+    "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and other tokenized funds on Ethereum",
+    "url": "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426",
+    "source": "The Block",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-16-rushing-to-quantum-safe-wallets-isn-t-worth",
+    "title": "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
+    "url": "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-16",
+    "added": "2026-12-16",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-bip-360-minor-change-to-p2mr-witness-detail",
+    "title": "BIP 360: Minor change to P2MR witness detail size explanation (#2406)",
+    "url": "https://github.com/bitcoin/bips/commit/c383715916d7c25d3840c9689b9c03eb00cfbfe4",
+    "source": "bitcoin/bips",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-a-directory-of-post-quantum-proposals-and-prototypes",
+    "title": "A directory of post-quantum proposals and prototypes (pqbitcoin.fans)",
+    "url": "https://delvingbitcoin.org/t/a-directory-of-post-quantum-proposals-and-prototypes-pqbitcoin-fans/3703",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-what-should-native-slh-dsa-verification-cost-timings",
+    "title": "What should native SLH-DSA verification cost? Timings on three CPUs and hash counts for all twelve FIPS 205 parameter sets",
+    "url": "https://ethresear.ch/t/what-should-native-slh-dsa-verification-cost-timings-on-three-cpus-and-hash-counts-for-all-twelve-fips-205-parameter-sets/26443",
+    "source": "Ethereum Research",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-circle-sets-march-2027-target-to-make-usdc",
+    "title": "Circle sets March 2027 target to make USDC, core product keys quantum-safe",
+    "url": "https://www.theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418",
+    "source": "The Block",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-zcash-is-preparing-to-go-quantum-resistant-here",
+    "title": "Zcash Is Preparing to Go Quantum-Resistant: Here's How",
+    "url": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
+    "source": "Decrypt",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-15-yale-cryptographer-reveals-new-method-to-make-your",
+    "title": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
+    "url": "https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-15",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-subject-question-about-the-technical-direction-of-bitcoin",
+    "title": "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade",
+    "url": "https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-14",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-quhash-an-efficient-hash-based-utxo-commitment",
+    "title": "QuHash: An efficient hash-based UTXO commitment",
+    "url": "https://delvingbitcoin.org/t/quhash-an-efficient-hash-based-utxo-commitment/3544",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-11",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
