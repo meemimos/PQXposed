@@ -57,10 +57,9 @@ test('empty but exposed address: do not receive there again', async () => {
     const tr = await check(TAPROOT, mock);
     assert.equal(tr.bal, 0);
     assert.deepEqual(adviceState(tr), ['emptyExposed']);
-    assert.deepEqual(adviceFor(tr).steps, [ADVICE.emptyExposed, ...PLAYBOOK.BTC]);
+    assert.deepEqual(adviceFor(tr).steps, [ADVICE.emptyExposed, ...PLAYBOOK.taproot]);
     assert.ok(!adviceFor(tr).steps.some(s => /Send these funds/.test(s)));
   }
-  assert.deepEqual(adviceState({ state: 'taproot_exposed', bal: 0 }), []);
 });
 
 test('Taproot with funds, or with an unknown balance, still gets the send-to-bc1q line', async () => {
@@ -121,33 +120,15 @@ test('tailored advice comes first, followed by the full chain playbook', async (
   const res = await check(TAPROOT, { btc: stats(5e8, 0, 0, 1) });
   const a = adviceFor(res);
   assert.equal(a.tailored, 1);
-  assert.deepEqual(a.steps.slice(1), PLAYBOOK.BTC);
+  assert.deepEqual(a.steps.slice(1), PLAYBOOK.taproot);
 });
 
-test('the taproot_exposed state from assess() maps to the Taproot advice', async () => {
-  assert.equal(ADVICE.taproot_exposed, ADVICE.taproot);
+test('Taproot gets its own playbook from r.kind; other BTC types keep the chain playbook', async () => {
   const res = await check(TAPROOT, { btc: stats(5e8, 0, 0, 1) });
-  assert.deepEqual(adviceState({ ...res, state: 'taproot_exposed' }), ['taproot']);
-  // Even without the address-type check, the state alone picks the Taproot advice.
-  const viaState = { a: TAPROOT, chain: 'BTC', exposed: true, bal: 5, state: 'taproot_exposed', r: { chain: 'BTC', type: 'Unknown', st: 'hot' } };
-  assert.deepEqual(adviceState(viaState), ['taproot']);
-  assert.match(adviceFor(viaState).steps[0], /fresh bc1q address, not another bc1p/);
-  assert.deepEqual(adviceFor({ state: 'taproot_exposed' }).steps, [ADVICE.taproot, ...PLAYBOOK.BTC]);
-  assert.deepEqual(Object.keys(PLAYBOOK), ['BTC', 'ETH', 'SOL']);
-  assert.ok(Object.values(PLAYBOOK).every(v => Array.isArray(v) && v.every(x => typeof x === 'string')), 'PLAYBOOK shape unchanged');
-});
-
-test('a state-specific playbook (PLAYBOOK[r.st]) wins over the chain playbook', async () => {
-  const res = await check(TAPROOT, { btc: stats(5e8, 0, 0, 1) });
-  const state = { ...res, r: { ...res.r, st: 'taproot_exposed' } };
-  assert.deepEqual(adviceFor(state).steps, [ADVICE.taproot, ...PLAYBOOK.BTC], 'no state entry yet: chain playbook');
-  PLAYBOOK.taproot_exposed = ['Move these coins to a fresh bc1q address.', 'Stop receiving to bc1p addresses.'];
-  try {
-    assert.deepEqual(adviceState(state), ['taproot']);
-    assert.deepEqual(adviceFor(state), { tailored: 1, steps: [ADVICE.taproot, ...PLAYBOOK.taproot_exposed] });
-    assert.deepEqual(adviceFor(res).steps.slice(1), PLAYBOOK.BTC, 'plain hot state still gets the chain playbook');
-    assert.deepEqual(adviceFor({ ...res, state: 'taproot_exposed' }).steps.slice(1), PLAYBOOK.taproot_exposed, 'top-level state works too');
-  } finally { delete PLAYBOOK.taproot_exposed; }
+  assert.equal(res.r.kind, 'taproot');
+  assert.deepEqual(adviceFor(res), { tailored: 1, steps: [ADVICE.taproot, ...PLAYBOOK.taproot] });
+  assert.deepEqual(adviceFor({ ...res, r: { ...res.r, kind: undefined, type: 'Unknown' } }).steps, PLAYBOOK.BTC, 'no kind: chain playbook');
+  assert.deepEqual(adviceFor({ state: 'hot' }).steps, [], 'no result, no chain: nothing');
   // Inherited keys such as toString never count as a playbook.
-  assert.deepEqual(adviceFor({ ...res, r: { ...res.r, st: 'toString' } }).steps.slice(1), PLAYBOOK.BTC);
+  assert.deepEqual(adviceFor({ ...res, r: { ...res.r, kind: 'toString' } }).steps.slice(1), PLAYBOOK.BTC);
 });
