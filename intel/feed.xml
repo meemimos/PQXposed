@@ -8,6 +8,26 @@
 <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>A case for standardizing the Taproot annex: BitVM watchtower proofs</title>
+<link>https://delvingbitcoin.org/t/a-case-for-standardizing-the-taproot-annex-bitvm-watchtower-proofs/3748</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-16-a-case-for-standardizing-the-taproot-annex-bitvm</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 16 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Crypto insurers could scrutinize post-quantum plans at next renewals</title>
+<link>https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-16-crypto-insurers-could-scrutinize-post-quantum-plans-at</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 16 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
 <title>Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says</title>
 <link>https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
 <guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-16-rushing-to-quantum-safe-wallets-isn-t-worth</guid>
@@ -15,6 +35,16 @@
 <source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
 <description>TODO (Cointelegraph, 16 Dec 2026)</description>
 <category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Zcash updates Zebra, clears key hurdle for quantum-resistant payments</title>
+<link>https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-16-zcash-updates-zebra-clears-key-hurdle-for-quantum</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 16 Dec 2026)</description>
+<category>ALL</category>
 <category>industry</category>
 </item>
 <item>
@@ -128,6 +158,17 @@
 <category>research</category>
 </item>
 <item>
+<title>Batch-verifying 128 FIPS 205 SLH-DSA signatures in one STARK proof on Ethereum mainnet (38.3k gas/sig)</title>
+<link>https://ethresear.ch/t/batch-verifying-128-fips-205-slh-dsa-signatures-in-one-stark-proof-on-ethereum-mainnet-38-3k-gas-sig/26431</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-batch-verifying-128-fips-205-slh-dsa-signatures</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 14 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
+<item>
 <title>Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs</title>
 <link>https://arxiv.org/abs/2612.21855v1</link>
 <guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-14-benchmarking-hybrid-signatures-resource-costs-security-applicability-a</guid>
@@ -154,6 +195,66 @@
 <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
 <source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
 <description>TODO (Delving Bitcoin, 11 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears</title>
+<link>https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-11-zcash-activates-quantum-resistant-signatures-on-testnet-as</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 11 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>QuHash: A Hash-Based Incremental Set Commitment</title>
+<link>https://arxiv.org/abs/2612.16808v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-10-quhash-a-hash-based-incremental-set-commitment</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 10 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>bip360: clarify tree roots and depth-zero rationale</title>
+<link>https://github.com/bitcoin/bips/commit/59520473c15be207f36155a0c83f0351de260436</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-05-bip360-clarify-tree-roots-and-depth-zero-rationale</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 5 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>bip360: qualify witness size comparisons</title>
+<link>https://github.com/bitcoin/bips/commit/e635387272fa381567967078a850d47a7e37d6ba</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-04-bip360-qualify-witness-size-comparisons</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 4 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>bip360: restore depth-zero Script execution</title>
+<link>https://github.com/bitcoin/bips/commit/19fd0174b11aaaf31b724c9ba3e5d5a026d4c2ad</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-04-bip360-restore-depth-zero-script-execution</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 4 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>bip360: exit nonzero when a test vector fails</title>
+<link>https://github.com/bitcoin/bips/commit/f40146f416eb5a578b36c0abdc3df160f6b59ce9</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-03-bip360-exit-nonzero-when-a-test-vector-fails</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 3 Dec 2026)</description>
 <category>BTC</category>
 <category>protocol</category>
 </item>

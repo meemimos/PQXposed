@@ -2173,5 +2173,216 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-16-a-case-for-standardizing-the-taproot-annex-bitvm",
+    "title": "A case for standardizing the Taproot annex: BitVM watchtower proofs",
+    "url": "https://delvingbitcoin.org/t/a-case-for-standardizing-the-taproot-annex-bitvm-watchtower-proofs/3748",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-16",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-14-batch-verifying-128-fips-205-slh-dsa-signatures",
+    "title": "Batch-verifying 128 FIPS 205 SLH-DSA signatures in one STARK proof on Ethereum mainnet (38.3k gas/sig)",
+    "url": "https://ethresear.ch/t/batch-verifying-128-fips-205-slh-dsa-signatures-in-one-stark-proof-on-ethereum-mainnet-38-3k-gas-sig/26431",
+    "source": "Ethereum Research",
+    "date": "2026-12-14",
+    "added": "2026-12-16",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-16-crypto-insurers-could-scrutinize-post-quantum-plans-at",
+    "title": "Crypto insurers could scrutinize post-quantum plans at next renewals",
+    "url": "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-16",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-10-quhash-a-hash-based-incremental-set-commitment",
+    "title": "QuHash: A Hash-Based Incremental Set Commitment",
+    "url": "https://arxiv.org/abs/2612.16808v1",
+    "source": "arXiv",
+    "date": "2026-12-10",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-16-zcash-updates-zebra-clears-key-hurdle-for-quantum",
+    "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
+    "url": "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-16",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-11-zcash-activates-quantum-resistant-signatures-on-testnet-as",
+    "title": "Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears",
+    "url": "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears",
+    "source": "Decrypt",
+    "date": "2026-12-11",
+    "added": "2026-12-16",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-05-bip360-clarify-tree-roots-and-depth-zero-rationale",
+    "title": "bip360: clarify tree roots and depth-zero rationale",
+    "url": "https://github.com/bitcoin/bips/commit/59520473c15be207f36155a0c83f0351de260436",
+    "source": "bitcoin/bips",
+    "date": "2026-12-05",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-04-bip360-qualify-witness-size-comparisons",
+    "title": "bip360: qualify witness size comparisons",
+    "url": "https://github.com/bitcoin/bips/commit/e635387272fa381567967078a850d47a7e37d6ba",
+    "source": "bitcoin/bips",
+    "date": "2026-12-04",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-04-bip360-restore-depth-zero-script-execution",
+    "title": "bip360: restore depth-zero Script execution",
+    "url": "https://github.com/bitcoin/bips/commit/19fd0174b11aaaf31b724c9ba3e5d5a026d4c2ad",
+    "source": "bitcoin/bips",
+    "date": "2026-12-04",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-03-bip360-exit-nonzero-when-a-test-vector-fails",
+    "title": "bip360: exit nonzero when a test vector fails",
+    "url": "https://github.com/bitcoin/bips/commit/f40146f416eb5a578b36c0abdc3df160f6b59ce9",
+    "source": "bitcoin/bips",
+    "date": "2026-12-03",
+    "added": "2026-12-16",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
