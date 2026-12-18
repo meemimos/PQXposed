@@ -2701,5 +2701,321 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-17-zero-dkg-hash-only-post-quantum-threshold-quorums",
+    "title": "Zero-DKG Hash-Only Post-Quantum Threshold Quorums on Today's EVM (4.69M gas, t*=5 break-even)",
+    "url": "https://ethresear.ch/t/zero-dkg-hash-only-post-quantum-threshold-quorums-on-todays-evm-4-69m-gas-t-5-break-even/26464",
+    "source": "Ethereum Research",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-measuring-the-network-cost-of-post-quantum-signatures",
+    "title": "Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core",
+    "url": "https://arxiv.org/abs/2612.28210v1",
+    "source": "arXiv",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-waystone-bitcoin-cryptography-upgrade-proposal",
+    "title": "Waystone: Bitcoin cryptography upgrade proposal",
+    "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-bitcoin-developers-pitch-waystone-to-guard-against-quantum",
+    "title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers",
+    "url": "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
+    "source": "CoinDesk",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-coinbase-s-base-enlists-aave-uniswap-and-31",
+    "title": "Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats",
+    "url": "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
+    "source": "CoinDesk",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-erc-8556-post-quantum-privacy-pool-for-ethereum",
+    "title": "ERC-8556: Post-Quantum Privacy Pool for Ethereum",
+    "url": "https://ethresear.ch/t/erc-8556-post-quantum-privacy-pool-for-ethereum/26467",
+    "source": "Ethereum Research",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-base-forms-quantum-security-group-with-coinbase-ledger",
+    "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
+    "url": "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-bitcoin-developers-unveil-waystone-to-protect-btc-from",
+    "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
+    "url": "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-jpmorgan-says-quantum-fears-turn-bitcoin-traders-extremely",
+    "title": "JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more",
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033",
+    "source": "The Block",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-binance-lays-out-post-quantum-plan-with-infrastructure",
+    "title": "Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M funding",
+    "url": "https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008",
+    "source": "The Block",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-crypto-firms-make-case-for-flexibility-in-ethereum",
+    "title": "Crypto firms make case for flexibility in Ethereum’s quantum upgrade",
+    "url": "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-18",
+    "added": "2026-12-18",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-avalanche-unveils-quill-to-bring-post-quantum-security",
+    "title": "Avalanche unveils Quill to bring post-quantum security to multisig wallets",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835",
+    "source": "The Block",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of",
+    "title": "Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903",
+    "source": "The Block",
+    "date": "2026-12-17",
+    "added": "2026-12-18",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-04-bip360-bound-sibling-subtrees-by-depth-in-compute",
+    "title": "bip360: bound sibling subtrees by depth in compute_control_block",
+    "url": "https://github.com/bitcoin/bips/commit/a29e62496ea617263ed12548ed90e4f65299d5f4",
+    "source": "bitcoin/bips",
+    "date": "2026-12-04",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-04-bip360-accept-an-empty-leaf-script-in-p2mr",
+    "title": "bip360: accept an empty leaf script in p2mr.py",
+    "url": "https://github.com/bitcoin/bips/commit/10a1d59541bf33fe8e71523274d61f21fb2aa2e9",
+    "source": "bitcoin/bips",
+    "date": "2026-12-04",
+    "added": "2026-12-18",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]

@@ -5,8 +5,159 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Bitcoin developers pitch &apos;Waystone&apos; to guard against quantum computers</title>
+<link>https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-bitcoin-developers-pitch-waystone-to-guard-against-quantum</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft</title>
+<link>https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-bitcoin-developers-unveil-waystone-to-protect-btc-from</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Crypto firms make case for flexibility in Ethereum’s quantum upgrade</title>
+<link>https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-crypto-firms-make-case-for-flexibility-in-ethereum</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 18 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>ERC-8556: Post-Quantum Privacy Pool for Ethereum</title>
+<link>https://ethresear.ch/t/erc-8556-post-quantum-privacy-pool-for-ethereum/26467</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-erc-8556-post-quantum-privacy-pool-for-ethereum</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 18 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more</title>
+<link>https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-jpmorgan-says-quantum-fears-turn-bitcoin-traders-extremely</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Avalanche unveils Quill to bring post-quantum security to multisig wallets</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-avalanche-unveils-quill-to-bring-post-quantum-security</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 17 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Base forms quantum security group with Coinbase, Ledger and Uniswap</title>
+<link>https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-base-forms-quantum-security-group-with-coinbase-ledger</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 17 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M funding</title>
+<link>https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-binance-lays-out-post-quantum-plan-with-infrastructure</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 17 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats</title>
+<link>https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-coinbase-s-base-enlists-aave-uniswap-and-31</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 17 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core</title>
+<link>https://arxiv.org/abs/2612.28210v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-measuring-the-network-cost-of-post-quantum-signatures</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 17 Dec 2026)</description>
+<category>BTC</category>
+<category>research</category>
+</item>
+<item>
+<title>Waystone: Bitcoin cryptography upgrade proposal</title>
+<link>https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-waystone-bitcoin-cryptography-upgrade-proposal</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 17 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 17 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Zero-DKG Hash-Only Post-Quantum Threshold Quorums on Today&apos;s EVM (4.69M gas, t*=5 break-even)</title>
+<link>https://ethresear.ch/t/zero-dkg-hash-only-post-quantum-threshold-quorums-on-todays-evm-4-69m-gas-t-5-break-even/26464</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-17-zero-dkg-hash-only-post-quantum-threshold-quorums</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 17 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>bip360: accept an empty leaf script in p2mr.py</title>
+<link>https://github.com/bitcoin/bips/commit/10a1d59541bf33fe8e71523274d61f21fb2aa2e9</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-04-bip360-accept-an-empty-leaf-script-in-p2mr</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 4 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>bip360: bound sibling subtrees by depth in compute_control_block</title>
+<link>https://github.com/bitcoin/bips/commit/a29e62496ea617263ed12548ed90e4f65299d5f4</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-04-bip360-bound-sibling-subtrees-by-depth-in-compute</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 4 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
 <item>
 <title>BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin’s cryptography, and more</title>
 <link>https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864</link>
