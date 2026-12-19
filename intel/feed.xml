@@ -5,8 +5,149 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>bip360: clarify tree hashing and script validation (#2413)</title>
+<link>https://github.com/bitcoin/bips/commit/1520e170e6a3754924acaf6402bfb400a0f51c7b</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-bip360-clarify-tree-hashing-and-script-validation-2413</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (bitcoin/bips, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 18 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’</title>
+<link>https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-bittensor-upgrades-to-quantum-resistant-signatures-with-emergency</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 18 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Ethereum developers dump 20 Hegota proposals to prioritize post-quantum security</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-ethereum-developers-dump-20-hegota-proposals-to-prioritize</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 18 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Is public-key confidentiality desirable, important, or even possible?</title>
+<link>https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-is-public-key-confidentiality-desirable-important-or-even</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target</title>
+<link>https://bitcoinmagazine.com/news/jpmorgan-says-bitcoin-positioning-bearish</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-jpmorgan-says-bitcoin-positioning-turns-bearish-on-quantum</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>leanFAEST: FAEST Post-Quantum Signature in leanVM</title>
+<link>https://ethresear.ch/t/leanfaest-faest-post-quantum-signature-in-leanvm/26475</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-leanfaest-faest-post-quantum-signature-in-leanvm</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 18 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Marty Bent: The Real Endgame Behind the AI and Quantum Panic</title>
+<link>https://bitcoinmagazine.com/videos/marty-bent-the-real-endgame-behind-the-ai-and-quantum-panic</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-marty-bent-the-real-endgame-behind-the-ai</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Pricing EIP-8563 (KECCAKF1600) for ZK-EVMs and Hegota SHAKE256-320: The 17W/4 Coupling Invariant</title>
+<link>https://ethresear.ch/t/pricing-eip-8563-keccakf1600-for-zk-evms-and-hegota-shake256-320-the-17w-4-coupling-invariant/26474</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-pricing-eip-8563-keccakf1600-for-zk-evms-and</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 18 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>SHRINCS SF+SL Key Review</title>
+<link>https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-shrincs-sf-sl-key-review</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>SHRINCS Signing Performance on Hardware Wallets</title>
+<link>https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-shrincs-signing-performance-on-hardware-wallets</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>SHRINCS/SLH-DSA: How to &apos;Splain your RandGen</title>
+<link>https://delvingbitcoin.org/t/shrincs-slh-dsa-how-to-splain-your-randgen/3810</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-shrincs-slh-dsa-how-to-splain-your-randgen</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>SLH-DSA Capability Fragments: delegated spending classes inside standard FIPS 205 signatures</title>
+<link>https://ethresear.ch/t/slh-dsa-capability-fragments-delegated-spending-classes-inside-standard-fips-205-signatures/26471</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-slh-dsa-capability-fragments-delegated-spending-classes-inside</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 18 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
+<item>
+<title>Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades</title>
+<link>https://bitcoinmagazine.com/videos/tyler-evans-institutional-capital-will-come-only-after-bitcoin-upgrades</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-18-tyler-evans-institutional-capital-will-come-only-after</guid>
+<pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 18 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
 <item>
 <title>Bitcoin developers pitch &apos;Waystone&apos; to guard against quantum computers</title>
 <link>https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers</link>

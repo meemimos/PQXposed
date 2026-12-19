@@ -3017,5 +3017,300 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-18-is-public-key-confidentiality-desirable-important-or-even",
+    "title": "Is public-key confidentiality desirable, important, or even possible?",
+    "url": "https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-slh-dsa-capability-fragments-delegated-spending-classes-inside",
+    "title": "SLH-DSA Capability Fragments: delegated spending classes inside standard FIPS 205 signatures",
+    "url": "https://ethresear.ch/t/slh-dsa-capability-fragments-delegated-spending-classes-inside-standard-fips-205-signatures/26471",
+    "source": "Ethereum Research",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-shrincs-sf-sl-key-review",
+    "title": "SHRINCS SF+SL Key Review",
+    "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-leanfaest-faest-post-quantum-signature-in-leanvm",
+    "title": "leanFAEST: FAEST Post-Quantum Signature in leanVM",
+    "url": "https://ethresear.ch/t/leanfaest-faest-post-quantum-signature-in-leanvm/26475",
+    "source": "Ethereum Research",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-shrincs-slh-dsa-how-to-splain-your-randgen",
+    "title": "SHRINCS/SLH-DSA: How to 'Splain your RandGen",
+    "url": "https://delvingbitcoin.org/t/shrincs-slh-dsa-how-to-splain-your-randgen/3810",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-pricing-eip-8563-keccakf1600-for-zk-evms-and",
+    "title": "Pricing EIP-8563 (KECCAKF1600) for ZK-EVMs and Hegota SHAKE256-320: The 17W/4 Coupling Invariant",
+    "url": "https://ethresear.ch/t/pricing-eip-8563-keccakf1600-for-zk-evms-and-hegota-shake256-320-the-17w-4-coupling-invariant/26474",
+    "source": "Ethereum Research",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-bittensor-upgrades-to-quantum-resistant-signatures-with-emergency",
+    "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
+    "url": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-marty-bent-the-real-endgame-behind-the-ai",
+    "title": "Marty Bent: The Real Endgame Behind the AI and Quantum Panic",
+    "url": "https://bitcoinmagazine.com/videos/marty-bent-the-real-endgame-behind-the-ai-and-quantum-panic",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-bip360-clarify-tree-hashing-and-script-validation-2413",
+    "title": "bip360: clarify tree hashing and script validation (#2413)",
+    "url": "https://github.com/bitcoin/bips/commit/1520e170e6a3754924acaf6402bfb400a0f51c7b",
+    "source": "bitcoin/bips",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-ethereum-developers-dump-20-hegota-proposals-to-prioritize",
+    "title": "Ethereum developers dump 20 Hegota proposals to prioritize post-quantum security",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159",
+    "source": "The Block",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-tyler-evans-institutional-capital-will-come-only-after",
+    "title": "Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades",
+    "url": "https://bitcoinmagazine.com/videos/tyler-evans-institutional-capital-will-come-only-after-bitcoin-upgrades",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-jpmorgan-says-bitcoin-positioning-turns-bearish-on-quantum",
+    "title": "JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target",
+    "url": "https://bitcoinmagazine.com/news/jpmorgan-says-bitcoin-positioning-bearish",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-shrincs-signing-performance-on-hardware-wallets",
+    "title": "SHRINCS Signing Performance on Hardware Wallets",
+    "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can",
+    "title": "Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121",
+    "source": "The Block",
+    "date": "2026-12-18",
+    "added": "2026-12-19",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
