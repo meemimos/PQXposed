@@ -5,8 +5,78 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Ethereum wallets should be quantum-safe without moving funds in 2027</title>
+<link>https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-20-ethereum-wallets-should-be-quantum-safe-without-moving</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 20 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Stonehedge: secp256k1 on Waystone with spend-time-optional Tripwire</title>
+<link>https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-20-stonehedge-secp256k1-on-waystone-with-spend-time-optional</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 20 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027</title>
+<link>https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-19-base-and-arbitrum-race-to-quantum-proof-your</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 19 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Canton Network activates post-quantum signatures 11 days after fast-tracking rollout</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-19-canton-network-activates-post-quantum-signatures-11-days</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 19 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Hashstone: Hashcover + P-521</title>
+<link>https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-19-hashstone-hashcover-p-521</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 19 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>SoK: Waystone, Hashcover, and HSM support</title>
+<link>https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-19-sok-waystone-hashcover-and-hsm-support</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 19 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Unmigrated coins: getting the data on the table</title>
+<link>https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-19-unmigrated-coins-getting-the-data-on-the-table</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 19 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
 <item>
 <title>bip360: clarify tree hashing and script validation (#2413)</title>
 <link>https://github.com/bitcoin/bips/commit/1520e170e6a3754924acaf6402bfb400a0f51c7b</link>

@@ -3312,5 +3312,152 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-20-stonehedge-secp256k1-on-waystone-with-spend-time-optional",
+    "title": "Stonehedge: secp256k1 on Waystone with spend-time-optional Tripwire",
+    "url": "https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-20",
+    "added": "2026-12-20",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-19-hashstone-hashcover-p-521",
+    "title": "Hashstone: Hashcover + P-521",
+    "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-19",
+    "added": "2026-12-20",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-19-sok-waystone-hashcover-and-hsm-support",
+    "title": "SoK: Waystone, Hashcover, and HSM support",
+    "url": "https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-19",
+    "added": "2026-12-20",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-19-unmigrated-coins-getting-the-data-on-the-table",
+    "title": "Unmigrated coins: getting the data on the table",
+    "url": "https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-19",
+    "added": "2026-12-20",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-20-ethereum-wallets-should-be-quantum-safe-without-moving",
+    "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+    "url": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-20",
+    "added": "2026-12-20",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-19-base-and-arbitrum-race-to-quantum-proof-your",
+    "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+    "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
+    "source": "Decrypt",
+    "date": "2026-12-19",
+    "added": "2026-12-20",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-19-canton-network-activates-post-quantum-signatures-11-days",
+    "title": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221",
+    "source": "The Block",
+    "date": "2026-12-19",
+    "added": "2026-12-20",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
