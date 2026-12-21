@@ -3459,5 +3459,321 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-18-measured-quantum-attack-kernels-on-superconducting-processors-a",
+    "title": "Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories",
+    "url": "https://arxiv.org/abs/2612.30844v1",
+    "source": "arXiv",
+    "date": "2026-12-18",
+    "added": "2026-12-21",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-same-address-post-quantum-migration-on-hegota-eip",
+    "title": "Same-address post-quantum migration on Hegotá (EIP-7851, EIP-8151, EIP-8565, EIP-8141 and EIP-8563)",
+    "url": "https://ethresear.ch/t/same-address-post-quantum-migration-on-hegota-eip-7851-eip-8151-eip-8565-eip-8141-and-eip-8563/26490",
+    "source": "Ethereum Research",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-20-private-proofs-of-p2mr-spending-rules-before-the",
+    "title": "Private proofs of P2MR spending rules before the first deposit",
+    "url": "https://delvingbitcoin.org/t/private-proofs-of-p2mr-spending-rules-before-the-first-deposit/3861",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-20",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-20-querying-for-balances-without-public-keys",
+    "title": "Querying For Balances Without Public Keys",
+    "url": "https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-20",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-p2qop-closing-notes-and-unfinished-work",
+    "title": "P2QOP: Closing Notes and Unfinished Work",
+    "url": "https://delvingbitcoin.org/t/p2qop-closing-notes-and-unfinished-work/3884",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-fixed-shrincs-key-with-hd-ecc-keys-good",
+    "title": "Fixed-SHRINCS-key with HD-ECC keys: good combo for HD and PQ?",
+    "url": "https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-no-need-to-move-out-from-eoa-to",
+    "title": "No need to move out: from EOA to PQ in one transaction",
+    "url": "https://ethresear.ch/t/no-need-to-move-out-from-eoa-to-pq-in-one-transaction/26495",
+    "source": "Ethereum Research",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-q-day-a-simulator-for-teaching-post-quantum",
+    "title": "Q-Day: a simulator for teaching post-quantum signatures and Bitcoin migration trade-offs",
+    "url": "https://delvingbitcoin.org/t/q-day-a-simulator-for-teaching-post-quantum-signatures-and-bitcoin-migration-trade-offs/3885",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-cutting-in-line-how-much-does-eip-8483",
+    "title": "Cutting in line: how much does EIP-8483's registration fee buy?",
+    "url": "https://ethresear.ch/t/cutting-in-line-how-much-does-eip-8483s-registration-fee-buy/26494",
+    "source": "Ethereum Research",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-bitcoin-developers-propose-new-ways-to-protect-btc",
+    "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
+    "url": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
+    "source": "CoinDesk",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-michael-saylor-sees-no-case-for-forcing-bitcoin",
+    "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
+    "url": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-saylor-says-cracking-bitcoin-keys-takes-4-quadrillion",
+    "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-21-michael-saylor-cracking-bitcoin-keys-takes-4-quadrillion-years-opposes-mandatory-post-quantum-upgrades-456273",
+    "source": "The Block",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-ur3-repair-frames-for-animated-qr-codes-for",
+    "title": "UR3: repair frames for animated QR codes, for post-quantum PSBTs",
+    "url": "https://delvingbitcoin.org/t/ur3-repair-frames-for-animated-qr-codes-for-post-quantum-psbts/3868",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-ethereum-plans-to-suspend-security-penalty-over-quantum",
+    "title": "Ethereum plans to suspend security penalty over quantum attack concerns",
+    "url": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns",
+    "source": "CoinDesk",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-21-bitcoin-s-exposure-to-future-quantum-attacks-falls",
+    "title": "Bitcoin's exposure to future quantum attacks falls by 1.56 million BTC in a month",
+    "url": "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month",
+    "source": "CoinDesk",
+    "date": "2026-12-21",
+    "added": "2026-12-21",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
