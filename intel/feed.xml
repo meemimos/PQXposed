@@ -5,8 +5,160 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Bitcoin pares gains after rallying to $49K on Anthropic quantum review</title>
+<link>https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-bitcoin-pares-gains-after-rallying-to-49k-on</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Ethereum devs back PQ Orbit for post-quantum consensus upgrade</title>
+<link>https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-ethereum-devs-back-pq-orbit-for-post-quantum</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 23 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Ethereum&apos;s plan to survive quantum computers favors its biggest ETH stakers</title>
+<link>https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-ethereum-s-plan-to-survive-quantum-computers-favors</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 23 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>How much of the UTXO set could pay for its own SHRINCS spend?</title>
+<link>https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-how-much-of-the-utxo-set-could-pay</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>How to survive a merry little crypto interrogation this Christmas</title>
+<link>https://cointelegraph.com/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-how-to-survive-a-merry-little-crypto-interrogation</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Live updates: Bitcoin trading near $47,000 ahead of key inflation data</title>
+<link>https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-live-updates-bitcoin-trading-near-47-000-ahead</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Rebuilding Ethereum blocks and payloads from data the network already holds</title>
+<link>https://ethresear.ch/t/rebuilding-ethereum-blocks-and-payloads-from-data-the-network-already-holds/26525</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-rebuilding-ethereum-blocks-and-payloads-from-data-the</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Waystone in the Fog of War</title>
+<link>https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-waystone-in-the-fog-of-war</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>protocol</category>
+</item>
+<item>
+<title>What does an ECC break involve in engineering terms?</title>
+<link>https://delvingbitcoin.org/t/what-does-an-ecc-break-involve-in-engineering-terms/3975</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-what-does-an-ecc-break-involve-in-engineering</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Anthropic&apos;s note on the December 7 design: a reader&apos;s map, with measured block-space data</title>
+<link>https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-anthropic-s-note-on-the-december-7-design</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 22 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Balanced-FORS for `leanSPHINCS`: 7.22× to 28.44× more signing capacity with a signer-side bitmap</title>
+<link>https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-balanced-fors-for-leansphincs-7-22-to-28</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 22 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Bitcoin Quantum Parachute (BQP): a dormant emergency plan for the quantum transition</title>
+<link>https://delvingbitcoin.org/t/bitcoin-quantum-parachute-bqp-a-dormant-emergency-plan-for-the-quantum-transition/3958</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-bitcoin-quantum-parachute-bqp-a-dormant-emergency-plan</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 22 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Exact blockspace lower bounds for mainnet P2MR migration (block 961,000 census)</title>
+<link>https://delvingbitcoin.org/t/exact-blockspace-lower-bounds-for-mainnet-p2mr-migration-block-961-000-census/3951</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-exact-blockspace-lower-bounds-for-mainnet-p2mr-migration</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 22 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Freestone: opt-in Tripwire per leaf on top of Hashstone?</title>
+<link>https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-freestone-opt-in-tripwire-per-leaf-on-top</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 22 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Waycover: a stricter P2MR wallet default for the next few years</title>
+<link>https://delvingbitcoin.org/t/waycover-a-stricter-p2mr-wallet-default-for-the-next-few-years/3967</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-waycover-a-stricter-p2mr-wallet-default-for-the</guid>
+<pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 22 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
 <item>
 <title>Banks vs crypto: Who is more resilient to AI and quantum threats?</title>
 <link>https://cointelegraph.com/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>

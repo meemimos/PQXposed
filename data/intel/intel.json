@@ -4091,5 +4091,322 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-23-what-does-an-ecc-break-involve-in-engineering",
+    "title": "What does an ECC break involve in engineering terms?",
+    "url": "https://delvingbitcoin.org/t/what-does-an-ecc-break-involve-in-engineering-terms/3975",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-waystone-in-the-fog-of-war",
+    "title": "Waystone in the Fog of War",
+    "url": "https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-bitcoin-quantum-parachute-bqp-a-dormant-emergency-plan",
+    "title": "Bitcoin Quantum Parachute (BQP): a dormant emergency plan for the quantum transition",
+    "url": "https://delvingbitcoin.org/t/bitcoin-quantum-parachute-bqp-a-dormant-emergency-plan-for-the-quantum-transition/3958",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-22",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-anthropic-s-note-on-the-december-7-design",
+    "title": "Anthropic's note on the December 7 design: a reader's map, with measured block-space data",
+    "url": "https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-22",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-waycover-a-stricter-p2mr-wallet-default-for-the",
+    "title": "Waycover: a stricter P2MR wallet default for the next few years",
+    "url": "https://delvingbitcoin.org/t/waycover-a-stricter-p2mr-wallet-default-for-the-next-few-years/3967",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-22",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-freestone-opt-in-tripwire-per-leaf-on-top",
+    "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
+    "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-22",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-rebuilding-ethereum-blocks-and-payloads-from-data-the",
+    "title": "Rebuilding Ethereum blocks and payloads from data the network already holds",
+    "url": "https://ethresear.ch/t/rebuilding-ethereum-blocks-and-payloads-from-data-the-network-already-holds/26525",
+    "source": "Ethereum Research",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-exact-blockspace-lower-bounds-for-mainnet-p2mr-migration",
+    "title": "Exact blockspace lower bounds for mainnet P2MR migration (block 961,000 census)",
+    "url": "https://delvingbitcoin.org/t/exact-blockspace-lower-bounds-for-mainnet-p2mr-migration-block-961-000-census/3951",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-22",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-balanced-fors-for-leansphincs-7-22-to-28",
+    "title": "Balanced-FORS for `leanSPHINCS`: 7.22× to 28.44× more signing capacity with a signer-side bitmap",
+    "url": "https://ethresear.ch/t/balanced-fors-for-leansphincs-7-22x-to-28-44x-more-signing-capacity-with-a-signer-side-bitmap/26520",
+    "source": "Ethereum Research",
+    "date": "2026-12-22",
+    "added": "2026-12-23",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-live-updates-bitcoin-trading-near-47-000-ahead",
+    "title": "Live updates: Bitcoin trading near $47,000 ahead of key inflation data",
+    "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
+    "source": "CoinDesk",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-how-to-survive-a-merry-little-crypto-interrogation",
+    "title": "How to survive a merry little crypto interrogation this Christmas",
+    "url": "https://cointelegraph.com/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-how-much-of-the-utxo-set-could-pay",
+    "title": "How much of the UTXO set could pay for its own SHRINCS spend?",
+    "url": "https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-ethereum-s-plan-to-survive-quantum-computers-favors",
+    "title": "Ethereum's plan to survive quantum computers favors its biggest ETH stakers",
+    "url": "https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers",
+    "source": "CoinDesk",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-ethereum-devs-back-pq-orbit-for-post-quantum",
+    "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
+    "url": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-bitcoin-pares-gains-after-rallying-to-49k-on",
+    "title": "Bitcoin pares gains after rallying to $49K on Anthropic quantum review",
+    "url": "https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-23",
+    "added": "2026-12-23",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
