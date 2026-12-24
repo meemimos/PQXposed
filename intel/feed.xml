@@ -5,8 +5,128 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Bitcoin&apos;s Cryptographic Future: Preserving Cypherpunk Principles in an Age of Uncertainty Preparing for threats without sacrificing privacy, sovereignty or inde</title>
+<link>https://delvingbitcoin.org/t/bitcoins-cryptographic-future-preserving-cypherpunk-principles-in-an-age-of-uncertainty-preparing-for-threats-without-sacrificing-privacy-sovereignty-or-independent-verification/3994</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-bitcoin-s-cryptographic-future-preserving-cypherpunk-principles-in</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>From CZ to Crypto Mom: 10 standout interviews from The Block in 2026</title>
+<link>https://www.theblock.co/news/business/2026-12-23-cz-to-crypto-mom-10-standout-interviews-from-the-block-2026-456017</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-from-cz-to-crypto-mom-10-standout-interviews</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)</title>
+<link>https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-implementing-opt-in-tripwire-via-utxo-existence-op</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>JPEG-resistance bounds for PQ witness data: ML-DSA-65, SLH-DSA-128f and SHRINCS, with a consensus-verifiable ML-DSA public-key check</title>
+<link>https://delvingbitcoin.org/t/jpeg-resistance-bounds-for-pq-witness-data-ml-dsa-65-slh-dsa-128f-and-shrincs-with-a-consensus-verifiable-ml-dsa-public-key-check/3992</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-jpeg-resistance-bounds-for-pq-witness-data-ml</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat</title>
+<link>https://bitcoinmagazine.com/news/lyn-alden-and-nic-carter-discuss-bitcoin</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-lyn-alden-and-nic-carter-discuss-freezing-satoshi</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Post-quantum blocks and payloads: how large can they get, and can home nodes keep up?</title>
+<link>https://ethresear.ch/t/post-quantum-blocks-and-payloads-how-large-can-they-get-and-can-home-nodes-keep-up/26527</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-post-quantum-blocks-and-payloads-how-large-can</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 23 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Satp521d1: a transparently generated replacement for P-521 in Hashstone and Waystone</title>
+<link>https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-satp521d1-a-transparently-generated-replacement-for-p-521</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Testing Security Conditions for Bitcoin&apos;s Post-Quantum Migration: Spending Paths, Adoption and Residual Access</title>
+<link>https://arxiv.org/abs/2612.38273v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-testing-security-conditions-for-bitcoin-s-post-quantum</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 23 Dec 2026)</description>
+<category>BTC</category>
+<category>research</category>
+</item>
+<item>
+<title>The Year in Ethereum 2026: A Smaller &apos;Ship of Theseus&apos; Races Quantum and AI Threats</title>
+<link>https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-the-year-in-ethereum-2026-a-smaller-ship</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 23 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’</title>
+<link>https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-us-lawmakers-urge-crypto-banks-to-go-post</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 23 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Light clients after the sync committee: verifying PQ Orbit core votes directly</title>
+<link>https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-light-clients-after-the-sync-committee-verifying-pq</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 22 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 22 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
 <item>
 <title>Bitcoin pares gains after rallying to $49K on Anthropic quantum review</title>
 <link>https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>

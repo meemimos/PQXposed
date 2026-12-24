@@ -4408,5 +4408,257 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-23-bitcoin-s-cryptographic-future-preserving-cypherpunk-principles-in",
+    "title": "Bitcoin's Cryptographic Future: Preserving Cypherpunk Principles in an Age of Uncertainty Preparing for threats without sacrificing privacy, sovereignty or inde",
+    "url": "https://delvingbitcoin.org/t/bitcoins-cryptographic-future-preserving-cypherpunk-principles-in-an-age-of-uncertainty-preparing-for-threats-without-sacrificing-privacy-sovereignty-or-independent-verification/3994",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-implementing-opt-in-tripwire-via-utxo-existence-op",
+    "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
+    "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-satp521d1-a-transparently-generated-replacement-for-p-521",
+    "title": "Satp521d1: a transparently generated replacement for P-521 in Hashstone and Waystone",
+    "url": "https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-jpeg-resistance-bounds-for-pq-witness-data-ml",
+    "title": "JPEG-resistance bounds for PQ witness data: ML-DSA-65, SLH-DSA-128f and SHRINCS, with a consensus-verifiable ML-DSA public-key check",
+    "url": "https://delvingbitcoin.org/t/jpeg-resistance-bounds-for-pq-witness-data-ml-dsa-65-slh-dsa-128f-and-shrincs-with-a-consensus-verifiable-ml-dsa-public-key-check/3992",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-lyn-alden-and-nic-carter-discuss-freezing-satoshi",
+    "title": "Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat",
+    "url": "https://bitcoinmagazine.com/news/lyn-alden-and-nic-carter-discuss-bitcoin",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-testing-security-conditions-for-bitcoin-s-post-quantum",
+    "title": "Testing Security Conditions for Bitcoin's Post-Quantum Migration: Spending Paths, Adoption and Residual Access",
+    "url": "https://arxiv.org/abs/2612.38273v1",
+    "source": "arXiv",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-post-quantum-blocks-and-payloads-how-large-can",
+    "title": "Post-quantum blocks and payloads: how large can they get, and can home nodes keep up?",
+    "url": "https://ethresear.ch/t/post-quantum-blocks-and-payloads-how-large-can-they-get-and-can-home-nodes-keep-up/26527",
+    "source": "Ethereum Research",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-the-year-in-ethereum-2026-a-smaller-ship",
+    "title": "The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats",
+    "url": "https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats",
+    "source": "Decrypt",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-us-lawmakers-urge-crypto-banks-to-go-post",
+    "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
+    "url": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-from-cz-to-crypto-mom-10-standout-interviews",
+    "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
+    "url": "https://www.theblock.co/news/business/2026-12-23-cz-to-crypto-mom-10-standout-interviews-from-the-block-2026-456017",
+    "source": "The Block",
+    "date": "2026-12-23",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-light-clients-after-the-sync-committee-verifying-pq",
+    "title": "Light clients after the sync committee: verifying PQ Orbit core votes directly",
+    "url": "https://ethresear.ch/t/light-clients-after-the-sync-committee-verifying-pq-orbit-core-votes-directly/26515",
+    "source": "Ethereum Research",
+    "date": "2026-12-22",
+    "added": "2026-12-24",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic",
+    "title": "Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611",
+    "source": "The Block",
+    "date": "2026-12-22",
+    "added": "2026-12-24",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
