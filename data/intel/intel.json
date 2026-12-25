@@ -4660,5 +4660,89 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-24-don-t-trust-certify-neuro-symbolic-triage-of",
+    "title": "Don't Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography",
+    "url": "https://arxiv.org/abs/2612.40263v1",
+    "source": "arXiv",
+    "date": "2026-12-24",
+    "added": "2026-12-25",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-23-post-quantum-openid-connect-measuring-the-performance-overhead",
+    "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+    "url": "https://arxiv.org/abs/2612.40065v1",
+    "source": "arXiv",
+    "date": "2026-12-23",
+    "added": "2026-12-25",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-24-there-is-silence-in-the-primes",
+    "title": "There is silence in the primes",
+    "url": "https://arxiv.org/abs/2612.41296v1",
+    "source": "arXiv",
+    "date": "2026-12-24",
+    "added": "2026-12-25",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-25-ripple-brings-forward-xrp-s-quantum-security-upgrade",
+    "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
+    "url": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
+    "source": "CoinDesk",
+    "date": "2026-12-25",
+    "added": "2026-12-25",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]

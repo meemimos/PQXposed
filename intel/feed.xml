@@ -5,8 +5,48 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target</title>
+<link>https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-25-ripple-brings-forward-xrp-s-quantum-security-upgrade</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 25 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Don&apos;t Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography</title>
+<link>https://arxiv.org/abs/2612.40263v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-24-don-t-trust-certify-neuro-symbolic-triage-of</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 24 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>There is silence in the primes</title>
+<link>https://arxiv.org/abs/2612.41296v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-24-there-is-silence-in-the-primes</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 24 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows</title>
+<link>https://arxiv.org/abs/2612.40065v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-23-post-quantum-openid-connect-measuring-the-performance-overhead</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 23 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
 <item>
 <title>Bitcoin&apos;s Cryptographic Future: Preserving Cypherpunk Principles in an Age of Uncertainty Preparing for threats without sacrificing privacy, sovereignty or inde</title>
 <link>https://delvingbitcoin.org/t/bitcoins-cryptographic-future-preserving-cypherpunk-principles-in-an-age-of-uncertainty-preparing-for-threats-without-sacrificing-privacy-sovereignty-or-independent-verification/3994</link>
