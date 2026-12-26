@@ -5,8 +5,19 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>A DoS with no attacker: two inscription mints left X Layer 128 MB behind</title>
+<link>https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-25-a-dos-with-no-attacker-two-inscription-mints</guid>
+<pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 25 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
 <item>
 <title>Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target</title>
 <link>https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target</link>

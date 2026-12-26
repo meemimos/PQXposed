@@ -4744,5 +4744,27 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-25-a-dos-with-no-attacker-two-inscription-mints",
+    "title": "A DoS with no attacker: two inscription mints left X Layer 128 MB behind",
+    "url": "https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545",
+    "source": "Ethereum Research",
+    "date": "2026-12-25",
+    "added": "2026-12-26",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
