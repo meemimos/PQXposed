@@ -2,6 +2,19 @@
   "source": "https://cyberxposed.vercel.app/feed.xml",
   "items": [
     {
+      "id": "tradewindow-origin-2026-12",
+      "title": "TradeWindow (TW Origin certificate-of-origin platform) took 7 days to tell the public",
+      "url": "https://cyberxposed.vercel.app/incident/tradewindow-origin-2026-12/",
+      "date": "2026-12-21",
+      "summary": "TradeWindow (TW Origin certificate-of-origin platform) (Technology (trade documents)): Unauthorised access. About 2,443 user records (emails, password hashes) and about 8,200 certificates accessed; no certificate PDFs, signatures, financial or card data; all users forced to reset passwords",
+      "categories": [
+        "credentials",
+        "data-breach",
+        "encryption",
+        "financial"
+      ]
+    },
+    {
       "id": "npm-chalk-debug-package-hijack-2025-09",
       "title": "npm 'chalk' / 'debug' package hijack told the public the same day",
       "url": "https://cyberxposed.vercel.app/incident/npm-chalk-debug-package-hijack-2025-09/",
