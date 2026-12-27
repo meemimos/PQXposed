@@ -5,8 +5,29 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Native Post-Quantum Stealth Accounts on EIP-8141 Frame Transactions with Groth16 Privacy Pools Proofs of Innocence</title>
+<link>https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-27-native-post-quantum-stealth-accounts-on-eip-8141</guid>
+<pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 27 Dec 2026)</description>
+<category>ETH</category>
+<category>SOL</category>
+<category>research</category>
+</item>
+<item>
+<title>Case for VAULT in the Post-Quantum migration era</title>
+<link>https://delvingbitcoin.org/t/case-for-vault-in-the-post-quantum-migration-era/4041</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-26-case-for-vault-in-the-post-quantum-migration</guid>
+<pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 26 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
 <item>
 <title>A DoS with no attacker: two inscription mints left X Layer 128 MB behind</title>
 <link>https://ethresear.ch/t/a-dos-with-no-attacker-two-inscription-mints-left-x-layer-128-mb-behind/26545</link>

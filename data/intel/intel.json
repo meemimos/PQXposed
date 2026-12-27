@@ -4766,5 +4766,48 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-27-native-post-quantum-stealth-accounts-on-eip-8141",
+    "title": "Native Post-Quantum Stealth Accounts on EIP-8141 Frame Transactions with Groth16 Privacy Pools Proofs of Innocence",
+    "url": "https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558",
+    "source": "Ethereum Research",
+    "date": "2026-12-27",
+    "added": "2026-12-27",
+    "chains": [
+      "ETH",
+      "SOL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-26-case-for-vault-in-the-post-quantum-migration",
+    "title": "Case for VAULT in the Post-Quantum migration era",
+    "url": "https://delvingbitcoin.org/t/case-for-vault-in-the-post-quantum-migration-era/4041",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-26",
+    "added": "2026-12-27",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
