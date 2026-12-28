@@ -5,8 +5,99 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>[BIP Draft] P2MR fields for PSBT</title>
+<link>https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-bip-draft-p2mr-fields-for-psbt</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 28 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest</title>
+<link>https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-coinbase-s-christmas-exploit-bitcoin-s-santa-rally</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 28 Dec 2026)</description>
+<category>BTC</category>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Completing Waystone (P2MR): Post-Quantum Non-Aggregation, Two TRUC Policy Cliffs, and a Pure-Hash Fix for OP_CCV</title>
+<link>https://delvingbitcoin.org/t/completing-waystone-p2mr-post-quantum-non-aggregation-two-truc-policy-cliffs-and-a-pure-hash-fix-for-op-ccv/4061</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-completing-waystone-p2mr-post-quantum-non-aggregation-two</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 28 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Rate-limit exposed-key coins after the sunset instead of freezing them</title>
+<link>https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-rate-limit-exposed-key-coins-after-the-sunset</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 28 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>RegScript: A formally verified, register-based Bitcoin Script upgrade for post-quantum signatures</title>
+<link>https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-regscript-a-formally-verified-register-based-bitcoin-script</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 28 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>South Korea plans quantum-risk checks for crypto listings in H2 2027</title>
+<link>https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-south-korea-plans-quantum-risk-checks-for-crypto</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 28 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>The Year in Quantum Computing 2026: Forcing Crypto&apos;s Hand</title>
+<link>https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-the-year-in-quantum-computing-2026-forcing-crypto</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 28 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Sponsored EIP-7702 stealth sweeps with an optional Groth16 Proof of Innocence</title>
+<link>https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-27-sponsored-eip-7702-stealth-sweeps-with-an-optional</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 27 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Verifying Falcon-signed validator headers on Ethereum and Base with a custom STARK verifier: design, gas measurements, recursive follow-up and staged L2 rollout</title>
+<link>https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-27-verifying-falcon-signed-validator-headers-on-ethereum-and</guid>
+<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 27 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
 <item>
 <title>Native Post-Quantum Stealth Accounts on EIP-8141 Frame Transactions with Groth16 Privacy Pools Proofs of Innocence</title>
 <link>https://ethresear.ch/t/native-post-quantum-stealth-accounts-on-eip-8141-frame-transactions-with-groth16-privacy-pools-proofs-of-innocence/26558</link>

@@ -4809,5 +4809,195 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-28-completing-waystone-p2mr-post-quantum-non-aggregation-two",
+    "title": "Completing Waystone (P2MR): Post-Quantum Non-Aggregation, Two TRUC Policy Cliffs, and a Pure-Hash Fix for OP_CCV",
+    "url": "https://delvingbitcoin.org/t/completing-waystone-p2mr-post-quantum-non-aggregation-two-truc-policy-cliffs-and-a-pure-hash-fix-for-op-ccv/4061",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-27-sponsored-eip-7702-stealth-sweeps-with-an-optional",
+    "title": "Sponsored EIP-7702 stealth sweeps with an optional Groth16 Proof of Innocence",
+    "url": "https://ethresear.ch/t/sponsored-eip-7702-stealth-sweeps-with-an-optional-groth16-proof-of-innocence/26561",
+    "source": "Ethereum Research",
+    "date": "2026-12-27",
+    "added": "2026-12-28",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-south-korea-plans-quantum-risk-checks-for-crypto",
+    "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+    "url": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-27-verifying-falcon-signed-validator-headers-on-ethereum-and",
+    "title": "Verifying Falcon-signed validator headers on Ethereum and Base with a custom STARK verifier: design, gas measurements, recursive follow-up and staged L2 rollout",
+    "url": "https://ethresear.ch/t/verifying-falcon-signed-validator-headers-on-ethereum-and-base-with-a-custom-stark-verifier-design-gas-measurements-recursive-follow-up-and-staged-l2-rollout/26565",
+    "source": "Ethereum Research",
+    "date": "2026-12-27",
+    "added": "2026-12-28",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-regscript-a-formally-verified-register-based-bitcoin-script",
+    "title": "RegScript: A formally verified, register-based Bitcoin Script upgrade for post-quantum signatures",
+    "url": "https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-coinbase-s-christmas-exploit-bitcoin-s-santa-rally",
+    "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
+    "url": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "BTC",
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-rate-limit-exposed-key-coins-after-the-sunset",
+    "title": "Rate-limit exposed-key coins after the sunset instead of freezing them",
+    "url": "https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-the-year-in-quantum-computing-2026-forcing-crypto",
+    "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
+    "url": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
+    "source": "Decrypt",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-bip-draft-p2mr-fields-for-psbt",
+    "title": "[BIP Draft] P2MR fields for PSBT",
+    "url": "https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-28",
+    "added": "2026-12-28",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
