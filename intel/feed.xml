@@ -5,8 +5,68 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Bitcoin&apos;s quantum upgrade needs wallet rules, and now it has a draft</title>
+<link>https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-29-bitcoin-s-quantum-upgrade-needs-wallet-rules-and</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 29 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Lido plans January governance vote for post-quantum staking transition</title>
+<link>https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-29-lido-plans-january-governance-vote-for-post-quantum</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 29 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>Two-Axis Orthogonal Fenced High Availability for Stateful leanXMSS Validators (with TLA+/TLC Proof)</title>
+<link>https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-29-two-axis-orthogonal-fenced-high-availability-for-stateful</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 29 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Intent based pq smart contracts</title>
+<link>https://ethresear.ch/t/intent-based-pq-smart-contracts/26571</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-intent-based-pq-smart-contracts</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 28 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026</title>
+<link>https://arxiv.org/abs/2612.44965v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-quantum-attacks-on-p-256-and-secp256k1-an</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 28 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
+<item>
+<title>The $L$-function as a one-way function: arithmetic and quantum approaches</title>
+<link>https://arxiv.org/abs/2612.44897v1</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-28-the-l-function-as-a-one-way-function</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (arXiv, 28 Dec 2026)</description>
+<category>ALL</category>
+<category>research</category>
+</item>
 <item>
 <title>[BIP Draft] P2MR fields for PSBT</title>
 <link>https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051</link>

@@ -4999,5 +4999,131 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-28-quantum-attacks-on-p-256-and-secp256k1-an",
+    "title": "Quantum Attacks on P-256 and secp256k1: An Apples-to-Apples Fault-Tolerant Cost Audit Through 2026",
+    "url": "https://arxiv.org/abs/2612.44965v1",
+    "source": "arXiv",
+    "date": "2026-12-28",
+    "added": "2026-12-29",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-the-l-function-as-a-one-way-function",
+    "title": "The $L$-function as a one-way function: arithmetic and quantum approaches",
+    "url": "https://arxiv.org/abs/2612.44897v1",
+    "source": "arXiv",
+    "date": "2026-12-28",
+    "added": "2026-12-29",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-29-two-axis-orthogonal-fenced-high-availability-for-stateful",
+    "title": "Two-Axis Orthogonal Fenced High Availability for Stateful leanXMSS Validators (with TLA+/TLC Proof)",
+    "url": "https://ethresear.ch/t/two-axis-orthogonal-fenced-high-availability-for-stateful-leanxmss-validators-with-tla-tlc-proof/26574",
+    "source": "Ethereum Research",
+    "date": "2026-12-29",
+    "added": "2026-12-29",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-28-intent-based-pq-smart-contracts",
+    "title": "Intent based pq smart contracts",
+    "url": "https://ethresear.ch/t/intent-based-pq-smart-contracts/26571",
+    "source": "Ethereum Research",
+    "date": "2026-12-28",
+    "added": "2026-12-29",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-29-bitcoin-s-quantum-upgrade-needs-wallet-rules-and",
+    "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
+    "url": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
+    "source": "CoinDesk",
+    "date": "2026-12-29",
+    "added": "2026-12-29",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-29-lido-plans-january-governance-vote-for-post-quantum",
+    "title": "Lido plans January governance vote for post-quantum staking transition",
+    "url": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-29",
+    "added": "2026-12-29",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]
