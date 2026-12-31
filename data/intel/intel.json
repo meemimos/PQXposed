@@ -5314,5 +5314,299 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2026-12-30-introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip",
+    "title": "Introducing SHRINCS-ZK: Post-Quantum Bitcoin Upgrade (BIP Draft & Reference Implementation)",
+    "url": "https://delvingbitcoin.org/t/introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip-draft-reference-implementation/4113",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-what-is-the-shape-of-bitcoin-s-full",
+    "title": "What is the shape of Bitcoin's full PQ migration?",
+    "url": "https://delvingbitcoin.org/t/what-is-the-shape-of-bitcoins-full-pq-migration/4135",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-31",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-waystone-compromise-brings-bitcoin-developers-closer-to-post",
+    "title": "Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade",
+    "url": "https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-nsa-issues-updated-post-quantum-warning-covering-elliptic",
+    "title": "NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s",
+    "url": "https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration",
+    "source": "Bitcoin Magazine",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-a-two-stage-spending-mechanism-for-quantum-vulnerable",
+    "title": "A Two-Stage Spending Mechanism for Quantum-Vulnerable Bitcoin UTXOs",
+    "url": "https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-31",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-pq-orbit-networking-making-room-for-larger-messages",
+    "title": "PQ-Orbit networking: making room for larger messages with Gossipsub-Plus and Gossipsub-PushPull",
+    "url": "https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582",
+    "source": "Ethereum Research",
+    "date": "2026-12-31",
+    "added": "2026-12-31",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "research"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-nsa-issues-follow-up-notice-flagging-elliptic-curve",
+    "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+    "url": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
+    "source": "The Block",
+    "date": "2026-12-31",
+    "added": "2026-12-31",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-predicated-shrincs",
+    "title": "Predicated SHRINCS",
+    "url": "https://delvingbitcoin.org/t/predicated-shrincs/4111",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-crypto-s-2027-outlook-bitcoin-s-recovery-quantum",
+    "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
+    "url": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
+    "source": "The Block",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-u-s-agencies-led-by-nsa-call-for",
+    "title": "U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out",
+    "url": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
+    "source": "CoinDesk",
+    "date": "2026-12-31",
+    "added": "2026-12-31",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-nsa-names-cryptographic-algorithms-at-risk-from-ai",
+    "title": "NSA names cryptographic algorithms at risk from AI advances",
+    "url": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-zcash-co-founder-aims-to-make-privacy-proofs",
+    "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
+    "url": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "ALL"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details",
+    "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
+    "url": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
+    "source": "The Block",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "ETH"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-30-should-p2mr-support-odd-valued-leaf-versions",
+    "title": "Should P2MR support odd-valued leaf versions?",
+    "url": "https://delvingbitcoin.org/t/should-p2mr-support-odd-valued-leaf-versions/4107",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-30",
+    "added": "2026-12-31",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]

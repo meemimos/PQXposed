@@ -5,8 +5,148 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>A Two-Stage Spending Mechanism for Quantum-Vulnerable Bitcoin UTXOs</title>
+<link>https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-a-two-stage-spending-mechanism-for-quantum-vulnerable</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 31 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration</title>
+<link>https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-nsa-issues-follow-up-notice-flagging-elliptic-curve</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 31 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>PQ-Orbit networking: making room for larger messages with Gossipsub-Plus and Gossipsub-PushPull</title>
+<link>https://ethresear.ch/t/pq-orbit-networking-making-room-for-larger-messages-with-gossipsub-plus-and-gossipsub-pushpull/26582</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-pq-orbit-networking-making-room-for-larger-messages</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Ethereum Research, 31 Dec 2026)</description>
+<category>ETH</category>
+<category>research</category>
+</item>
+<item>
+<title>U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out</title>
+<link>https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-u-s-agencies-led-by-nsa-call-for</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (CoinDesk, 31 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
+<item>
+<title>What is the shape of Bitcoin&apos;s full PQ migration?</title>
+<link>https://delvingbitcoin.org/t/what-is-the-shape-of-bitcoins-full-pq-migration/4135</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-what-is-the-shape-of-bitcoin-s-full</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 31 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets</title>
+<link>https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 30 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market</title>
+<link>https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-crypto-s-2027-outlook-bitcoin-s-recovery-quantum</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (The Block, 30 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Introducing SHRINCS-ZK: Post-Quantum Bitcoin Upgrade (BIP Draft &amp; Reference Implementation)</title>
+<link>https://delvingbitcoin.org/t/introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip-draft-reference-implementation/4113</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 30 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s</title>
+<link>https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-nsa-issues-updated-post-quantum-warning-covering-elliptic</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 30 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>NSA names cryptographic algorithms at risk from AI advances</title>
+<link>https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-nsa-names-cryptographic-algorithms-at-risk-from-ai</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 30 Dec 2026)</description>
+<category>ETH</category>
+<category>industry</category>
+</item>
+<item>
+<title>Predicated SHRINCS</title>
+<link>https://delvingbitcoin.org/t/predicated-shrincs/4111</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-predicated-shrincs</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 30 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Should P2MR support odd-valued leaf versions?</title>
+<link>https://delvingbitcoin.org/t/should-p2mr-support-odd-valued-leaf-versions/4107</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-should-p2mr-support-odd-valued-leaf-versions</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 30 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade</title>
+<link>https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-waystone-compromise-brings-bitcoin-developers-closer-to-post</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Bitcoin Magazine, 30 Dec 2026)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Zcash co-founder aims to make privacy proofs quantum-resistant within weeks</title>
+<link>https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-30-zcash-co-founder-aims-to-make-privacy-proofs</guid>
+<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Cointelegraph, 30 Dec 2026)</description>
+<category>ALL</category>
+<category>industry</category>
+</item>
 <item>
 <title>Migration for Independently-Generated Non-BIP39 &amp; Never Used EOAs</title>
 <link>https://ethresear.ch/t/migration-for-independently-generated-non-bip39-never-used-eoas/26580</link>
