@@ -5608,5 +5608,110 @@
       "TODO"
     ],
     "pinned": false
+  },
+  {
+    "id": "2027-01-01-silent-payments-v1-surviving-a-secp256k1-break",
+    "title": "Silent Payments v1: surviving a secp256k1 break",
+    "url": "https://delvingbitcoin.org/t/silent-payments-v1-surviving-a-secp256k1-break/4171",
+    "source": "Delving Bitcoin",
+    "date": "2027-01-01",
+    "added": "2027-01-01",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-should-btc-still-use-trust-sha-256-since",
+    "title": "Should BTC still use/trust SHA-256 since NSA don't LIKE it 11 years ago？",
+    "url": "https://delvingbitcoin.org/t/should-btc-still-use-trust-sha-256-since-nsa-dont-like-it-11-years-ago/4153",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-31",
+    "added": "2027-01-01",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2026-12-31-efficient-post-quantum-block-compression-algorithms",
+    "title": "Efficient post-quantum block compression algorithms",
+    "url": "https://delvingbitcoin.org/t/efficient-post-quantum-block-compression-algorithms/4161",
+    "source": "Delving Bitcoin",
+    "date": "2026-12-31",
+    "added": "2027-01-01",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2027-01-01-freeze-pre-2011-untouched-coins-before-quantum-does",
+    "title": "Freeze pre-2011 untouched coins before quantum does it for us",
+    "url": "https://delvingbitcoin.org/t/freeze-pre-2011-untouched-coins-before-quantum-does-it-for-us/4181",
+    "source": "Delving Bitcoin",
+    "date": "2027-01-01",
+    "added": "2027-01-01",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "protocol"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "2027-01-01-crypto-crystal-ball-2027-can-crypto-make-a",
+    "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+    "url": "https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback",
+    "source": "Decrypt",
+    "date": "2027-01-01",
+    "added": "2027-01-01",
+    "chains": [
+      "BTC"
+    ],
+    "tags": [
+      "industry"
+    ],
+    "take": "TODO",
+    "tldr": [
+      "TODO",
+      "TODO",
+      "TODO"
+    ],
+    "pinned": false
   }
 ]

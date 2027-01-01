@@ -5,8 +5,58 @@
 <link>https://pqxposed.vercel.app/intel</link>
 <description>Curated post-quantum news and research for Bitcoin, Ethereum and Solana keys.</description>
 <language>en</language>
-<lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://pqxposed.vercel.app/intel/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Crypto Crystal Ball 2027: Can Crypto Make a Comeback?</title>
+<link>https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2027-01-01-crypto-crystal-ball-2027-can-crypto-make-a</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Decrypt, 1 Jan 2027)</description>
+<category>BTC</category>
+<category>industry</category>
+</item>
+<item>
+<title>Freeze pre-2011 untouched coins before quantum does it for us</title>
+<link>https://delvingbitcoin.org/t/freeze-pre-2011-untouched-coins-before-quantum-does-it-for-us/4181</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2027-01-01-freeze-pre-2011-untouched-coins-before-quantum-does</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 1 Jan 2027)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Silent Payments v1: surviving a secp256k1 break</title>
+<link>https://delvingbitcoin.org/t/silent-payments-v1-surviving-a-secp256k1-break/4171</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2027-01-01-silent-payments-v1-surviving-a-secp256k1-break</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 1 Jan 2027)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Efficient post-quantum block compression algorithms</title>
+<link>https://delvingbitcoin.org/t/efficient-post-quantum-block-compression-algorithms/4161</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-efficient-post-quantum-block-compression-algorithms</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 31 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
+<item>
+<title>Should BTC still use/trust SHA-256 since NSA don&apos;t LIKE it 11 years ago？</title>
+<link>https://delvingbitcoin.org/t/should-btc-still-use-trust-sha-256-since-nsa-dont-like-it-11-years-ago/4153</link>
+<guid isPermaLink="true">https://pqxposed.vercel.app/intel/2026-12-31-should-btc-still-use-trust-sha-256-since</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+<source url="https://pqxposed.vercel.app/intel/feed.xml">PQIntel</source>
+<description>TODO (Delving Bitcoin, 31 Dec 2026)</description>
+<category>BTC</category>
+<category>protocol</category>
+</item>
 <item>
 <title>A Two-Stage Spending Mechanism for Quantum-Vulnerable Bitcoin UTXOs</title>
 <link>https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141</link>
