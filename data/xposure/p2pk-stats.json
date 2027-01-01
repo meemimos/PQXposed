@@ -2,20 +2,20 @@
  "note": "Bitcoin keys exposed in pay-to-public-key (P2PK) outputs. Counts only: no addresses, keys or balances. Built by scripts/p2pk-timeline.mjs from data/p2pk.",
  "license": "MIT",
  "source": "https://github.com/meemimos/pqxposed/tree/main/data/p2pk",
- "height": 979397,
- "blockHash": "00000000000000000001d5e4c4085d0b981f25b3e521f171c8c8a30797053603",
- "asOf": "2026-12",
- "keys": 217549,
- "outputs": 3580348,
+ "height": 982617,
+ "blockHash": "000000000000000000009d5ea185b84d4e99a80b313f7811c6c2ea339296e45d",
+ "asOf": "2027-01",
+ "keys": 217556,
+ "outputs": 3580370,
  "firstMonth": "2009-01",
  "satoshiEra": {
   "before": "2011-01",
   "keys": 102813
  },
  "lastMonth": {
-  "m": "2026-11",
-  "n": 28,
-  "total": 217108
+  "m": "2026-12",
+  "n": 448,
+  "total": 217556
  },
  "byYear": [
   {
@@ -105,8 +105,8 @@
   },
   {
    "y": 2026,
-   "n": 494,
-   "total": 217549
+   "n": 501,
+   "total": 217556
   }
  ],
  "timeline": "/data/xposure/p2pk-timeline.json"
